@@ -1,8 +1,8 @@
-# MIXTAPE CLUB — Technical Requirements Document (TRD) & System Architecture
+# MIXTAPE CLUB® — Technical Requirements Document (TRD) & System Architecture
 
 **Version:** 1.0  
 **Target Stack:** Next.js 16 (App Router) + TypeScript + Tailwind CSS + Firebase + Razorpay + Resend  
-**Hosting & Domain:** Vercel · Proposed domain `mixtapeclub.in` *(pending ownership/DNS confirmation)*  
+**Hosting:** Cloudflare (Pages / Workers via `@opennextjs/cloudflare` with `nodejs_compat`) — custom domain & Resend DNS optional / deferred post-MVP  
 
 ---
 
@@ -27,13 +27,12 @@ MIXTAPE CLUB uses a **hybrid SSR/ISR frontend + serverless Firebase backend** ar
                 │ Public SSR/ISR Reads              │ Authenticated / Signed APIs
                 ▼                                   ▼
 ┌───────────────────────────────┐   ┌─────────────────────────────────────┐
-│   Vercel Edge / Next.js Node  │   │   Firebase Platform                 │
+│   Cloudflare + OpenNext Node  │   │   Firebase Platform                 │
 │   - SSR / ISR Public Pages    │   │   - Firebase Auth (Admin / Staff)   │
 │   - OG Image & Sitemap Gen    │   │   - Cloud Firestore (Primary DB)    │
 │   - API Routes (Form intake,  │◄──┤   - Firebase Storage (Media/Posters)│
-│     Order Init, Revalidation) │   │   - Cloud Functions (Webhooks,      │
-└───────────────┬───────────────┘   │     QR generation, Email triggers)  │
-                │                   └──────────────┬──────────────────────┘
+│     Order Init, Revalidation) │   │   - Cloud Functions (Scheduled CRON)│
+└───────────────┬───────────────┘   └──────────────┬──────────────────────┘
                 │                                  │
                 ▼                                  ▼
 ┌───────────────────────────────┐   ┌─────────────────────────────────────┐
@@ -63,7 +62,7 @@ MIXTAPE CLUB uses a **hybrid SSR/ISR frontend + serverless Firebase backend** ar
 | **Payments** | **Razorpay** | Native Indian UPI, cards, wallets, netbanking; server-side order creation & HMAC-SHA256 webhook verification. |
 | **Email** | **Resend** | High-deliverability transactional emails (Club Pass welcome, ticket QR delivery, artist app confirmation, admin alerts). |
 | **Bot Protection** | **Cloudflare Turnstile** | Invisible/low-friction spam defense on public `/get-involved` forms without UX degradation. |
-| **Hosting & DNS** | **Vercel** | Native Next.js 16 support, preview deployments per PR, edge caching, custom domain `mixtapeclub.in`. |
+| **Hosting & Edge CDN** | **Cloudflare (Pages / Workers + `@opennextjs/cloudflare`)** | Global edge caching, preview deployments per PR, and `nodejs_compat` support for Next.js 16 SSR/ISR and `firebase-admin` API routes (recommended by Cloudflare over legacy Edge-only `next-on-pages`). |
 
 ---
 
@@ -139,6 +138,9 @@ mixtape-club/
 │   │   └── ui/                          # Button, Badge, Modal, Input, Skeleton
 │   │
 │   ├── lib/
+│   │   ├── analytics/gtag.ts            # GA4 event taxonomy helper
+│   │   ├── data/seed.ts                 # Curated fallback data (Diwali Jam Night + artists + gallery)
+│   │   ├── site-config.ts               # Brand, nav, pillar, and @mixtapeclub.live social config
 │   │   ├── firebase/
 │   │   │   ├── client.ts                # Firebase Web SDK singleton
 │   │   │   ├── admin.ts                 # Firebase Admin SDK (server-only)
@@ -159,6 +161,11 @@ mixtape-club/
 ├── docs/                                # Product, Design, TRD, Flows, Plan, Backend & Security docs
 ├── reference/                           # Original concept notes & saved HTML reference
 ├── public/
+│   ├── images/
+│   │   ├── hero-concert.webp
+│   │   ├── pillar-01.webp .. pillar-04.webp
+│   │   ├── artist-01.webp .. artist-03.webp
+│   │   └── diwali-jam/                  # Optimized real Diwali Jam Night photos & posters
 │   └── logos/
 │       ├── logo-mark-dark.webp          # Trimmed from brand/logo/Dark BG.png
 │       ├── logo-lockup-dark.webp        # Trimmed from brand/logo/Dark BG (2).png
@@ -208,7 +215,7 @@ mixtape-club/
   2. Verify Cloudflare Turnstile token server-side.
   3. Enforce IP rate limit (e.g., max 5 submissions / 10 min per IP).
   4. Write record via Firebase Admin SDK with server timestamps (`consentTimestamp`).
-  5. Trigger Resend confirmation email to the user + optional alert to `team@mixtapeclub.in`.
+  5. Trigger Resend confirmation email to the user + optional alert to `mixtapeclub.events@gmail.com`.
   6. For Waitlist / Club Pass retrieval, return generic non-enumerable responses (`"Check your inbox if you're registered"`) to prevent email enumeration.
 
 ### 4.5 Email & WhatsApp Integrations
@@ -235,5 +242,5 @@ mixtape-club/
 | **LCP (Largest Contentful Paint)** | `< 2.5s` on 4G mobile | Priority hero `<Image>`, preloaded `Anton` & `Inter` fonts, zero render-blocking scripts. |
 | **CLS (Cumulative Layout Shift)** | `< 0.05` | Explicit aspect ratios on posters/cards and stored `width`/`height` on gallery items. |
 | **INP (Interaction to Next Paint)** | `< 200ms` | Lightweight client hydration; heavy admin/QR scanner bundles code-split behind `/admin`. |
-| **Lighthouse Score** | `>= 90` Performance, `>= 95` Accessibility & SEO | Automated Lighthouse CI checks on Vercel preview deployments. |
+| **Lighthouse Score** | `>= 90` Performance, `>= 95` Accessibility & SEO | Automated Lighthouse CI checks on Cloudflare preview deployments. |
 | **Error Budget & Uptime** | `99.9%` public availability | ISR stale-while-revalidate fallback; graceful empty states when queries return 0 docs. |

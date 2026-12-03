@@ -1,8 +1,9 @@
-# MIXTAPE CLUB — Deployment, Environments & Operations Runbook
+# MIXTAPE CLUB® — Deployment, Environments & Operations Runbook
 
 **Version:** 1.0  
-**Target Hosting:** Vercel (Next.js App Router) + Firebase (Auth, Firestore, Storage, Scheduled Functions v2)  
-**Proposed Domain:** `mixtapeclub.in` *(confirm ownership before DNS cutover)*  
+**Target Hosting:** Cloudflare (Pages / Workers via `@opennextjs/cloudflare` with `nodejs_compat`) + Firebase (Auth, Firestore, Storage, Scheduled Functions v2)  
+**Domain Note:** Custom domain optional / deferred for Phase 1; Cloudflare `*.pages.dev` / `*.workers.dev` URL works out of the box via `NEXT_PUBLIC_SITE_URL`.  
+**Adapter Note:** Next.js 16 Route Handlers use Node.js APIs (`firebase-admin`, `crypto`, `resend`). Cloudflare recommends deploying Next.js 16 via `@opennextjs/cloudflare` (`nodejs_compat`) rather than legacy Edge-only `@cloudflare/next-on-pages`.  
 
 ---
 
@@ -11,8 +12,8 @@
 | Environment | Branch | URL | Firebase Project | Razorpay Mode |
 | :--- | :--- | :--- | :--- | :--- |
 | **Local** | `feature/*` | `http://localhost:3000` | `mixtape-club-dev` (or Emulator Suite) | Test Keys |
-| **Staging / Preview** | PR / `staging` | `*.vercel.app` (protected or `noindex`) | `mixtape-club-staging` | Test Keys |
-| **Production** | `main` | `https://mixtapeclub.in` *(proposed)* | `mixtape-club-prod` | Live Keys *(Phase 3)* |
+| **Staging / Preview** | PR / `staging` | `*.pages.dev` / `*.workers.dev` (protected or `noindex`) | `mixtape-club-staging` | Test Keys |
+| **Production** | `main` | Cloudflare URL (or custom domain) | `mixtape-club-prod` | Live Keys *(Phase 3)* |
 
 ---
 
@@ -30,7 +31,7 @@
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 ID (`G-XXXXXXXXXX`) |
 | `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Razorpay public key ID *(Phase 3)* |
 
-### 2.2 Server-Only Secrets (Vercel Encrypted Env Vars — NEVER `NEXT_PUBLIC_`)
+### 2.2 Server-Only Secrets (Cloudflare Encrypted Secrets / Env Vars — NEVER `NEXT_PUBLIC_`)
 | Variable | Purpose |
 | :--- | :--- |
 | `FIREBASE_ADMIN_PROJECT_ID` | Firebase Admin SDK project ID |
@@ -38,7 +39,7 @@
 | `FIREBASE_ADMIN_PRIVATE_KEY` | Service account private key (escaped `\n`) |
 | `TURNSTILE_SECRET_KEY` | Server-side bot token verification |
 | `RESEND_API_KEY` | Transactional email API key |
-| `EMAIL_FROM_ADDRESS` | Verified sender (e.g. `MIXTAPE CLUB <hello@mixtapeclub.in>`) |
+| `EMAIL_FROM_ADDRESS` | Verified sender (or `onboarding@resend.dev` in test; e.g. `MIXTAPE CLUB <mixtapeclub.events@gmail.com>`) |
 | `REVALIDATE_SECRET` | Internal cache invalidation secret |
 | `POLICY_VERSION` | Current consent policy version string (e.g. `v1.0-2026-12`) |
 | `RAZORPAY_KEY_SECRET` | Order signing & redirect verification *(Phase 3)* |
@@ -49,15 +50,17 @@
 
 ## 3. Provisioning & First-Time Setup Steps
 
-1. **Domain & DNS:** Confirm ownership of `mixtapeclub.in` (or chosen domain). Point apex `@` / `www` to Vercel DNS.
-2. **Resend Email Auth:** Add Resend SPF, DKIM, and DMARC DNS records; verify sending domain before going live so RSVP/ticket emails avoid spam folders.
-3. **Firebase Setup:**
+1. **Domain & Email (Optional):** Deploy on your Cloudflare project URL directly (or bind a custom domain + Resend SPF/DKIM/DMARC records later if/when purchased).
+2. **Firebase Setup:**
    - Enable Email/Password and Google providers in Firebase Auth.
    - Deploy `firestore.rules`, `firestore.indexes.json`, and `storage.rules` via Firebase CLI (`firebase deploy --only firestore,storage`).
-   - Run one-time Admin SDK bootstrap script (`scripts/set-admin-claim.ts`) to assign `{ role: "admin" }` to the founder's Firebase UID.
-4. **Cloudflare Turnstile:** Register `mixtapeclub.in` + `localhost` + preview wildcard domains and store keys in Vercel.
-5. **Vercel Deployment:** Connect repository, configure environment variables per environment (`Preview` vs `Production`), enable Vercel Web Analytics/Speed Insights (optional), and enforce `noindex` header on Preview deployments.
-6. **Phase 3 Scheduled Cleanup (Firebase Cloud Functions v2):** Upgrade Firebase to Blaze plan and deploy scheduled function `releaseExpiredPendingOrders` (every 5 minutes).
+   - Run one-time Admin SDK bootstrap script (`node scripts/set-admin-claim.mjs <email> admin`) to assign `{ role: "admin" }` to the founder's Firebase UID.
+3. **Cloudflare Turnstile:** Register `localhost` + your Cloudflare preview/production domain(s) and store keys in Cloudflare Secrets / Env Vars.
+4. **Cloudflare Deployment (`@opennextjs/cloudflare`):**
+   - Run `npx @opennextjs/cloudflare migrate` (or configure `wrangler.jsonc` with `"compatibility_flags": ["nodejs_compat"]`).
+   - Connect `yash-ghodele/MixtapeClub` in the Cloudflare Dashboard (Workers & Pages → Git integration) with build command `npx @opennextjs/cloudflare build` and deploy command `npx @opennextjs/cloudflare deploy`.
+   - Configure environment variables per environment (`Preview` vs `Production`) and enforce `noindex` headers on Preview deployments.
+5. **Phase 3 Scheduled Cleanup (Firebase Cloud Functions v2):** Upgrade Firebase to Blaze plan and deploy scheduled function `releaseExpiredPendingOrders` (every 5 minutes).
 
 ---
 
@@ -66,8 +69,8 @@
 | Signal | Tool | Alert / Action |
 | :--- | :--- | :--- |
 | **Uptime & Health** | `/api/health` + BetterStack / UptimeRobot (`1-min` check) | Alert on non-200 response or >3s latency |
-| **Runtime & API Errors** | Vercel Logs + Sentry (recommended) | Alert on unhandled `500`s in `/api/events/rsvp`, `/api/forms/*`, `/api/webhooks/razorpay` |
-| **Payment Reconciliation** | `orders` status `needs_refund` + Razorpay Dashboard | Immediate Resend alert to `team@mixtapeclub.in` if a captured payment hits sellout |
+| **Runtime & API Errors** | Cloudflare Logs / Observability + Sentry (recommended) | Alert on unhandled `500`s in `/api/events/rsvp`, `/api/forms/*`, `/api/webhooks/razorpay` |
+| **Payment Reconciliation** | `orders` status `needs_refund` + Razorpay Dashboard | Immediate Resend alert to `mixtapeclub.events@gmail.com` if a captured payment hits sellout |
 | **Admin Activity** | Firestore `audit_logs` | Immutable trail viewable by `admin` in `/admin/settings` |
 | **Product Conversions** | Google Analytics 4 | Track `view_experience`, `submit_rsvp`, `waitlist_signup`, `artist_app_submit`, `ticket_purchase_complete` |
 
@@ -86,5 +89,5 @@
    - Admin verifies requestor email ownership, anonymizes/deletes PII from `members`, `applications`, `rsvps` (retaining only legally required anonymized financial invoice records for Phase 3 paid orders where applicable), and logs `member.delete` in `audit_logs`.
 
 ### 5.3 Incident Response (Event-Day Runbook)
-- **Hero / Content Mistake Live:** Fix in `/admin` and click Save (triggers `/api/revalidate`); if Vercel deployment issue, use Vercel **Instant Rollback** to the last known healthy deployment.
+- **Hero / Content Mistake Live:** Fix in `/admin` and click Save (triggers `/api/revalidate`); if deployment issue, use Cloudflare Dashboard **Rollback** to the last known healthy version.
 - **Gate Check-In Slowness / Issue (Phase 3):** Fall back to `/admin/checkin` manual attendee lookup by `ticketCode` / email, or exported verified attendee CSV downloaded 1 hour prior to doors opening as an emergency gate sheet.

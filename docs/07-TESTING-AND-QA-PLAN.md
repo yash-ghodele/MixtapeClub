@@ -23,7 +23,7 @@
 ### 2.1 Public Experience & Design Fidelity
 - [ ] All 9 homepage sections render cleanly with zero layout shift (`CLS < 0.05`) across `375px`, `768px`, `1280px`, and `1440px` viewports.
 - [ ] Logo assets use `Dark BG.png` / `Dark BG (2).png` (with `#FFF7EE` outer keyline) on dark surfaces (`#111111`–`#292929`) and `Light BG (2).png` on light email/print templates.
-- [ ] `MIXTAPE CLUB` / `MIXTAPE CLUB™` is used consistently (no unverified `®` mark).
+- [ ] `MIXTAPE CLUB®` branding, `@mixtapeclub.live`, and `mixtapeclub.events@gmail.com` are used consistently across nav, hero, footer, and legal pages.
 - [ ] Hero background video (if enabled) is `muted`, `playsInline`, has a WebP poster, and swaps to the static poster when `prefers-reduced-motion: reduce` is active.
 - [ ] Brand marquee pauses on hover and stops cleanly under `prefers-reduced-motion: reduce`.
 - [ ] Artist Spotlight & Directory never label an artist as an official collective member unless `isOfficialMember === true`.

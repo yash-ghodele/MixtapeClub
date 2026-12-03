@@ -1,8 +1,9 @@
-# MIXTAPE CLUB — Consolidated Development Brief (Source of Truth)
+# MIXTAPE CLUB® — Consolidated Development Brief (Source of Truth)
 
-**Version:** 1.0 (Post-Review Hardened Specification)  
-**Proposed Domain:** `mixtapeclub.in` *(pending purchase & DNS verification)*  
-**Brand Mark:** `MIXTAPE CLUB` or `MIXTAPE CLUB™` *(reserve `®` until trademark registration is confirmed)*  
+**Version:** 1.0  
+**Location & Identity:** Chhatrapati Sambhajinagar, Maharashtra · `@mixtapeclub.live` · `mixtapeclub.events@gmail.com` · Founder: Yash Ghodele  
+**Hosting:** Cloudflare (Pages / Workers via `@opennextjs/cloudflare` with `nodejs_compat`) — custom domain & Resend DNS optional / deferred post-MVP  
+**Brand Mark:** `MIXTAPE CLUB®`  
 
 ---
 
@@ -79,12 +80,12 @@ Build the digital home of **MIXTAPE CLUB**—an independent live music collectiv
 
 | File | Purpose |
 | :--- | :--- |
-| [00-CONSOLIDATED-DEVELOPMENT-BRIEF.md](file:///d:/Mixtape%20Club/Website/docs/00-CONSOLIDATED-DEVELOPMENT-BRIEF.md) | Single developer-ready source of truth (this document) |
-| [01-PRD.md](file:///d:/Mixtape%20Club/Website/docs/01-PRD.md) | Product vision, personas, KPIs, and functional requirements |
-| [02-DESIGN-SPEC.md](file:///d:/Mixtape%20Club/Website/docs/02-DESIGN-SPEC.md) | Palette, typography, components, motion, and official logo guidelines |
-| [03-TECHNICAL-ARCHITECTURE.md](file:///d:/Mixtape%20Club/Website/docs/03-TECHNICAL-ARCHITECTURE.md) | Next.js 16 + Firebase + Resend + Razorpay architecture & ownership boundaries |
-| [04-APP-FLOW.md](file:///d:/Mixtape%20Club/Website/docs/04-APP-FLOW.md) | Route inventory, user journeys, admin flows, and edge-case matrix |
-| [05-PHASE-IMPLEMENTATION-PLAN.md](file:///d:/Mixtape%20Club/Website/docs/05-PHASE-IMPLEMENTATION-PLAN.md) | Phase 1–4 rollout and Sprint 1–4 MVP execution plan |
-| [06-BACKEND-SCHEMA-AND-SECURITY.md](file:///d:/Mixtape%20Club/Website/docs/06-BACKEND-SCHEMA-AND-SECURITY.md) | Firestore schemas, composite indexes, Storage layout, security rules & hardening |
-| [07-TESTING-AND-QA-PLAN.md](file:///d:/Mixtape%20Club/Website/docs/07-TESTING-AND-QA-PLAN.md) | Test strategy, Phase 1–3 acceptance criteria, and Lighthouse/WCAG targets |
-| [08-DEPLOYMENT-AND-OPERATIONS.md](file:///d:/Mixtape%20Club/Website/docs/08-DEPLOYMENT-AND-OPERATIONS.md) | Environments, env vars, DNS/Resend/Firebase setup, backups, DPDPA & incident runbooks |
+| [00-CONSOLIDATED-DEVELOPMENT-BRIEF.md](./00-CONSOLIDATED-DEVELOPMENT-BRIEF.md) | Single developer-ready source of truth (this document) |
+| [01-PRD.md](./01-PRD.md) | Product vision, personas, KPIs, and functional requirements |
+| [02-DESIGN-SPEC.md](./02-DESIGN-SPEC.md) | Palette, typography, components, motion, and official logo guidelines |
+| [03-TECHNICAL-ARCHITECTURE.md](./03-TECHNICAL-ARCHITECTURE.md) | Next.js 16 + Firebase + Resend + Razorpay architecture & ownership boundaries |
+| [04-APP-FLOW.md](./04-APP-FLOW.md) | Route inventory, user journeys, admin flows, and edge-case matrix |
+| [05-PHASE-IMPLEMENTATION-PLAN.md](./05-PHASE-IMPLEMENTATION-PLAN.md) | Phase 1–4 rollout and Sprint 1–4 MVP execution plan |
+| [06-BACKEND-SCHEMA-AND-SECURITY.md](./06-BACKEND-SCHEMA-AND-SECURITY.md) | Firestore schemas, composite indexes, Storage layout, security rules & hardening |
+| [07-TESTING-AND-QA-PLAN.md](./07-TESTING-AND-QA-PLAN.md) | Test strategy, Phase 1–3 acceptance criteria, and Lighthouse/WCAG targets |
+| [08-DEPLOYMENT-AND-OPERATIONS.md](./08-DEPLOYMENT-AND-OPERATIONS.md) | Environments, env vars, Cloudflare/Firebase setup, backups, DPDPA & incident runbooks |

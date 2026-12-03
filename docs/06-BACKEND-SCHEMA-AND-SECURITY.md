@@ -506,7 +506,7 @@ service firebase.storage {
 ## 5. Application & API Security Controls
 
 ### 5.1 Environment & Secrets Hygiene
-All secrets reside exclusively in server environment variables (`.env.local` locally, Vercel Encrypted Env Vars in production), never prefixed with `NEXT_PUBLIC_`:
+All secrets reside exclusively in server environment variables (`.env.local` locally, Cloudflare Encrypted Secrets / Env Vars in production), never prefixed with `NEXT_PUBLIC_`:
 - `FIREBASE_ADMIN_PROJECT_ID`, `FIREBASE_ADMIN_CLIENT_EMAIL`, `FIREBASE_ADMIN_PRIVATE_KEY`
 - `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`
 - `RESEND_API_KEY`
@@ -518,7 +518,7 @@ All secrets reside exclusively in server environment variables (`.env.local` loc
 1. **Input Validation:** Every `POST` route parses JSON with strict `Zod` schemas, stripping unknown keys and enforcing max string lengths and safe URL protocols (`https://` only—reject `javascript:` URIs in artist/event links).
 2. **Bot, Enumeration & Consent Controls:**
    - All `/api/forms/*` and `/api/events/rsvp` endpoints verify `cf-turnstile-response` against Cloudflare's `/siteverify` API before touching Firestore.
-   - Apply sliding-window IP rate limiting (Upstash Redis or Vercel Edge Middleware / in-memory fallback) — e.g., `5 req / 10 min` for forms/RSVPs, `10 req / min` for order creation.
+   - Apply sliding-window IP rate limiting (Upstash Redis, Cloudflare Rate Limiting, or in-memory fallback) — e.g., `5 req / 10 min` for forms/RSVPs, `10 req / min` for order creation.
    - Store separate `emailMarketingConsent` and `whatsappMarketingConsent` booleans with `consentTimestamp` and `policyVersion`; honor `/unsubscribe` immediately without requiring login.
    - Waitlist/Club Pass signup and retrieval endpoints always return generic, non-enumerable messages so attackers cannot probe whether an email is registered.
 3. **Payment Integrity:**

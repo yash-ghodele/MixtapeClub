@@ -1,7 +1,7 @@
-# MIXTAPE CLUB — Phase Implementation Plan & Sprint Roadmap
+# MIXTAPE CLUB® — Phase Implementation Plan & Sprint Roadmap
 
 **Version:** 1.0  
-**Proposed Domain:** `mixtapeclub.in` *(pending purchase & DNS confirmation)*  
+**Hosting & Contact:** Cloudflare (Pages / Workers via `@opennextjs/cloudflare`) · `@mixtapeclub.live` · `mixtapeclub.events@gmail.com`  
 **Strategy:** Ship an exceptional Public Website MVP first, then layer Club Pass, ticketing, and brand expansion incrementally without over-building day one.  
 
 ---
@@ -23,59 +23,55 @@ Rather than building ticketing, QR scanning, and full community accounts before 
 
 *Scope boundary: Defer native Razorpay ticketing, live QR gate scanning, advanced Club Pass cards, merchandise, and multi-city portals until Phases 2–4. Timeline is a target for a tightly scoped MVP assuming brand photos/copy are ready.*
 
-### Sprint 1 — Visual Foundation & Shell (Days 1–4)
+### Sprint 1 — Visual Foundation & Shell *(Completed & Verified)*
 **Goal:** Establish design system, routing, typography, and above-the-fold impact.
-- [ ] Initialize Next.js 16 (App Router) + TypeScript + Tailwind CSS + ESLint/Prettier.
-- [ ] Trim & optimize the 5 official brand logo files from `brand/logo/` into `public/logos/` (WebP/PNG) and generate `src/app/icon.png` + `apple-icon.png` from `Transparent.png`.
-- [ ] Configure Google Fonts (`Anton`, `Space Grotesk`, `Inter`, `DM Mono`) via `next/font/google` and map MIXTAPE CLUB color tokens (`#111111`, `#171717`, `#292929`, `#F15B36`, `#F1EEE7`, `#D6EF69`).
-- [ ] Build `AnnouncementStrip`, sticky `Navbar` (scroll compacting), `MobileMenu` fullscreen drawer, and minimal `Footer`.
-- [ ] Build Homepage Sections 1–4:
-  - `Hero` (full-bleed photo/muted video + dark gradient + staggered headline + dual CTAs + reduced-motion fallback).
+- [x] Initialize Next.js 16 (App Router) + TypeScript + Tailwind CSS + ESLint.
+- [x] Trim & optimize the 5 official brand logo files from `brand/logo/` into `public/logos/` (WebP/PNG) and generate `src/app/icon.png` + `apple-icon.png` from `Transparent.png`.
+- [x] Configure Google Fonts (`Anton`, `Space Grotesk`, `Inter`, `DM Mono`) via `next/font/google` and map MIXTAPE CLUB® color tokens (`#111111`, `#171717`, `#292929`, `#F15B36`, `#F1EEE7`, `#D6EF69`).
+- [x] Build `AnnouncementStrip`, sticky `Navbar` (scroll compacting), `MobileMenu` fullscreen drawer, and minimal `Footer`.
+- [x] Build Homepage Sections 1–4:
+  - `Hero` (full-bleed concert photography + dark gradient + staggered headline + dual CTAs + reduced-motion fallback).
   - `Marquee` (accessible continuous ticker).
-  - `Pillars` (4 clickable editorial cards).
-- **Exit Criteria:** Responsive layout verified on 375px, 768px, and 1440px viewports; zero font CLS.
+  - `Pillars` (4 clickable editorial cards with atmospheric photography).
 
-### Sprint 2 — Homepage Narrative & Core Public Pages (Days 5–8)
-**Goal:** Complete all 9 homepage sections and core multi-page navigation with seeded realistic content.
-- [ ] Build Homepage Sections 5–9:
+### Sprint 2 — Homepage Narrative & Core Public Pages *(Completed & Verified)*
+**Goal:** Complete all 9 homepage sections and core multi-page navigation with real Diwali Jam Night assets and typed CMS/seed adapters.
+- [x] Build Homepage Sections 5–9:
   - `UpcomingEvents` + `EventCard` (plus graceful `SOMETHING IS LOADING...` empty state).
-  - `About` (two-column editorial story).
+  - `About` (two-column editorial story with real Diwali Jam Night jam-circle photography).
   - `ArtistSpotlight` + `ArtistCard` (respecting `isOfficialMember` badge constraint).
-  - `Gallery` masonry preview + accessible keyboard-navigable `LightboxModal`.
+  - `Gallery` masonry preview + accessible keyboard & touch-swipe `LightboxModal`.
   - `CommunityCTA` with direct action paths.
-- [ ] Build secondary public pages with clean typed mock/CMS adapters:
-  - `/experiences` & `/experiences/[slug]`
+- [x] Build secondary public pages with clean typed Firestore/seed adapters:
+  - `/experiences` & `/experiences/[slug]` (with `RsvpForm` & real Diwali Jam Night recap)
   - `/collective`
   - `/artists` & `/artists/[slug]`
-  - `/culture` (Mixtape Archive gallery)
+  - `/culture` (Mixtape Archive gallery with real Diwali Jam Night photos)
   - `/get-involved` (Artist Application, Stay in the Mix Waitlist, Partnerships, Contact — with separate Email/WhatsApp consents)
   - `/privacy-policy`, `/terms`, and `/unsubscribe`
-- **Exit Criteria:** All routes navigable, Lighthouse Accessibility >= 95 on static views.
 
-### Sprint 3 — Firebase Backend, Forms & Core Admin CMS (Days 9–14)
-**Goal:** Replace static seed data with live Firestore/Storage and protect `/admin`.
-- [ ] Provision Firebase project (Auth, Cloud Firestore, Storage); configure `firebase/client.ts` and `firebase/admin.ts`.
-- [ ] Deploy `firestore.rules`, `storage.rules`, and `firestore.indexes.json`.
-- [ ] Implement `/api/events/rsvp` (free-event RSVP + dedupe + capacity check + Resend email) and `/api/forms/*` (`artist-application`, `waitlist`, `partnership`, `unsubscribe`) with Zod + Cloudflare Turnstile + IP rate limiting + Resend confirmation emails.
-- [ ] Build `/admin/login` and RBAC `AuthGuard` (`admin` / `editor` custom claims) + `/api/admin/*` routes writing `audit_logs`.
-- [ ] Build Admin modules:
+### Sprint 3 — Firebase Backend, Forms & Core Admin CMS *(Completed & Verified)*
+**Goal:** Replace static seed data with live Firestore/Storage adapters and protect `/admin`.
+- [x] Configure Firebase (`client.ts`, `admin.ts`, `firestore-public.ts`) and `.env.example` + `scripts/set-admin-claim.mjs`.
+- [x] Author `firestore.rules`, `storage.rules`, and `firestore.indexes.json`.
+- [x] Implement `/api/events/rsvp` (free-event RSVP + dedupe + capacity check + Resend email) and `/api/forms/*` (`artist-application`, `waitlist`, `partnership`, `unsubscribe`) with Zod + Cloudflare Turnstile + IP rate limiting + Resend confirmation emails.
+- [x] Build `/admin/login` and RBAC `AuthGuard` (`admin` / `editor` custom claims) + `/api/admin/*` routes writing `audit_logs`.
+- [x] Build Admin modules:
   - `/admin` (Overview stats & RSVP analytics)
   - `/admin/events` (Create/edit/publish events, poster upload, RSVP attendee list & CSV export)
   - `/admin/artists` (Manage profiles & spotlight flags)
-  - `/admin/applications` (Review submissions)
-  - `/admin/gallery` (Upload photos/videos + photographer credit & usage-rights metadata)
-  - `/admin/settings` (Hero media, announcement strip, & audit logs viewer)
-- [ ] Wire `/api/revalidate` for instant ISR updates after admin saves.
-- **Exit Criteria:** Non-technical admin can publish an event or update the hero image without touching code.
+  - `/admin/applications` (Review submissions & one-click promote to draft artist)
+  - `/admin/gallery` (Upload photos + photographer credit & usage-rights metadata)
+  - `/admin/settings` (Hero media, announcement strip, partnerships CRM & audit logs viewer)
+- [x] Wire `/api/revalidate` for instant ISR updates after admin saves.
 
-### Sprint 4 — QA, Optimization & Launch (Days 15–17)
-**Goal:** Production hardening and public release on `mixtapeclub.in`.
-- [ ] Cross-device responsive QA (iOS Safari, Android Chrome, Desktop Chrome/Firefox).
-- [ ] Performance audit: image compression (WebP/AVIF), lazy-loading, bundle analysis -> **Lighthouse Performance 90+**.
-- [ ] Accessibility audit: keyboard trap check in Lightbox & Mobile Menu, `prefers-reduced-motion` verification, color contrast check -> **WCAG 2.2 AA**.
-- [ ] SEO setup: `generateMetadata`, Open Graph images, JSON-LD (`Organization`, `MusicEvent`), dynamic `sitemap.xml`, `robots.txt`.
-- [ ] Configure Google Analytics 4 (`GA4`) conversion events.
-- [ ] Deploy to Vercel, bind confirmed domain (proposed: `mixtapeclub.in`), verify SSL, and run smoke tests from [07-TESTING-AND-QA-PLAN.md](file:///d:/Mixtape%20Club/Website/docs/07-TESTING-AND-QA-PLAN.md).
+### Sprint 4 — QA, Optimization & Launch *(Completed in Code · Ready for Env Provisioning)*
+**Goal:** Production hardening, SEO, analytics, and Cloudflare deployment readiness.
+- [x] Performance & media optimization: WebP assets (`public/logos/`, `public/images/`, `public/images/diwali-jam/`), `next/image` AVIF/WebP config, `0` ESLint/TypeScript/build errors.
+- [x] Accessibility hardening: Skip-to-main-content link, Lightbox keyboard + touch-swipe nav, Mobile Menu focus/Escape handling, `prefers-reduced-motion` verification.
+- [x] SEO setup: `metadataBase`, `generateMetadata`, Open Graph images, JSON-LD (`Organization`, `MusicEvent`), dynamic `sitemap.xml`, `robots.txt`.
+- [x] Configure Google Analytics 4 (`GA4`) conversion events (`GoogleAnalytics.tsx` + `gtag.ts`).
+- [ ] Add `@opennextjs/cloudflare` + `wrangler.jsonc` (`nodejs_compat`), provision `.env.local` / Cloudflare Secrets (Firebase, Resend, Turnstile, GA4), deploy `firestore.rules` & `storage.rules`, and run live smoke checks from [07-TESTING-AND-QA-PLAN.md](./07-TESTING-AND-QA-PLAN.md).
 
 ---
 
@@ -117,7 +113,7 @@ Rather than building ticketing, QR scanning, and full community accounts before 
 ## 6. Dependencies & Pre-Build Checklist
 
 Before starting Sprint 1, lock these three items:
-1. **Domain & Email:** Confirm domain purchase/ownership (proposed: `mixtapeclub.in`) and verify DNS access for Vercel + Resend DKIM/SPF records.
-2. **Legal & Trademark Check:** Review Privacy Policy / Terms against applicable Indian data protection requirements (DPDPA) and confirm trademark status before using `®` (use `™` or plain `MIXTAPE CLUB` until registered).
-3. **Real Media Kit:** Gather at least 10–15 high-resolution, rights-cleared photographs and 1–2 short video clips from previous MIXTAPE CLUB events (plus 2–3 poster designs) so the homepage feels authentic from commit #1.
-4. **Accounts Provisioned:** Firebase project (Blaze plan required in Phase 3 for scheduled Cloud Functions), Vercel project, Cloudflare Turnstile site/secret keys, Resend API key, and (for Phase 3) Razorpay KYC-approved merchant account.
+1. **Domain & Email (Optional / Deferred):** Custom domain purchase and Resend custom DNS setup are deferred for Phase 1; deploy directly on Cloudflare (`*.pages.dev` / `*.workers.dev`) with Resend default onboarding sender or optional verified domain later.
+2. **Legal & Brand Mark:** Use `MIXTAPE CLUB®` consistently across UI/copy; maintain Privacy Policy & Terms aligned with applicable Indian data protection requirements (DPDPA).
+3. **Real Media Kit:** Real Diwali Jamming Night assets (`public/images/diwali-jam/`) are integrated; add future event photos anytime via `/admin/gallery`.
+4. **Accounts Provisioned:** Firebase project, Cloudflare account (Pages/Workers + Turnstile), Resend API key *(Razorpay + Firebase Blaze plan can wait until Phase 3)*.

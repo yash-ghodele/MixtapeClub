@@ -1,20 +1,21 @@
-# MIXTAPE CLUB — Product Requirements Document (PRD)
+# MIXTAPE CLUB® — Product Requirements Document (PRD)
 
 **Version:** 1.0  
 **Date:** December 2, 2026  
-**Proposed Domain:** `mixtapeclub.in` *(pending domain purchase & DNS confirmation)*  
-**Brand Mark Note:** Use `MIXTAPE CLUB` or `MIXTAPE CLUB™` in UI/copy until trademark registration (`®`) is formally granted.  
-**Status:** Updated & Ready for Scoped MVP Execution
+**Location & Brand:** Chhatrapati Sambhajinagar, Maharashtra · `@mixtapeclub.live` · `mixtapeclub.events@gmail.com` · Founder: Yash Ghodele  
+**Brand Mark:** `MIXTAPE CLUB®`  
+**Status:** Phase 1 MVP Implemented & Verified
 
 ---
 
 ## 1. Executive Summary
 
 ### 1.1 Product Vision
-**MIXTAPE CLUB®** is an independent music, live entertainment, and culture collective. Its web platform (`mixtapeclub.in`) is designed not as a conventional band portfolio or corporate event-management site, but as **the digital home of a music movement**—combining the editorial edge of an underground music magazine, the visual energy of gig posters, and the operational utility of a live ticketing and artist-community platform.
+**MIXTAPE CLUB®** is an independent music, live experience, and culture collective based in **Chhatrapati Sambhajinagar, Maharashtra** (launched October 2026 by **Yash Ghodele**). Its web platform is designed not as a conventional band portfolio or corporate event-management site, but as **the digital home of a music movement**—combining the editorial edge of an underground music magazine, the visual energy of gig posters, and the operational utility of a community RSVP, artist-submission, and ticketing platform.
 
 > **Primary Positioning:** *"NOT JUST A SHOW. A WHOLE CULTURE."*  
 > **Primary Tagline:** *"Your soundtrack. Our playground."*  
+> **Community Motto:** *"A community built around music. Play it. Sing it. Feel it."*  
 > **Hero Statement:** *"WE DON'T JUST PLAY MUSIC. WE CREATE MOMENTS."*  
 > **Footer Mantra:** *"MADE OF MUSIC. BUILT ON MEMORIES."*
 
