@@ -1,0 +1,92 @@
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { Button } from "@/components/ui/Button";
+import { PILLARS } from "@/lib/site-config";
+
+export const metadata = {
+  title: "The Collective",
+  description:
+    "Launched in October 2026 in Chhatrapati Sambhajinagar, MIXTAPE CLUB® is a community built around music. Play it. Sing it. Feel it.",
+};
+
+export default function CollectivePage() {
+  return (
+    <section className="py-16 md:py-24">
+      <div className="editorial-container space-y-20">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+              03 / THE COLLECTIVE
+            </p>
+            <h1 className="mt-3 font-display text-5xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F1EEE7] sm:text-6xl md:text-7xl">
+              NOT JUST A SHOW.{" "}
+              <span className="text-[#F15B36]">A WHOLE CULTURE.</span>
+            </h1>
+            <p className="mt-6 font-sans text-base leading-relaxed text-[#F1EEE7]/85 sm:text-lg">
+              Launched in late October 2026 in Chhatrapati Sambhajinagar,
+              Maharashtra, MIXTAPE CLUB® started with a simple idea: local
+              musicians and music lovers deserve spaces built around shared
+              sound rather than commercial club noise.
+            </p>
+            <p className="mt-4 font-sans text-base leading-relaxed text-[#8C8982]">
+              Founded by <span className="text-[#F1EEE7]">Yash Ghodele</span>,
+              our gatherings blend rehearsed Bollywood, indie covers, and
+              original sets with open audience jam slots—following one rule:{" "}
+              <span className="text-[#F1EEE7]">Play it. Sing it. Feel it.</span>
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/get-involved?tab=artist">
+                PERFORM WITH US
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button href="/get-involved?tab=partner" variant="secondary">
+                PARTNER ON AN EVENT
+              </Button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[#292929]">
+              <Image
+                src="/images/diwali-jam/rehearsal-bts.webp"
+                alt="MIXTAPE CLUB® musicians rehearsing acoustic sets before Diwali Jam Night"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Pillars Overview */}
+        <div className="border-t border-[#292929] pt-14">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+            OUR FOUR PILLARS
+          </p>
+          <h2 className="mt-2 mb-10 font-heading text-3xl font-bold uppercase text-[#F1EEE7] sm:text-4xl">
+            HOW WE BUILD THE ROOM
+          </h2>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {PILLARS.map((p) => (
+              <div
+                key={p.index}
+                className="rounded-[4px] border border-[#292929] bg-[#171717] p-6 sm:p-8"
+              >
+                <span className="font-mono text-xs text-[#F15B36]">
+                  {p.index} / {p.subtitle}
+                </span>
+                <h3 className="mt-3 font-heading text-2xl font-bold uppercase text-[#F1EEE7]">
+                  {p.title}
+                </h3>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-[#8C8982] sm:text-base">
+                  {p.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
