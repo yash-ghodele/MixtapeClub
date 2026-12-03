@@ -7,10 +7,14 @@ import { EventCard } from "@/components/experiences/EventCard";
 import { Button } from "@/components/ui/Button";
 import {
   getArtistBySlug,
+  getPublishedArtists,
   getPublishedEvents,
 } from "@/lib/firebase/firestore-public";
 
-export const revalidate = 300;
+export async function generateStaticParams() {
+  const artists = await getPublishedArtists();
+  return artists.map((artist) => ({ slug: artist.slug }));
+}
 
 export async function generateMetadata({
   params,

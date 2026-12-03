@@ -1,7 +1,6 @@
 import { CultureFilterGallery } from "@/components/culture/CultureFilterGallery";
 import { getPublishedGallery } from "@/lib/firebase/firestore-public";
 
-export const revalidate = 300;
 export const metadata = {
   title: "Culture & Mixtape Archive",
   description:

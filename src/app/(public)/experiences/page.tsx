@@ -1,7 +1,6 @@
 import { ExperiencesFilterGrid } from "@/components/experiences/ExperiencesFilterGrid";
 import { getPublishedEvents } from "@/lib/firebase/firestore-public";
 
-export const revalidate = 300;
 export const metadata = {
   title: "Experiences",
   description:

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { GetInvolvedTabs } from "@/components/forms/GetInvolvedTabs";
 
 export const metadata = {
@@ -6,13 +7,7 @@ export const metadata = {
     "Join the Stay in the Mix waitlist, apply to perform with MIXTAPE CLUB®, or enquire about venue and brand partnerships.",
 };
 
-export default async function GetInvolvedPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tab?: string }>;
-}) {
-  const { tab } = await searchParams;
-
+export default function GetInvolvedPage() {
   return (
     <section className="py-12 md:py-24">
       <div className="editorial-container max-w-4xl">
@@ -29,7 +24,15 @@ export default async function GetInvolvedPage({
           </p>
         </div>
 
-        <GetInvolvedTabs initialTab={tab} />
+        <Suspense
+          fallback={
+            <div className="rounded-[4px] border border-[#292929] bg-[#171717] p-8 font-mono text-xs uppercase tracking-[0.08em] text-[#8C8982]">
+              LOADING FORM...
+            </div>
+          }
+        >
+          <GetInvolvedTabs />
+        </Suspense>
       </div>
     </section>
   );

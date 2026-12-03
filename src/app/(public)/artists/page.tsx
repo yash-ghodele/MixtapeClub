@@ -3,7 +3,6 @@ import { ArtistCard } from "@/components/artists/ArtistCard";
 import { Button } from "@/components/ui/Button";
 import { getPublishedArtists } from "@/lib/firebase/firestore-public";
 
-export const revalidate = 300;
 export const metadata = {
   title: "Artists",
   description:

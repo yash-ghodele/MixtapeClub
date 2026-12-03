@@ -14,8 +14,6 @@ import {
 
 import { SITE_CONFIG } from "@/lib/site-config";
 
-export const revalidate = 300;
-
 export default async function HomePage() {
   const [events, artists, galleryItems] = await Promise.all([
     getPublishedEvents(),
