@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#111111] p-5">
-      <div className="w-full max-w-md rounded-[4px] border border-[#292929] bg-[#171717] p-8">
+      <div className="w-full max-w-md rounded-[4px] border border-[#292929] bg-[#171717] p-6 sm:p-8">
         <div className="flex items-center gap-3 border-b border-[#292929] pb-5">
           <Image
             src="/logos/logo-mark-dark.webp"

@@ -7,7 +7,7 @@ export function Pillars() {
   return (
     <section
       id="what-we-do"
-      className="bg-[#111111] py-20 md:py-32"
+      className="bg-[#111111] py-14 md:py-32"
     >
       <div className="editorial-container">
         <div className="mb-12 flex flex-col gap-4 border-b border-[#292929] pb-8 md:mb-16 md:flex-row md:items-end md:justify-between">
@@ -34,7 +34,7 @@ export function Pillars() {
             <Link
               key={pillar.index}
               href={pillar.href}
-              className="group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[4px] border border-[#292929] bg-[#171717] p-6 transition-colors duration-300 hover:border-[#3D3D3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F15B36]"
+              className="group relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-[4px] border border-[#292929] bg-[#171717] p-5 transition-colors duration-300 hover:border-[#3D3D3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F15B36] sm:min-h-[280px] sm:p-6 lg:min-h-[300px]"
             >
               {/* Atmospheric background photography */}
               <Image

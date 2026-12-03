@@ -9,7 +9,7 @@ export function ArtistCard({ artist }: { artist: ArtistDoc }) {
       href={`/artists/${artist.slug}`}
       className="group flex flex-col overflow-hidden rounded-[4px] border border-[#292929] bg-[#171717] transition-colors duration-200 hover:border-[#3D3D3D] hover:bg-[#1E1E1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F15B36]"
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#111111]">
+      <div className="relative aspect-square w-full overflow-hidden bg-[#111111] sm:aspect-[4/5]">
         <Image
           src={artist.portraitUrl}
           alt={artist.name}

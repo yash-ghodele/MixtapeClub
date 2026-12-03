@@ -28,7 +28,7 @@ export function CultureFilterGallery({ items }: { items: GalleryMediaDoc[] }) {
             key={c.key}
             type="button"
             onClick={() => setCategory(c.key)}
-            className={`rounded-[2px] border px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] cursor-pointer transition-colors ${
+            className={`rounded-[2px] border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] cursor-pointer transition-colors sm:px-4 sm:text-xs sm:tracking-[0.08em] ${
               category === c.key
                 ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#111111]"
                 : "border-[#292929] bg-[#171717] text-[#F1EEE7]/80 hover:border-[#3D3D3D]"

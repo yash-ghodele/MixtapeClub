@@ -49,7 +49,7 @@ export default async function ArtistDetailPage({
   );
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="py-10 sm:py-14 md:py-20">
       <div className="editorial-container">
         <Link
           href="/artists"
@@ -85,7 +85,7 @@ export default async function ArtistDetailPage({
               )}
             </div>
 
-            <h1 className="font-display text-5xl uppercase leading-[0.95] text-[#F1EEE7] sm:text-6xl">
+            <h1 className="font-display text-4xl uppercase leading-[0.95] text-[#F1EEE7] sm:text-6xl">
               {artist.name}
             </h1>
             <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#8C8982]">

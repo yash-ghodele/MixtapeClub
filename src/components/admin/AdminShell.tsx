@@ -115,7 +115,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#111111] text-[#F1EEE7] md:flex-row">
-      <aside className="w-full shrink-0 border-b border-[#292929] bg-[#171717] p-5 md:w-64 md:border-r md:border-b-0">
+      <aside className="w-full shrink-0 border-b border-[#292929] bg-[#171717] p-4 sm:p-5 md:flex md:w-64 md:flex-col md:border-r md:border-b-0">
         <div className="flex items-center justify-between border-b border-[#292929] pb-4">
           <Link href="/admin" className="flex items-center gap-2.5">
             <Image
@@ -134,7 +134,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </span>
         </div>
 
-        <nav className="mt-5 flex flex-wrap gap-1 md:flex-col">
+        <nav
+          aria-label="Admin sections"
+          className="mt-4 flex gap-1.5 overflow-x-auto pb-1.5 md:mt-5 md:flex-col md:gap-1 md:overflow-visible md:pb-0"
+        >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active =
@@ -146,7 +149,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2.5 rounded-[2px] px-3 py-2 font-mono text-xs uppercase tracking-[0.06em] transition-colors ${
+                className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] px-3 py-2 font-mono text-xs uppercase tracking-[0.06em] transition-colors ${
                   active
                     ? "bg-[#F15B36] font-medium text-[#111111]"
                     : "text-[#F1EEE7]/80 hover:bg-[#292929] hover:text-[#F1EEE7]"
@@ -159,7 +162,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <div className="mt-8 space-y-2 border-t border-[#292929] pt-4">
+        <div className="mt-4 space-y-2 border-t border-[#292929] pt-3 md:mt-auto md:pt-4">
           <p className="truncate font-mono text-[11px] text-[#8C8982]">
             {user.email}
           </p>
@@ -188,7 +191,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <main className="flex-1 p-5 sm:p-8">{children}</main>
+      <main className="min-w-0 flex-1 p-4 sm:p-8">{children}</main>
     </div>
   );
 }

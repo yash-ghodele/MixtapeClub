@@ -12,13 +12,13 @@ const pathways = [
 
 export function CommunityCTA() {
   return (
-    <section className="border-t border-[#292929] bg-[#171717] py-20 md:py-32">
+    <section className="border-t border-[#292929] bg-[#171717] py-14 md:py-32">
       <div className="editorial-container">
-        <div className="rounded-[4px] border border-[#292929] bg-[#111111] p-8 sm:p-12 md:p-16">
+        <div className="rounded-[4px] border border-[#292929] bg-[#111111] p-6 sm:p-12 md:p-16">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
             06 / THE COMMUNITY
           </p>
-          <h2 className="mt-4 max-w-4xl font-display text-4xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F1EEE7] sm:text-6xl md:text-7xl">
+          <h2 className="mt-4 max-w-4xl font-display text-3xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F1EEE7] sm:text-6xl md:text-7xl">
             THE CLUB IS ALWAYS OPEN.{" "}
             <span className="text-[#F15B36]">FIND YOUR SOUND.</span>
           </h2>
@@ -29,7 +29,7 @@ export function CommunityCTA() {
           </p>
 
           <div className="mt-8">
-            <Button href="/get-involved" size="lg">
+            <Button href="/get-involved" size="lg" className="w-full sm:w-auto">
               BECOME PART OF THE CLUB
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>

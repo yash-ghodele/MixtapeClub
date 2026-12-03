@@ -99,7 +99,7 @@ export default function AdminEventsPage() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3 py-2 text-sm text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none";
+    "mt-1 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3 py-2 text-base text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none sm:text-sm";
 
   return (
     <div className="space-y-8">
@@ -204,7 +204,7 @@ export default function AdminEventsPage() {
         </div>
 
         <div className="flex flex-wrap items-end gap-3">
-          <div className="flex-1 min-w-[240px]">
+          <div className="min-w-0 flex-1 sm:min-w-[240px]">
             <label className="font-mono text-[11px] uppercase text-[#8C8982]">
               Poster URL *
             </label>

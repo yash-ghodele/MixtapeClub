@@ -53,7 +53,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#111111] px-5 py-6 text-[#F1EEE7] md:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#111111] px-5 py-5 text-[#F1EEE7] sm:py-6 md:hidden"
         >
           <div className="flex items-center justify-between border-b border-[#292929] pb-4">
             <Link
@@ -110,7 +110,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
                         <span className="font-mono text-xs text-[#F15B36]">
                           {item.index}
                         </span>
-                        <span className="font-display text-4xl uppercase tracking-[-0.01em] group-hover:text-[#F15B36]">
+                        <span className="font-display text-3xl uppercase tracking-[-0.01em] group-hover:text-[#F15B36] sm:text-4xl">
                           {item.label}
                         </span>
                       </span>
@@ -133,7 +133,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
 
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
               <a
                 href={SITE_CONFIG.socials.instagramUrl}
                 target="_blank"

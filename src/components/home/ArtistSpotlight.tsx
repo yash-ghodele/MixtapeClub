@@ -8,7 +8,7 @@ export function ArtistSpotlight({ artists }: { artists: ArtistDoc[] }) {
   if (featured.length === 0) return null;
 
   return (
-    <section className="border-t border-[#292929] bg-[#171717] py-20 md:py-32">
+    <section className="border-t border-[#292929] bg-[#171717] py-14 md:py-32">
       <div className="editorial-container">
         <div className="mb-12 flex flex-col gap-5 border-b border-[#292929] pb-8 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>

@@ -71,7 +71,7 @@ export function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label="Gallery image viewer"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#111111]/95 p-4 backdrop-blur-md sm:p-8"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#111111]/95 p-4 backdrop-blur-md sm:p-8"
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-4">
@@ -116,12 +116,12 @@ export function LightboxModal({
             onChangeIndex((activeIndex - 1 + items.length) % items.length)
           }
           aria-label="Previous image"
-          className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#2E2E2E] bg-[#171717]/85 text-[#F1EEE7] hover:border-[#F15B36] hover:text-[#F15B36] sm:left-2"
+          className="absolute left-1 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2E2E2E] bg-[#171717]/75 text-[#F1EEE7] backdrop-blur-sm hover:border-[#F15B36] hover:text-[#F15B36] sm:left-2 sm:h-11 sm:w-11"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
 
-        <div className="relative h-[65vh] w-full max-w-4xl">
+        <div className="relative h-[52vh] w-full max-w-4xl sm:h-[65vh]">
           <Image
             src={item.url}
             alt={item.caption || "MIXTAPE CLUB® moment"}
@@ -135,7 +135,7 @@ export function LightboxModal({
           type="button"
           onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
           aria-label="Next image"
-          className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#2E2E2E] bg-[#171717]/85 text-[#F1EEE7] hover:border-[#F15B36] hover:text-[#F15B36] sm:right-2"
+          className="absolute right-1 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2E2E2E] bg-[#171717]/75 text-[#F1EEE7] backdrop-blur-sm hover:border-[#F15B36] hover:text-[#F15B36] sm:right-2 sm:h-11 sm:w-11"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

@@ -94,7 +94,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="col-span-2 space-y-2.5 sm:col-span-1">
               <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
                 COMMUNITY
               </p>

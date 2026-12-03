@@ -194,7 +194,7 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
             type="button"
             aria-selected={tab === item.id}
             onClick={() => switchTab(item.id)}
-            className={`rounded-[2px] border px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+            className={`rounded-[2px] border px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:py-3 sm:text-xs sm:tracking-[0.08em] ${
               tab === item.id
                 ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#111111]"
                 : "border-[#292929] bg-[#171717] text-[#F1EEE7]/80 hover:border-[#3D3D3D]"
@@ -241,7 +241,7 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
               whatsappMarketingConsent: wlWhatsappConsent,
             });
           }}
-          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-6 sm:p-8"
+          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-5 sm:p-8"
         >
           <div>
             <h2 className="font-heading text-2xl font-bold uppercase text-[#F1EEE7]">
@@ -360,7 +360,7 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
               whatsappMarketingConsent: arWhatsappConsent,
             });
           }}
-          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-6 sm:p-8"
+          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-5 sm:p-8"
         >
           <div>
             <h2 className="font-heading text-2xl font-bold uppercase text-[#F1EEE7]">
@@ -535,7 +535,7 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
               privacyAccepted: ptPrivacy,
             });
           }}
-          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-6 sm:p-8"
+          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-5 sm:p-8"
         >
           <div>
             <h2 className="font-heading text-2xl font-bold uppercase text-[#F1EEE7]">

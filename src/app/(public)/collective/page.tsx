@@ -11,14 +11,14 @@ export const metadata = {
 
 export default function CollectivePage() {
   return (
-    <section className="py-16 md:py-24">
+    <section className="py-12 md:py-24">
       <div className="editorial-container space-y-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
               03 / THE COLLECTIVE
             </p>
-            <h1 className="mt-3 font-display text-5xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F1EEE7] sm:text-6xl md:text-7xl">
+            <h1 className="mt-3 font-display text-4xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F1EEE7] sm:text-6xl md:text-7xl">
               NOT JUST A SHOW.{" "}
               <span className="text-[#F15B36]">A WHOLE CULTURE.</span>
             </h1>
@@ -34,12 +34,12 @@ export default function CollectivePage() {
               original sets with open audience jam slots—following one rule:{" "}
               <span className="text-[#F1EEE7]">Play it. Sing it. Feel it.</span>
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/get-involved?tab=artist">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href="/get-involved?tab=artist" className="w-full sm:w-auto">
                 PERFORM WITH US
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button href="/get-involved?tab=partner" variant="secondary">
+              <Button href="/get-involved?tab=partner" variant="secondary" className="w-full sm:w-auto">
                 PARTNER ON AN EVENT
               </Button>
             </div>

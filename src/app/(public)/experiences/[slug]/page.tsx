@@ -82,7 +82,7 @@ export default async function ExperienceDetailPage({
   };
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="py-10 sm:py-14 md:py-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -118,7 +118,7 @@ export default async function ExperienceDetailPage({
                 {event.category.replace("_", " ")} ·{" "}
                 {event.bookingStatus.replace("_", " ")}
               </p>
-              <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] tracking-[-0.02em] text-[#F1EEE7] sm:text-6xl">
+              <h1 className="mt-3 font-display text-3xl uppercase leading-[0.95] tracking-[-0.02em] text-[#F1EEE7] sm:text-5xl md:text-6xl">
                 {event.title}
               </h1>
               {event.tagline && (
@@ -180,7 +180,7 @@ export default async function ExperienceDetailPage({
 
             {event.bookingStatus === "tickets_live" &&
               event.externalTicketUrl && (
-                <Button href={event.externalTicketUrl} external size="lg">
+                <Button href={event.externalTicketUrl} external size="lg" className="w-full sm:w-auto">
                   GET TICKETS
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
@@ -196,7 +196,7 @@ export default async function ExperienceDetailPage({
                   spots open.
                 </p>
                 <div className="mt-4">
-                  <Button href="/get-involved?tab=updates">
+                  <Button href="/get-involved?tab=updates" className="w-full sm:w-auto">
                     NOTIFY ME
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Button>

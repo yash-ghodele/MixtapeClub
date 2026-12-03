@@ -30,11 +30,11 @@ export function Navbar() {
             : "h-[72px] border-b border-transparent bg-[#111111]/45 backdrop-blur-[2px]"
         }`}
       >
-        <div className="editorial-container flex h-full items-center justify-between gap-6">
+        <div className="editorial-container flex h-full items-center justify-between gap-3 sm:gap-6">
           {/* Left: Official Cassette Mark + MIXTAPE CLUB® Wordmark */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F15B36]"
+            className="group flex min-w-0 shrink-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F15B36] sm:gap-3"
           >
             <Image
               src="/logos/logo-mark-dark.webp"

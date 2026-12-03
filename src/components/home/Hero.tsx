@@ -22,7 +22,7 @@ export function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative flex min-h-[86vh] w-full flex-col justify-between overflow-hidden bg-[#111111] pt-10 pb-8 md:min-h-[92vh] md:pt-16 md:pb-10"
+      className="relative flex min-h-[calc(100svh-6rem)] w-full flex-col justify-between overflow-hidden bg-[#111111] pt-8 pb-6 md:min-h-[92vh] md:pt-16 md:pb-10"
     >
       {/* Full-bleed concert photography with controlled scroll scale */}
       <motion.div
@@ -78,7 +78,7 @@ export function Hero() {
             INDEPENDENT MUSIC &amp; CULTURE COLLECTIVE
           </motion.p>
 
-          <h1 className="font-display text-[48px] leading-[0.93] tracking-[-0.02em] uppercase text-[#F1EEE7] sm:text-[68px] md:text-[88px] lg:text-[112px]">
+          <h1 className="font-display text-[40px] leading-[0.94] tracking-[-0.02em] uppercase text-[#F1EEE7] sm:text-[68px] md:text-[88px] lg:text-[112px]">
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -123,14 +123,19 @@ export function Hero() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.38, ease: "easeOut" }}
-            className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-3.5"
           >
-            <Button href="/experiences" size="lg">
+            <Button href="/experiences" size="lg" className="w-full sm:w-auto">
               EXPLORE EXPERIENCES
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
 
-            <Button href="#what-we-do" variant="secondary" size="lg">
+            <Button
+              href="#what-we-do"
+              variant="secondary"
+              size="lg"
+              className="w-full sm:w-auto"
+            >
               DISCOVER THE COLLECTIVE
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </Button>
