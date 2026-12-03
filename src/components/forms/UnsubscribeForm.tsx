@@ -24,9 +24,17 @@ export function UnsubscribeForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, optOutEmail, optOutWhatsapp }),
       });
-      const json = (await res.json()) as { error?: string; message?: string };
+      const isJson = res.headers
+        .get("content-type")
+        ?.includes("application/json");
+      const json = isJson
+        ? ((await res.json()) as { error?: string; message?: string })
+        : {};
       if (!res.ok) {
-        setError(json.error || "Could not update preferences.");
+        setError(
+          json.error ||
+            "Could not update preferences automatically. Email mixtapeclub.events@gmail.com to opt out immediately."
+        );
         return;
       }
       setMessage(

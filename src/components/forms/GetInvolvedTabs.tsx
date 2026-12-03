@@ -2,9 +2,11 @@
 
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { trackAnalyticsEvent } from "@/lib/analytics/gtag";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 type TabId = "updates" | "artist" | "partner" | "contact";
 
@@ -83,17 +85,26 @@ function ConsentCheckboxes({
   );
 }
 
-export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: string }) {
-  const validTab: TabId =
-    initialTab === "artist" ||
-    initialTab === "partner" ||
-    initialTab === "contact"
-      ? initialTab
-      : "updates";
+function resolveTab(param: string | null): TabId {
+  if (
+    param === "artist" ||
+    param === "partner" ||
+    param === "contact" ||
+    param === "updates"
+  ) {
+    return param;
+  }
+  return "updates";
+}
 
-  const [tab, setTab] = useState<TabId>(validTab);
+export function GetInvolvedTabs() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const tab = resolveTab(searchParams.get("tab"));
+
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   // Waitlist state
@@ -124,7 +135,7 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
   // Partner / Contact state
   const [ptType, setPtType] = useState<
     "sponsor" | "venue" | "production" | "creative_collab" | "event_booking" | "general"
-  >(validTab === "contact" ? "general" : "venue");
+  >(tab === "contact" ? "general" : "venue");
   const [ptOrg, setPtOrg] = useState("");
   const [ptName, setPtName] = useState("");
   const [ptEmail, setPtEmail] = useState("");
@@ -134,11 +145,15 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
   const [ptPrivacy, setPtPrivacy] = useState(false);
 
   function switchTab(next: TabId) {
-    setTab(next);
     setError(null);
+    setFallbackMailto(null);
     setSuccessMsg(null);
     if (next === "contact") setPtType("general");
     if (next === "partner" && ptType === "general") setPtType("venue");
+    router.replace(
+      next === "updates" ? "/get-involved" : `/get-involved?tab=${next}`,
+      { scroll: false }
+    );
   }
 
   function toggleGenre(list: string[], setList: (v: string[]) => void, g: string) {
@@ -147,6 +162,7 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
 
   async function submitJson(url: string, body: Record<string, unknown>) {
     setError(null);
+    setFallbackMailto(null);
     setSuccessMsg(null);
     setSubmitting(true);
     try {
@@ -155,9 +171,37 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const json = (await res.json()) as { error?: string; message?: string };
+      const isJson = res.headers
+        .get("content-type")
+        ?.includes("application/json");
+      const json = isJson
+        ? ((await res.json()) as {
+            error?: string;
+            message?: string;
+            code?: string;
+          })
+        : {};
       if (!res.ok) {
-        setError(json.error || "Submission failed. Please check your details.");
+        if (res.status === 404 || res.status === 503 || json.code === "BACKEND_UNCONFIGURED") {
+          const subject = encodeURIComponent(
+            `MIXTAPE CLUB® (${tab.toUpperCase()})`
+          );
+          const summary = encodeURIComponent(
+            Object.entries(body)
+              .filter(([k, v]) => !k.includes("Consent") && !k.includes("Accepted") && v)
+              .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : String(v)}`)
+              .join("\n")
+          );
+          setFallbackMailto(
+            `mailto:${SITE_CONFIG.socials.email}?subject=${subject}&body=${summary}`
+          );
+          setError(
+            json.error ||
+              "Online submission backend is awaiting configuration. You can send your details directly via email below."
+          );
+        } else {
+          setError(json.error || "Submission failed. Please check your details.");
+        }
         return;
       }
       if (url.includes("waitlist")) trackAnalyticsEvent("waitlist_signup");
@@ -208,9 +252,27 @@ export function GetInvolvedTabs({ initialTab = "updates" }: { initialTab?: strin
       {error && (
         <div
           role="alert"
-          className="mb-6 rounded-[2px] border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#FCA5A5]"
+          className="mb-6 space-y-2 rounded-[2px] border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#FCA5A5]"
         >
-          {error}
+          <p>{error}</p>
+          {fallbackMailto && (
+            <div className="flex flex-wrap gap-3 pt-1 font-mono text-xs uppercase tracking-[0.06em]">
+              <a
+                href={fallbackMailto}
+                className="text-[#F15B36] underline hover:text-[#F1EEE7]"
+              >
+                SEND VIA EMAIL ↗
+              </a>
+              <a
+                href={SITE_CONFIG.socials.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F1EEE7] underline hover:text-[#F15B36]"
+              >
+                DM {SITE_CONFIG.socials.instagramHandle} ↗
+              </a>
+            </div>
+          )}
         </div>
       )}
 

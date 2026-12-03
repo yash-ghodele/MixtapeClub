@@ -48,14 +48,22 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
         }),
       });
 
-      const payload = (await res.json()) as {
-        error?: string;
-        rsvpCode?: string;
-        alreadyRegistered?: boolean;
-      };
+      const isJson = res.headers
+        .get("content-type")
+        ?.includes("application/json");
+      const payload = isJson
+        ? ((await res.json()) as {
+            error?: string;
+            rsvpCode?: string;
+            alreadyRegistered?: boolean;
+          })
+        : {};
 
       if (!res.ok || !payload.rsvpCode) {
-        setError(payload.error || "Could not complete RSVP.");
+        setError(
+          payload.error ||
+            "Could not complete online RSVP right now. Email mixtapeclub.events@gmail.com or DM @mixtapeclub.live."
+        );
         return;
       }
 
