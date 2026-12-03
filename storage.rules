@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isEditorOrAdmin() {
+      return request.auth != null && request.auth.token.role in ['admin', 'editor'];
+    }
+
+    function isValidMedia() {
+      return request.resource.size < 15 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/(webp|avif|jpeg|png)')
+          || request.resource.contentType.matches('video/(mp4|webm)')
+        );
+    }
+
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin() && isValidMedia();
+    }
+
+    match /private/{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
