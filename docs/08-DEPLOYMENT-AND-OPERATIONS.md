@@ -1,9 +1,9 @@
 # MIXTAPE CLUB® — Deployment, Environments & Operations Runbook
 
 **Version:** 1.0  
-**Target Hosting:** Cloudflare (Pages / Workers via `@opennextjs/cloudflare` with `nodejs_compat`) + Firebase (Auth, Firestore, Storage, Scheduled Functions v2)  
+**Target Hosting:** Cloudflare Pages (`output: "export"` static site in `out/` + Cloudflare Pages Functions in `functions/api/`) + Firebase (Auth, Firestore, Storage)  
 **Domain Note:** Custom domain optional / deferred for Phase 1; Cloudflare `*.pages.dev` / `*.workers.dev` URL works out of the box via `NEXT_PUBLIC_SITE_URL`.  
-**Adapter Note:** Next.js 16 Route Handlers use Node.js APIs (`firebase-admin`, `crypto`, `resend`). Cloudflare recommends deploying Next.js 16 via `@opennextjs/cloudflare` (`nodejs_compat`) rather than legacy Edge-only `@cloudflare/next-on-pages`.  
+**Adapter Note:** Public pages compile to static HTML via Next.js `output: "export"` into `out/`, while public runtime intake endpoints (`/api/health`, `/api/events/rsvp`, `/api/forms/*`) run as zero-dependency Cloudflare Pages Functions in `functions/api/`.  
 
 ---
 
@@ -56,9 +56,9 @@
    - Deploy `firestore.rules`, `firestore.indexes.json`, and `storage.rules` via Firebase CLI (`firebase deploy --only firestore,storage`).
    - Run one-time Admin SDK bootstrap script (`node scripts/set-admin-claim.mjs <email> admin`) to assign `{ role: "admin" }` to the founder's Firebase UID.
 3. **Cloudflare Turnstile:** Register `localhost` + your Cloudflare preview/production domain(s) and store keys in Cloudflare Secrets / Env Vars.
-4. **Cloudflare Deployment (`@opennextjs/cloudflare`):**
-   - Run `npx @opennextjs/cloudflare migrate` (or configure `wrangler.jsonc` with `"compatibility_flags": ["nodejs_compat"]`).
-   - Connect `yash-ghodele/MixtapeClub` in the Cloudflare Dashboard (Workers & Pages → Git integration) with build command `npx @opennextjs/cloudflare build` and deploy command `npx @opennextjs/cloudflare deploy`.
+4. **Cloudflare Pages Deployment:**
+   - Connect `yash-ghodele/MixtapeClub` in the Cloudflare Dashboard (**Workers & Pages -> Create -> Pages -> Import an existing Git repository**, branch `main`).
+   - Set **Build command** to `npm run build` and **Build output directory** to `out` (leave Deploy command empty — Cloudflare Pages automatically publishes `out/` and compiles `functions/`).
    - Configure environment variables per environment (`Preview` vs `Production`) and enforce `noindex` headers on Preview deployments.
 5. **Phase 3 Scheduled Cleanup (Firebase Cloud Functions v2):** Upgrade Firebase to Blaze plan and deploy scheduled function `releaseExpiredPendingOrders` (every 5 minutes).
 
