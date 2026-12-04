@@ -11,16 +11,16 @@ export default async function CulturePage() {
   const items = await getPublishedGallery(false);
 
   return (
-    <section className="py-12 md:py-24">
+    <section className="bg-[#15191A] py-14 text-[#FFF7EE] md:py-24">
       <div className="editorial-container">
-        <div className="mb-12 border-b border-[#2A2A27] pb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
-            05 / THE MOMENTS · CONTACT SHEET
+        <div className="mb-12 border-b border-[#343B3F] pb-8">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
+            The moments · Rewind the tape
           </p>
-          <h1 className="mt-3 font-display text-4xl uppercase leading-[0.94] tracking-[-0.025em] text-[#F2EDE2] sm:text-6xl md:text-7xl">
-            THE MIXTAPE ARCHIVE.
+          <h1 className="mt-3 font-display text-[clamp(3rem,7vw,5.5rem)] font-black uppercase leading-[0.88] text-[#FFF7EE]">
+            The Mixtape Archive.
           </h1>
-          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-[#9E998E] sm:text-lg">
+          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-[#D9D3CA] sm:text-lg">
             Rights-cleared frames from live rooms, acoustic jam circles,
             backstage soundchecks, and the crowd that makes it happen.
           </p>

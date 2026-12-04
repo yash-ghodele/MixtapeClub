@@ -8,24 +8,24 @@ const statusBadgeStyles: Record<
   { label: string; className: string }
 > = {
   rsvp_open: {
-    label: "RSVP OPEN",
-    className: "bg-[#F15B36] text-[#0B0B0A]",
+    label: "Rec · RSVP open",
+    className: "bg-[#F6C83B] text-[#15191A]",
   },
   tickets_live: {
-    label: "TICKETS LIVE",
-    className: "bg-[#F15B36] text-[#0B0B0A]",
+    label: "Tickets live",
+    className: "bg-[#F6C83B] text-[#15191A]",
   },
   coming_soon: {
-    label: "COMING SOON",
-    className: "bg-[#D6EF69] text-[#0B0B0A]",
+    label: "Coming soon",
+    className: "bg-[#9C99C4] text-[#15191A]",
   },
   sold_out: {
-    label: "SOLD OUT",
-    className: "bg-[#1C1C1A] text-[#F2EDE2] border border-[#3A3A36]",
+    label: "Sold out",
+    className: "bg-[#15191A] text-[#FFF7EE] border border-[#343B3F]",
   },
   past: {
-    label: "PAST ARCHIVE",
-    className: "bg-[#0B0B0A]/90 text-[#F2EDE2]/90 border border-[#F2EDE2]/20",
+    label: "Archive · Past tape",
+    className: "bg-[#15191A]/90 text-[#FFF7EE] border border-[#FFF7EE]/25",
   },
 };
 
@@ -46,9 +46,9 @@ export function EventCard({ event }: { event: EventDoc }) {
   return (
     <Link
       href={`/experiences/${event.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#0B0B0A] transition-all duration-300 hover:border-[#F15B36]/60 hover:bg-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F15B36]"
+      className="group flex h-full flex-col overflow-hidden rounded-[8px] border border-[#343B3F] bg-[#272D30] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F6C83B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6C83B]"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#141413] sm:aspect-[4/5]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#635E94] sm:aspect-[4/5]">
         <Image
           src={event.posterUrl}
           alt={event.title}
@@ -58,10 +58,10 @@ export function EventCard({ event }: { event: EventDoc }) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0A] via-transparent to-[#0B0B0A]/45"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15191A]/85 via-transparent to-[#15191A]/40"
         />
         <span
-          className={`absolute top-3.5 left-3.5 rounded-[2px] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.09em] sm:text-[11px] ${badge.className}`}
+          className={`absolute top-3.5 left-3.5 rounded-[2px] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] sm:text-[11px] ${badge.className}`}
         >
           {badge.label}
         </span>
@@ -69,37 +69,37 @@ export function EventCard({ event }: { event: EventDoc }) {
 
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#9C99C4]">
             {event.category.replace("_", " ")} · {event.venue.city}
           </p>
-          <h3 className="mt-2 font-heading text-xl font-bold uppercase tracking-[-0.02em] text-[#F2EDE2] transition-colors group-hover:text-[#F15B36] sm:text-2xl">
+          <h3 className="mt-2 font-display text-2xl font-extrabold uppercase leading-[0.95] text-[#FFF7EE] transition-colors group-hover:text-[#F6C83B] sm:text-3xl">
             {event.title}
           </h3>
           {event.tagline && (
-            <p className="mt-2 line-clamp-2 font-sans text-sm leading-relaxed text-[#9E998E]">
+            <p className="mt-2 line-clamp-2 font-sans text-sm leading-relaxed text-[#D9D3CA]">
               {event.tagline}
             </p>
           )}
         </div>
 
-        <div className="mt-6 space-y-2 border-t border-[#2A2A27] pt-4">
-          <p className="flex items-center gap-2 font-mono text-xs text-[#F2EDE2]/90">
-            <Calendar className="h-3.5 w-3.5 shrink-0 text-[#F15B36]" aria-hidden="true" />
+        <div className="mt-6 space-y-2 border-t border-[#343B3F] pt-4">
+          <p className="flex items-center gap-2 font-mono text-xs text-[#FFF7EE]/90">
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-[#F6C83B]" aria-hidden="true" />
             <span>
               {formatEventDate(event.startDate)}
               {event.doorsOpenTime ? ` · ${event.doorsOpenTime}` : ""}
             </span>
           </p>
-          <p className="flex items-center gap-2 font-mono text-xs text-[#9E998E]">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F15B36]" aria-hidden="true" />
+          <p className="flex items-center gap-2 font-mono text-xs text-[#A3A9AD]">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9C99C4]" aria-hidden="true" />
             <span className="truncate">{event.venue.name}</span>
           </p>
-          <div className="flex items-center justify-between pt-2 font-mono text-xs uppercase tracking-[0.08em] text-[#F2EDE2] group-hover:text-[#F15B36]">
+          <div className="flex items-center justify-between pt-2 font-mono text-xs uppercase tracking-[0.08em] text-[#F6C83B]">
             <span>
               {event.bookingStatus === "past"
                 ? "VIEW RECAP"
                 : event.bookingStatus === "rsvp_open"
-                  ? "RSVP / EXPLORE"
+                  ? "RSVP / UNFOLD"
                   : "EXPLORE EVENT"}
             </span>
             <ArrowUpRight

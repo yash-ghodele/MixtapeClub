@@ -71,21 +71,21 @@ export function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label="Gallery image viewer"
-      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#0B0B0A]/96 p-4 backdrop-blur-md sm:p-6 md:p-8"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#15191A]/96 p-4 backdrop-blur-md sm:p-6 md:p-8"
     >
       {/* Top Bar */}
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4">
-        <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#9E998E]">
-          FRAME {String(activeIndex + 1).padStart(2, "0")} /{" "}
+        <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#A3A9AD]">
+          {String(activeIndex + 1).padStart(2, "0")} /{" "}
           {String(items.length).padStart(2, "0")} ·{" "}
-          <span className="text-[#F15B36]">{item.category}</span>
+          <span className="text-[#F6C83B]">{item.category}</span>
         </span>
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close lightbox"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2A2A27] bg-[#141413] text-[#F2EDE2] transition-colors hover:border-[#F15B36] hover:text-[#F15B36] cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#343B3F] bg-[#1C2124] text-[#FFF7EE] transition-colors hover:border-[#F6C83B] hover:text-[#F6C83B] cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
@@ -117,7 +117,7 @@ export function LightboxModal({
             onChangeIndex((activeIndex - 1 + items.length) % items.length)
           }
           aria-label="Previous image"
-          className="absolute left-1 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2A2A27] bg-[#141413]/85 text-[#F2EDE2] backdrop-blur-sm transition-colors hover:border-[#F15B36] hover:text-[#F15B36] cursor-pointer sm:left-2 sm:h-11 sm:w-11"
+          className="absolute left-1 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#343B3F] bg-[#1C2124]/85 text-[#FFF7EE] backdrop-blur-sm transition-colors hover:border-[#F6C83B] hover:text-[#F6C83B] cursor-pointer sm:left-2 sm:h-11 sm:w-11"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -136,21 +136,21 @@ export function LightboxModal({
           type="button"
           onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
           aria-label="Next image"
-          className="absolute right-1 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2A2A27] bg-[#141413]/85 text-[#F2EDE2] backdrop-blur-sm transition-colors hover:border-[#F15B36] hover:text-[#F15B36] cursor-pointer sm:right-2 sm:h-11 sm:w-11"
+          className="absolute right-1 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#343B3F] bg-[#1C2124]/85 text-[#FFF7EE] backdrop-blur-sm transition-colors hover:border-[#F6C83B] hover:text-[#F6C83B] cursor-pointer sm:right-2 sm:h-11 sm:w-11"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
 
       {/* Caption + Filmstrip */}
-      <div className="mx-auto w-full max-w-5xl space-y-4 border-t border-[#2A2A27] pt-4">
+      <div className="mx-auto w-full max-w-5xl space-y-4 border-t border-[#343B3F] pt-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             {item.caption && (
-              <p className="font-sans text-sm text-[#F2EDE2]">{item.caption}</p>
+              <p className="font-sans text-sm text-[#FFF7EE]">{item.caption}</p>
             )}
             {item.photographerCredit && (
-              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#9E998E]">
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 CREDIT: {item.photographerCredit}
               </p>
             )}
@@ -159,7 +159,7 @@ export function LightboxModal({
             <Link
               href={`/experiences/${item.eventSlug}`}
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#F15B36] hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#F6C83B] hover:underline"
             >
               <span>VIEW THIS EXPERIENCE</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -176,10 +176,10 @@ export function LightboxModal({
                 type="button"
                 onClick={() => onChangeIndex(idx)}
                 aria-label={`View frame ${idx + 1}`}
-                className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-[2px] border transition-all cursor-pointer ${
+                className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-[4px] border transition-all cursor-pointer ${
                   idx === activeIndex
-                    ? "border-[#F15B36] opacity-100 ring-1 ring-[#F15B36]"
-                    : "border-[#2A2A27] opacity-55 hover:opacity-90"
+                    ? "border-[#F6C83B] opacity-100 ring-1 ring-[#F6C83B]"
+                    : "border-[#343B3F] opacity-55 hover:opacity-90"
                 }`}
               >
                 <Image

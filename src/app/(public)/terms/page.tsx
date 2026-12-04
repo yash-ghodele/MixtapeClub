@@ -19,11 +19,11 @@ export default function TermsPage() {
   return (
     <section className="py-12 md:py-24">
       <div className="editorial-container max-w-3xl space-y-8">
-        <div className="border-b border-[#2A2A27] pb-6">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
-            LEGAL / TERMS
+        <div className="border-b border-[#343B3F] pb-6">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#9C99C4]">
+            Legal · Terms
           </p>
-          <h1 className="mt-3 font-display text-4xl uppercase leading-[0.94] text-[#F2EDE2] sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.02em] text-[#FFF7EE] sm:text-5xl">
             TERMS &amp; CONDITIONS.
           </h1>
         </div>
@@ -32,12 +32,12 @@ export default function TermsPage() {
           {TERMS.map((item) => (
             <div
               key={item.title}
-              className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6"
+              className="rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-6"
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F6C83B]">
                 {item.title}
               </p>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-[#F2EDE2]/85">
+              <p className="mt-2 font-sans text-sm leading-relaxed text-[#D9D3CA]">
                 {item.body}
               </p>
             </div>

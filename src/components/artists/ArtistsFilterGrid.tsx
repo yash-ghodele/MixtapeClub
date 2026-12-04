@@ -24,18 +24,18 @@ export function ArtistsFilterGrid({ artists }: { artists: ArtistDoc[] }) {
         <button
           type="button"
           onClick={() => setSelectedGenre("all")}
-          className={`inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:text-xs sm:tracking-[0.08em] ${
+          className={`inline-flex items-center gap-2 rounded-[4px] border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:text-xs sm:tracking-[0.08em] ${
             selectedGenre === "all"
-              ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#0B0B0A]"
-              : "border-[#2A2A27] bg-[#141413] text-[#F2EDE2]/85 hover:border-[#F15B36]/50"
+              ? "border-[#F6C83B] bg-[#F6C83B] font-medium text-[#15191A]"
+              : "border-[#343B3F] bg-[#1C2124] text-[#FFF7EE] hover:border-[#F6C83B]/60"
           }`}
         >
           <span>ALL ARTISTS</span>
           <span
             className={`rounded-[2px] px-1.5 py-0.5 text-[10px] ${
               selectedGenre === "all"
-                ? "bg-[#0B0B0A]/15 text-[#0B0B0A]"
-                : "bg-[#1C1C1A] text-[#9E998E]"
+                ? "bg-[#15191A]/15 text-[#15191A]"
+                : "bg-[#272D30] text-[#9C99C4]"
             }`}
           >
             {artists.length}
@@ -47,10 +47,10 @@ export function ArtistsFilterGrid({ artists }: { artists: ArtistDoc[] }) {
             key={genre}
             type="button"
             onClick={() => setSelectedGenre(genre)}
-            className={`rounded-[2px] border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:text-xs sm:tracking-[0.08em] ${
+            className={`rounded-[4px] border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:text-xs sm:tracking-[0.08em] ${
               selectedGenre === genre
-                ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#0B0B0A]"
-                : "border-[#2A2A27] bg-[#141413] text-[#F2EDE2]/85 hover:border-[#F15B36]/50"
+                ? "border-[#F6C83B] bg-[#F6C83B] font-medium text-[#15191A]"
+                : "border-[#343B3F] bg-[#1C2124] text-[#FFF7EE] hover:border-[#F6C83B]/60"
             }`}
           >
             {genre}

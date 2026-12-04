@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Calendar, MapPin, Music, Users } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin, Music, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -86,7 +86,7 @@ export default async function ExperienceDetailPage({
   };
 
   return (
-    <section className="py-10 sm:py-14 md:py-20">
+    <section className="bg-[#15191A] py-10 text-[#FFF7EE] sm:py-14 md:py-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -94,7 +94,7 @@ export default async function ExperienceDetailPage({
       <div className="editorial-container">
         <Link
           href="/experiences"
-          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#9E998E] transition-colors hover:text-[#F15B36]"
+          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#A3A9AD] transition-colors hover:text-[#F6C83B]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           ALL EXPERIENCES
@@ -102,8 +102,8 @@ export default async function ExperienceDetailPage({
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Sticky Poster Column */}
-          <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#141413]">
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[8px] border border-[#343B3F] bg-[#635E94]">
               <Image
                 src={event.posterUrl}
                 alt={event.title}
@@ -118,37 +118,36 @@ export default async function ExperienceDetailPage({
           {/* Info & Conversion Column */}
           <div className="space-y-8 lg:col-span-7">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#F15B36]/35 bg-[#F15B36]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
-                <span>{event.category.replace("_", " ")}</span>
-                <span>·</span>
-                <span>{event.bookingStatus.replace("_", " ")}</span>
-              </div>
-              <h1 className="mt-4 font-display text-3xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F2EDE2] sm:text-5xl md:text-6xl">
+              <span className="inline-flex items-center gap-2 rounded-[2px] bg-[#F6C83B] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#15191A]">
+                {event.category.replace("_", " ")} ·{" "}
+                {event.bookingStatus.replace("_", " ")}
+              </span>
+              <h1 className="mt-4 font-display text-4xl font-black uppercase leading-[0.88] text-[#FFF7EE] sm:text-6xl md:text-7xl">
                 {event.title}
               </h1>
               {event.tagline && (
-                <p className="mt-4 font-sans text-lg text-[#F2EDE2]/85">
+                <p className="mt-4 font-sans text-lg text-[#D9D3CA]">
                   {event.tagline}
                 </p>
               )}
             </div>
 
-            {/* Event Spec Sheet */}
-            <div className="grid grid-cols-1 gap-4 rounded-[4px] border border-[#2A2A27] bg-[#141413] p-5 sm:grid-cols-2">
+            {/* Cream Liner Notes Spec Sheet */}
+            <div className="grid grid-cols-1 gap-4 rounded-[8px] border-2 border-[#FFF7EE] bg-[#F9E8D6] p-5 text-[#15191A] sm:grid-cols-2">
               <div className="flex items-start gap-3">
                 <Calendar
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#F15B36]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#635E94]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E564E]">
                     DATE &amp; DOORS
                   </p>
-                  <p className="mt-1 font-sans text-sm text-[#F2EDE2]">
+                  <p className="mt-1 font-sans text-sm font-semibold">
                     {formattedDate}
                   </p>
                   {event.doorsOpenTime && (
-                    <p className="font-mono text-xs text-[#9E998E]">
+                    <p className="font-mono text-xs text-[#5E564E]">
                       Doors: {event.doorsOpenTime}
                     </p>
                   )}
@@ -157,17 +156,17 @@ export default async function ExperienceDetailPage({
 
               <div className="flex items-start gap-3">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#F15B36]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#635E94]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E564E]">
                     VENUE
                   </p>
-                  <p className="mt-1 font-sans text-sm text-[#F2EDE2]">
+                  <p className="mt-1 font-sans text-sm font-semibold">
                     {event.venue.name}
                   </p>
-                  <p className="font-sans text-xs text-[#9E998E]">
+                  <p className="font-sans text-xs text-[#5E564E]">
                     {event.venue.address}, {event.venue.city}
                   </p>
                 </div>
@@ -175,14 +174,14 @@ export default async function ExperienceDetailPage({
 
               <div className="flex items-start gap-3">
                 <Music
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#F15B36]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#635E94]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E564E]">
                     FORMAT
                   </p>
-                  <p className="mt-1 font-sans text-sm capitalize text-[#F2EDE2]">
+                  <p className="mt-1 font-sans text-sm font-semibold capitalize">
                     {event.category.replace("_", " ")} session
                   </p>
                 </div>
@@ -191,14 +190,14 @@ export default async function ExperienceDetailPage({
               {event.rsvpCapacity ? (
                 <div className="flex items-start gap-3">
                   <Users
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#D6EF69]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#635E94]"
                     aria-hidden="true"
                   />
-                  <div className="w-full">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E564E]">
                       CAPACITY
                     </p>
-                    <p className="mt-1 font-mono text-xs text-[#F2EDE2]">
+                    <p className="mt-1 font-mono text-xs font-semibold">
                       {event.rsvpCount ?? 0} / {event.rsvpCapacity} claimed
                     </p>
                   </div>
@@ -206,11 +205,10 @@ export default async function ExperienceDetailPage({
               ) : null}
             </div>
 
-            <div className="space-y-4 font-sans text-base leading-relaxed text-[#F2EDE2]/85">
+            <div className="space-y-4 font-sans text-base leading-relaxed text-[#D9D3CA]">
               <p>{event.description}</p>
             </div>
 
-            {/* Conversion / Status Box */}
             {event.bookingStatus === "rsvp_open" &&
               event.ticketingMode === "rsvp" && (
                 <RsvpForm eventId={event.id} eventTitle={event.title} />
@@ -224,35 +222,36 @@ export default async function ExperienceDetailPage({
                   size="lg"
                   className="w-full sm:w-auto"
                 >
-                  GET TICKETS
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  Get tickets ↗
                 </Button>
               )}
 
             {event.bookingStatus === "coming_soon" && (
-              <div className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#D6EF69]">
+              <div className="rounded-[6px] border border-[#343B3F] bg-[#1C2124] p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#F6C83B]">
                   LINEUP &amp; RSVP DROPPING SOON
                 </p>
-                <p className="mt-2 font-sans text-sm text-[#9E998E]">
+                <p className="mt-2 font-sans text-sm text-[#A3A9AD]">
                   Join the Stay in the Mix list to get early access as soon as
                   spots open.
                 </p>
                 <div className="mt-4">
-                  <Button href="/get-involved?tab=updates" className="w-full sm:w-auto">
-                    NOTIFY ME
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <Button
+                    href="/get-involved?tab=updates"
+                    className="w-full sm:w-auto"
+                  >
+                    Notify me ↗
                   </Button>
                 </div>
               </div>
             )}
 
             {event.bookingStatus === "past" && event.recap?.summary && (
-              <div className="rounded-[4px] border border-[#F15B36]/35 bg-[#141413] p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#F15B36]">
-                  EVENT RECAP // ARCHIVE NOTE
+              <div className="rounded-[6px] border border-[#9C99C4]/40 bg-[#1C2124] p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#9C99C4]">
+                  EVENT RECAP // LINER NOTE
                 </p>
-                <p className="mt-2 font-sans text-base leading-relaxed text-[#F2EDE2]/90">
+                <p className="mt-2 font-sans text-base leading-relaxed text-[#FFF7EE]">
                   {event.recap.summary}
                 </p>
               </div>
@@ -262,11 +261,11 @@ export default async function ExperienceDetailPage({
 
         {/* Lineup Section */}
         {lineup.length > 0 && (
-          <div className="mt-20 border-t border-[#2A2A27] pt-14">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+          <div className="mt-20 border-t border-[#343B3F] pt-14">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
               PERFORMERS
             </p>
-            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F2EDE2]">
+            <h2 className="mt-2 mb-8 font-display text-4xl font-black uppercase text-[#FFF7EE]">
               IN THE LINEUP
             </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -279,11 +278,11 @@ export default async function ExperienceDetailPage({
 
         {/* Event Archive Photos */}
         {eventGallery.length > 0 && (
-          <div className="mt-20 border-t border-[#2A2A27] pt-14">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+          <div className="mt-20 border-t border-[#343B3F] pt-14">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
               THE MIXTAPE ARCHIVE
             </p>
-            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F2EDE2]">
+            <h2 className="mt-2 mb-8 font-display text-4xl font-black uppercase text-[#FFF7EE]">
               CAPTURED FROM THIS NIGHT
             </h2>
             <MasonryGallery items={eventGallery} />

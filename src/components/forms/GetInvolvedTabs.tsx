@@ -37,22 +37,22 @@ function ConsentCheckboxes({
   showMarketing?: boolean;
 }) {
   return (
-    <div className="space-y-2.5 border-t border-[#292929] pt-4 text-xs text-[#8C8982]">
+    <div className="space-y-2.5 border-t border-[#343B3F] pt-4 text-xs text-[#A3A9AD]">
       <label className="flex items-start gap-2.5 cursor-pointer">
         <input
           type="checkbox"
           required
           checked={privacyAccepted}
           onChange={(e) => setPrivacyAccepted(e.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-[#F15B36]"
+          className="mt-0.5 h-4 w-4 accent-[#F6C83B]"
         />
         <span>
           I agree to the{" "}
-          <Link href="/privacy-policy" className="text-[#F1EEE7] underline">
+          <Link href="/privacy-policy" className="text-[#FFF7EE] underline hover:text-[#F6C83B]">
             Privacy Policy
           </Link>{" "}
           &amp;{" "}
-          <Link href="/terms" className="text-[#F1EEE7] underline">
+          <Link href="/terms" className="text-[#FFF7EE] underline hover:text-[#F6C83B]">
             Terms
           </Link>
           . *
@@ -66,7 +66,7 @@ function ConsentCheckboxes({
               type="checkbox"
               checked={emailConsent}
               onChange={(e) => setEmailConsent(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#F15B36]"
+              className="mt-0.5 h-4 w-4 accent-[#F6C83B]"
             />
             <span>Opt in to email event announcements (unsubscribe anytime).</span>
           </label>
@@ -75,7 +75,7 @@ function ConsentCheckboxes({
               type="checkbox"
               checked={whatsappConsent}
               onChange={(e) => setWhatsappConsent(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#F15B36]"
+              className="mt-0.5 h-4 w-4 accent-[#F6C83B]"
             />
             <span>Opt in to WhatsApp updates for jam nights &amp; open mics.</span>
           </label>
@@ -216,7 +216,7 @@ export function GetInvolvedTabs() {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded-[2px] border border-[#2A2A27] bg-[#1C1C1A] px-3.5 py-2.5 text-base text-[#F2EDE2] placeholder:text-[#706C64] transition-colors focus:border-[#F15B36] focus:bg-[#0B0B0A] focus:outline-none";
+    "mt-1.5 w-full rounded-[4px] border border-[#343B3F] bg-[#15191A] px-3.5 py-2.5 text-base text-[#FFF7EE] placeholder:text-[#A3A9AD]/50 transition-colors focus:border-[#F6C83B] focus:outline-none";
 
   return (
     <div>
@@ -238,10 +238,10 @@ export function GetInvolvedTabs() {
             type="button"
             aria-selected={tab === item.id}
             onClick={() => switchTab(item.id)}
-            className={`rounded-[2px] border px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:py-3 sm:text-xs sm:tracking-[0.08em] ${
+            className={`rounded-[4px] border px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:py-3 sm:text-xs sm:tracking-[0.08em] ${
               tab === item.id
-                ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#0B0B0A]"
-                : "border-[#2A2A27] bg-[#141413] text-[#F2EDE2]/85 hover:border-[#F15B36]/50"
+                ? "border-[#F6C83B] bg-[#F6C83B] font-medium text-[#15191A]"
+                : "border-[#343B3F] bg-[#1C2124] text-[#D9D3CA] hover:border-[#F6C83B]/60"
             }`}
           >
             {item.label}
@@ -259,7 +259,7 @@ export function GetInvolvedTabs() {
             <div className="flex flex-wrap gap-3 pt-1 font-mono text-xs uppercase tracking-[0.06em]">
               <a
                 href={fallbackMailto}
-                className="text-[#F15B36] underline hover:text-[#F1EEE7]"
+                className="text-[#F6C83B] underline hover:text-[#FFF7EE]"
               >
                 SEND VIA EMAIL ↗
               </a>
@@ -267,7 +267,7 @@ export function GetInvolvedTabs() {
                 href={SITE_CONFIG.socials.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#F1EEE7] underline hover:text-[#F15B36]"
+                className="text-[#FFF7EE] underline hover:text-[#F6C83B]"
               >
                 DM {SITE_CONFIG.socials.instagramHandle} ↗
               </a>
@@ -277,13 +277,13 @@ export function GetInvolvedTabs() {
       )}
 
       {successMsg && (
-        <div className="mb-6 flex items-start gap-3 rounded-[4px] border border-[#22C55E]/40 bg-[#171717] p-5 text-[#22C55E]">
+        <div className="mb-6 flex items-start gap-3 rounded-[4px] border border-[#22C55E]/40 bg-[#1C2124] p-5 text-[#22C55E]">
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.08em]">
               RECEIVED
             </p>
-            <p className="mt-1 font-sans text-sm text-[#F1EEE7]">{successMsg}</p>
+            <p className="mt-1 font-sans text-sm text-[#FFF7EE]">{successMsg}</p>
           </div>
         </div>
       )}
@@ -303,20 +303,20 @@ export function GetInvolvedTabs() {
               whatsappMarketingConsent: wlWhatsappConsent,
             });
           }}
-          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-5 sm:p-8"
+          className="space-y-5 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-5 sm:p-8"
         >
           <div>
-            <h2 className="font-heading text-2xl font-bold uppercase text-[#F1EEE7]">
+            <h2 className="font-display text-2xl font-extrabold uppercase text-[#FFF7EE]">
               STAY IN THE MIX — COMMUNITY WAITLIST
             </h2>
-            <p className="mt-1 font-sans text-sm text-[#8C8982]">
+            <p className="mt-1 font-sans text-sm text-[#A3A9AD]">
               Hear first when new jam nights, open mics, and acoustic sessions drop.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Full Name *
               </label>
               <input
@@ -328,7 +328,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Email *
               </label>
               <input
@@ -341,7 +341,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 WhatsApp Number
               </label>
               <input
@@ -353,7 +353,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 City *
               </label>
               <input
@@ -366,7 +366,7 @@ export function GetInvolvedTabs() {
           </div>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               Sounds You Love
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -375,10 +375,10 @@ export function GetInvolvedTabs() {
                   key={g}
                   type="button"
                   onClick={() => toggleGenre(wlGenres, setWlGenres, g)}
-                  className={`rounded-[2px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] cursor-pointer ${
+                  className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] cursor-pointer ${
                     wlGenres.includes(g)
-                      ? "border-[#F15B36] bg-[#F15B36]/15 text-[#F15B36]"
-                      : "border-[#3A3A3A] bg-[#292929] text-[#F1EEE7]/80"
+                      ? "border-[#F6C83B] bg-[#F6C83B]/15 text-[#F6C83B]"
+                      : "border-[#343B3F] bg-[#272D30] text-[#D9D3CA] hover:border-[#9C99C4]"
                   }`}
                 >
                   {g}
@@ -422,20 +422,20 @@ export function GetInvolvedTabs() {
               whatsappMarketingConsent: arWhatsappConsent,
             });
           }}
-          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-5 sm:p-8"
+          className="space-y-5 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-5 sm:p-8"
         >
           <div>
-            <h2 className="font-heading text-2xl font-bold uppercase text-[#F1EEE7]">
+            <h2 className="font-display text-2xl font-extrabold uppercase text-[#FFF7EE]">
               PERFORM WITH MIXTAPE CLUB®
             </h2>
-            <p className="mt-1 font-sans text-sm text-[#8C8982]">
+            <p className="mt-1 font-sans text-sm text-[#A3A9AD]">
               Singers, acoustic acts, bands, beatboxers, and producers—share your links.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Stage / Band Name *
               </label>
               <input
@@ -446,7 +446,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Contact Person *
               </label>
               <input
@@ -457,7 +457,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Email *
               </label>
               <input
@@ -469,7 +469,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Phone / WhatsApp *
               </label>
               <input
@@ -481,7 +481,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 City *
               </label>
               <input
@@ -492,7 +492,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Demo / Live Video URL (Instagram, YouTube, Spotify) *
               </label>
               <input
@@ -507,7 +507,7 @@ export function GetInvolvedTabs() {
           </div>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               Genres *
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -516,10 +516,10 @@ export function GetInvolvedTabs() {
                   key={g}
                   type="button"
                   onClick={() => toggleGenre(arGenres, setArGenres, g)}
-                  className={`rounded-[2px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] cursor-pointer ${
+                  className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] cursor-pointer ${
                     arGenres.includes(g)
-                      ? "border-[#F15B36] bg-[#F15B36]/15 text-[#F15B36]"
-                      : "border-[#3A3A3A] bg-[#292929] text-[#F1EEE7]/80"
+                      ? "border-[#F6C83B] bg-[#F6C83B]/15 text-[#F6C83B]"
+                      : "border-[#343B3F] bg-[#272D30] text-[#D9D3CA] hover:border-[#9C99C4]"
                   }`}
                 >
                   {g}
@@ -529,7 +529,7 @@ export function GetInvolvedTabs() {
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               About Your Sound *
             </label>
             <textarea
@@ -543,7 +543,7 @@ export function GetInvolvedTabs() {
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               Past Live / Open-Mic Experience (Optional)
             </label>
             <textarea
@@ -554,13 +554,13 @@ export function GetInvolvedTabs() {
             />
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-[#8C8982] cursor-pointer">
+          <label className="flex items-start gap-2.5 text-xs text-[#A3A9AD] cursor-pointer">
             <input
               type="checkbox"
               required
               checked={arMediaConsent}
               onChange={(e) => setArMediaConsent(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#F15B36]"
+              className="mt-0.5 h-4 w-4 accent-[#F6C83B]"
             />
             <span>
               I confirm I hold rights to the submitted links and grant MIXTAPE CLUB® permission to review them for lineup curation. *
@@ -597,22 +597,22 @@ export function GetInvolvedTabs() {
               privacyAccepted: ptPrivacy,
             });
           }}
-          className="space-y-5 rounded-[4px] border border-[#292929] bg-[#171717] p-5 sm:p-8"
+          className="space-y-5 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-5 sm:p-8"
         >
           <div>
-            <h2 className="font-heading text-2xl font-bold uppercase text-[#F1EEE7]">
+            <h2 className="font-display text-2xl font-extrabold uppercase text-[#FFF7EE]">
               {tab === "partner"
                 ? "PARTNER OR COLLABORATE WITH US"
                 : "GENERAL ENQUIRIES & BOOKINGS"}
             </h2>
-            <p className="mt-1 font-sans text-sm text-[#8C8982]">
+            <p className="mt-1 font-sans text-sm text-[#A3A9AD]">
               Venues, audio partners, brand sponsors, and event bookings.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Enquiry Type *
               </label>
               <select
@@ -639,7 +639,7 @@ export function GetInvolvedTabs() {
               </select>
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Organization / Venue Name
               </label>
               <input
@@ -649,7 +649,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Your Name *
               </label>
               <input
@@ -660,7 +660,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Email *
               </label>
               <input
@@ -672,7 +672,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Phone / WhatsApp
               </label>
               <input
@@ -683,7 +683,7 @@ export function GetInvolvedTabs() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
                 Estimated Scale / Dates (Optional)
               </label>
               <input
@@ -696,7 +696,7 @@ export function GetInvolvedTabs() {
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               Message *
             </label>
             <textarea

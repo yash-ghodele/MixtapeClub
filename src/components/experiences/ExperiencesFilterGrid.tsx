@@ -17,9 +17,9 @@ export function ExperiencesFilterGrid({ events }: { events: EventDoc[] }) {
   });
 
   const tabs = [
-    { key: "all" as const, label: "ALL EXPERIENCES", count: events.length },
-    { key: "upcoming" as const, label: "UPCOMING", count: upcomingCount },
-    { key: "past" as const, label: "PAST ARCHIVE", count: pastCount },
+    { key: "all" as const, label: "ALL TAPES", count: events.length },
+    { key: "upcoming" as const, label: "NOW PLAYING", count: upcomingCount },
+    { key: "past" as const, label: "REWIND ARCHIVE", count: pastCount },
   ];
 
   return (
@@ -30,18 +30,18 @@ export function ExperiencesFilterGrid({ events }: { events: EventDoc[] }) {
             key={tab.key}
             type="button"
             onClick={() => setFilter(tab.key)}
-            className={`inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:text-xs sm:tracking-[0.08em] ${
+            className={`inline-flex items-center gap-2 rounded-[4px] border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:text-xs sm:tracking-[0.08em] ${
               filter === tab.key
-                ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#0B0B0A]"
-                : "border-[#2A2A27] bg-[#141413] text-[#F2EDE2]/85 hover:border-[#F15B36]/50 hover:text-[#F2EDE2]"
+                ? "border-[#F6C83B] bg-[#F6C83B] font-medium text-[#15191A]"
+                : "border-[#343B3F] bg-[#1C2124] text-[#FFF7EE] hover:border-[#F6C83B]/60"
             }`}
           >
             <span>{tab.label}</span>
             <span
               className={`rounded-[2px] px-1.5 py-0.5 text-[10px] ${
                 filter === tab.key
-                  ? "bg-[#0B0B0A]/15 text-[#0B0B0A]"
-                  : "bg-[#1C1C1A] text-[#9E998E]"
+                  ? "bg-[#15191A]/15 text-[#15191A]"
+                  : "bg-[#272D30] text-[#9C99C4]"
               }`}
             >
               {tab.count}
@@ -51,11 +51,11 @@ export function ExperiencesFilterGrid({ events }: { events: EventDoc[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-8 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+        <div className="rounded-[6px] border border-[#343B3F] bg-[#1C2124] p-8 text-center">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F6C83B]">
             NOTHING LISTED HERE YET
           </p>
-          <p className="mt-2 font-sans text-sm text-[#9E998E]">
+          <p className="mt-2 font-sans text-sm text-[#A3A9AD]">
             New experiences are announced first on our updates list and @mixtapeclub.live.
           </p>
         </div>

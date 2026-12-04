@@ -1,7 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { WaveformSnippet } from "@/components/ui/CassetteReel";
 import { PILLARS } from "@/lib/site-config";
 
 export const metadata = {
@@ -14,134 +12,137 @@ const MILESTONES = [
   {
     date: "LATE OCT 2026",
     title: "TAPE ROLLS — LAUNCH",
-    body: "Introduced the MIXTAPE CLUB® identity on Instagram (@mixtapeclub.live) with a simple goal: build a real music-lovers circle in Chhatrapati Sambhajinagar.",
+    body: "Introduced the MIXTAPE CLUB® identity on Instagram (@mixtapeclub.live) — Real Voice, Real Emotions, Unforgettable Lights.",
   },
   {
     date: "15 NOV 2026",
     title: "DIWALI JAMMING NIGHT",
-    body: "Hosted our inaugural acoustic & open-mic jam at Tanwani's Kids Fun Zone — guitars, tabla, bansuri flute, rehearsed sets, and shared audience choruses.",
+    body: "Hosted our first pressing at Tanwani's Kids Fun Zone — acoustic guitars, tabla, bansuri flute, rehearsed sets, and audience jam circles.",
   },
   {
     date: "ONWARDS",
     title: "GROWING THE ROOM",
-    body: "Curating recurring unplugged nights, open mics, creative sound & venue collaborations, and spotlights for independent regional musicians.",
+    body: "Curating recurring acoustic sessions, open mics, venue takeovers, and spotlights for independent regional musicians.",
   },
 ];
 
 export default function CollectivePage() {
   return (
-    <section className="py-12 md:py-24">
-      <div className="editorial-container space-y-20">
-        {/* Hero Split */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
-              03 / THE COLLECTIVE
-            </p>
-            <h1 className="mt-3 font-display text-4xl uppercase leading-[0.94] tracking-[-0.025em] text-[#F2EDE2] sm:text-6xl md:text-7xl">
-              NOT JUST A SHOW.{" "}
-              <span className="text-[#F15B36]">A WHOLE CULTURE.</span>
-            </h1>
-            <p className="mt-6 font-sans text-base leading-relaxed text-[#F2EDE2]/90 sm:text-lg">
-              Launched in late October 2026 in Chhatrapati Sambhajinagar,
-              Maharashtra, MIXTAPE CLUB® started with a simple belief: local
-              musicians and audiences deserve spaces built around shared sound
-              rather than loud commercial club nights.
-            </p>
-            <p className="mt-4 font-sans text-base leading-relaxed text-[#9E998E]">
-              Founded by <span className="text-[#F2EDE2]">Yash Ghodele</span>,
-              our sessions blend acoustic performances, indie covers, and
-              originals with open audience jam slots—guided by one mantra:{" "}
-              <span className="text-[#F2EDE2]">Play it. Sing it. Feel it.</span>
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button href="/get-involved?tab=artist" className="w-full sm:w-auto">
-                PERFORM WITH US
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button
-                href="/get-involved?tab=partner"
-                variant="secondary"
-                className="w-full sm:w-auto"
-              >
-                PARTNER ON AN EVENT
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#141413]">
-              <Image
-                src="/images/diwali-jam/rehearsal-bts.webp"
-                alt="MIXTAPE CLUB® musicians rehearsing acoustic sets before Diwali Jam Night"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Collective Timeline */}
-        <div className="border-t border-[#2A2A27] pt-14">
-          <div className="flex items-center gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
-              TIMELINE
-            </p>
-            <WaveformSnippet active={false} className="text-[#9B89D9]" />
-          </div>
-          <h2 className="mt-2 mb-10 font-heading text-3xl font-bold uppercase text-[#F2EDE2] sm:text-4xl">
-            CHAPTERS SO FAR
-          </h2>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {MILESTONES.map((item) => (
-              <div
-                key={item.date}
-                className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6"
-              >
-                <div className="border-b border-[#2A2A27] pb-3 font-mono text-[11px] uppercase tracking-[0.1em]">
-                  <span className="text-[#F2B728]">{item.date}</span>
-                </div>
-                <h3 className="mt-4 font-heading text-xl font-bold uppercase text-[#F2EDE2]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-[#9E998E]">
-                  {item.body}
-                </p>
+    <div className="bg-[#15191A] text-[#FFF7EE]">
+      <section className="py-14 md:py-24">
+        <div className="editorial-container space-y-20">
+          {/* Hero Split */}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
+                Side B · Liner notes
+              </p>
+              <h1 className="mt-3 font-display text-[clamp(3rem,7vw,5.5rem)] font-black uppercase leading-[0.88] text-[#FFF7EE]">
+                Not just a show.{" "}
+                <span className="text-[#F6C83B]">A whole culture.</span>
+              </h1>
+              <p className="mt-6 font-sans text-base leading-relaxed text-[#D9D3CA] sm:text-lg">
+                Launched in late October 2026 in Chhatrapati Sambhajinagar,
+                Maharashtra, MIXTAPE CLUB® started with one question: what if a
+                gig felt less like a show and more like a room full of friends
+                finishing each other&apos;s songs?
+              </p>
+              <p className="mt-4 font-sans text-base leading-relaxed text-[#A3A9AD]">
+                Founded by <span className="text-[#FFF7EE]">Yash Ghodele</span>,
+                our sessions blend acoustic performances, indie covers, and
+                originals with open crowd jam slots—guided by{" "}
+                <span className="text-[#F6C83B]">Play it. Sing it. Feel it.</span>
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button
+                  href="/get-involved?tab=artist"
+                  className="w-full sm:w-auto"
+                >
+                  Perform with us ↗
+                </Button>
+                <Button
+                  href="/get-involved?tab=partner"
+                  variant="secondary"
+                  className="w-full sm:w-auto"
+                >
+                  Partner on an event
+                </Button>
               </div>
-            ))}
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] border border-[#343B3F] bg-[#272D30]">
+                <Image
+                  src="/images/diwali-jam/rehearsal-bts.webp"
+                  alt="MIXTAPE CLUB® musicians rehearsing acoustic sets before Diwali Jam Night"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Milestones */}
+          <div className="border-t border-[#343B3F] pt-14">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
+              Timeline
+            </p>
+            <h2 className="mt-2 mb-10 font-display text-4xl font-black uppercase text-[#FFF7EE] sm:text-5xl">
+              Pressings so far
+            </h2>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {MILESTONES.map((item) => (
+                <div
+                  key={item.date}
+                  className="rounded-[8px] border border-[#343B3F] bg-[#272D30] p-6"
+                >
+                  <div className="border-b border-[#343B3F] pb-3 font-mono text-[11px] uppercase tracking-[0.1em]">
+                    <span className="text-[#F6C83B]">{item.date}</span>
+                  </div>
+                  <h3 className="mt-4 font-display text-2xl font-extrabold uppercase text-[#FFF7EE]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#D9D3CA]">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* 4 Pillars Overview */}
-        <div className="border-t border-[#2A2A27] pt-14">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
-            OUR FOUR PILLARS
+      {/* Cream Paper Pillars Sheet */}
+      <section className="bg-[#F9E8D6] py-16 text-[#15191A] md:py-24">
+        <div className="editorial-container">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#5E564E]">
+            Four tracks, one tape
           </p>
-          <h2 className="mt-2 mb-10 font-heading text-3xl font-bold uppercase text-[#F2EDE2] sm:text-4xl">
-            HOW WE BUILD THE ROOM
+          <h2 className="mt-2 mb-10 font-display text-4xl font-black uppercase text-[#15191A] sm:text-5xl">
+            How we build the room
           </h2>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {PILLARS.map((p) => (
               <div
                 key={p.index}
-                className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6 sm:p-8"
+                className="rounded-[8px] border-2 border-[#15191A] bg-[#FFF7EE] p-6 sm:p-8"
               >
-                <span className="font-mono text-xs text-[#F15B36]">
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#635E94]">
                   {p.subtitle}
                 </span>
-                <h3 className="mt-3 font-heading text-2xl font-bold uppercase text-[#F2EDE2]">
+                <h3 className="mt-2 font-display text-3xl font-extrabold uppercase text-[#15191A]">
                   {p.title}
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-[#9E998E] sm:text-base">
+                <p className="mt-3 font-sans text-sm leading-relaxed text-[#2E2A26] sm:text-base">
                   {p.description}
                 </p>
               </div>
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

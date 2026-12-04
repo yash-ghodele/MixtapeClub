@@ -7,9 +7,9 @@ export function ArtistCard({ artist }: { artist: ArtistDoc }) {
   return (
     <Link
       href={`/artists/${artist.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#0B0B0A] transition-all duration-300 hover:border-[#F15B36]/60 hover:bg-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F15B36]"
+      className="group flex h-full flex-col overflow-hidden rounded-[8px] border border-[#343B3F] bg-[#272D30] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F6C83B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6C83B]"
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-[#141413] sm:aspect-[4/5]">
+      <div className="relative aspect-square w-full overflow-hidden bg-[#635E94] sm:aspect-[4/5]">
         <Image
           src={artist.portraitUrl}
           alt={artist.name}
@@ -19,40 +19,37 @@ export function ArtistCard({ artist }: { artist: ArtistDoc }) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0A] via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15191A]/85 via-transparent to-transparent"
         />
         {/* Guardrail: show official member badge ONLY when artist.isOfficialMember === true */}
         {artist.isOfficialMember && (
-          <span className="absolute top-3 left-3 rounded-[2px] bg-[#D6EF69] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#0B0B0A]">
-            COLLECTIVE MEMBER
+          <span className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-[2px] bg-[#15191A] px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#F6C83B]">
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 rounded-full border-2 border-[#F6C83B]"
+            />
+            COLLECTIVE
           </span>
         )}
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
-          <div className="flex flex-wrap gap-1.5">
-            {artist.genres.map((genre) => (
-              <span
-                key={genre}
-                className="rounded-[2px] border border-[#2A2A27] bg-[#141413] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#F15B36]"
-              >
-                {genre}
-              </span>
-            ))}
-          </div>
-          <h3 className="mt-3 font-heading text-xl font-bold uppercase tracking-[-0.02em] text-[#F2EDE2] transition-colors group-hover:text-[#F15B36]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9C99C4]">
+            {artist.genres.join(" · ")}
+          </p>
+          <h3 className="mt-2 font-display text-3xl font-extrabold uppercase leading-none text-[#FFF7EE] transition-colors group-hover:text-[#F6C83B]">
             {artist.name}
           </h3>
-          <p className="mt-2 line-clamp-2 font-sans text-sm leading-relaxed text-[#9E998E]">
+          <p className="mt-2.5 line-clamp-2 font-sans text-sm leading-relaxed text-[#D9D3CA]">
             {artist.shortBio}
           </p>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-[#2A2A27] pt-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#9E998E] group-hover:text-[#F15B36]">
+        <div className="mt-5 flex items-center justify-between border-t border-[#343B3F] pt-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
           <span>{artist.city}</span>
-          <span className="inline-flex items-center gap-1 text-[#F2EDE2] group-hover:text-[#F15B36]">
-            PROFILE
+          <span className="inline-flex items-center gap-1 text-[#F6C83B]">
+            LINER NOTES
             <ArrowUpRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"

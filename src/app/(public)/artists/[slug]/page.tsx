@@ -53,19 +53,19 @@ export default async function ArtistDetailPage({
   );
 
   return (
-    <section className="py-10 sm:py-14 md:py-20">
+    <section className="bg-[#15191A] py-10 text-[#FFF7EE] sm:py-14 md:py-20">
       <div className="editorial-container">
         <Link
           href="/artists"
-          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#9E998E] transition-colors hover:text-[#F15B36]"
+          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#A3A9AD] transition-colors hover:text-[#F6C83B]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           ALL ARTISTS
         </Link>
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#141413]">
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[8px] border border-[#343B3F] bg-[#635E94]">
               <Image
                 src={artist.portraitUrl}
                 alt={artist.name}
@@ -75,8 +75,9 @@ export default async function ArtistDetailPage({
                 className="object-cover"
               />
               {artist.isOfficialMember && (
-                <span className="absolute top-3.5 left-3.5 rounded-[2px] bg-[#D6EF69] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#0B0B0A]">
-                  COLLECTIVE MEMBER
+                <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-[2px] bg-[#15191A] px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#F6C83B]">
+                  <span className="h-2.5 w-2.5 rounded-full border-2 border-[#F6C83B]" />
+                  COLLECTIVE
                 </span>
               )}
             </div>
@@ -87,27 +88,27 @@ export default async function ArtistDetailPage({
               {artist.genres.map((genre) => (
                 <span
                   key={genre}
-                  className="rounded-[2px] border border-[#2A2A27] bg-[#141413] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F15B36]"
+                  className="rounded-[2px] border border-[#343B3F] bg-[#1C2124] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#9C99C4]"
                 >
                   {genre}
                 </span>
               ))}
             </div>
 
-            <h1 className="font-display text-4xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F2EDE2] sm:text-6xl">
+            <h1 className="font-display text-5xl font-black uppercase leading-[0.88] text-[#FFF7EE] sm:text-7xl">
               {artist.name}
             </h1>
 
-            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#9E998E]">
-              <MapPin className="h-3.5 w-3.5 text-[#F15B36]" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#A3A9AD]">
+              <MapPin className="h-3.5 w-3.5 text-[#F6C83B]" aria-hidden="true" />
               BASED IN {artist.city}
             </p>
 
-            <div className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F15B36]">
+            <div className="rounded-[6px] border border-[#343B3F] bg-[#1C2124] p-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F6C83B]">
                 ARTIST LINER NOTES
               </p>
-              <p className="mt-3 font-sans text-base leading-relaxed text-[#F2EDE2]/90 sm:text-lg">
+              <p className="mt-3 font-sans text-base leading-relaxed text-[#D9D3CA] sm:text-lg">
                 {artist.bio}
               </p>
             </div>
@@ -136,11 +137,11 @@ export default async function ArtistDetailPage({
         </div>
 
         {relatedEvents.length > 0 && (
-          <div className="mt-20 border-t border-[#2A2A27] pt-14">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+          <div className="mt-20 border-t border-[#343B3F] pt-14">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
               STAGE HISTORY
             </p>
-            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F2EDE2]">
+            <h2 className="mt-2 mb-8 font-display text-4xl font-black uppercase text-[#FFF7EE]">
               MIXTAPE CLUB® SESSIONS
             </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
