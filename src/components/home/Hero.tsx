@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
-import { InteractiveCassetteCard } from "@/components/ui/CassetteReel";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export function Hero() {
@@ -65,7 +64,7 @@ export function Hero() {
         className="film-grain pointer-events-none absolute inset-0 opacity-50"
       />
 
-      {/* Main Editorial Split Stage */}
+      {/* Main Editorial Stage */}
       <div className="editorial-container relative z-10 my-auto grid grid-cols-1 items-center gap-10 py-6 lg:grid-cols-12 lg:py-10">
         {/* Left: Monumental Display Copy */}
         <div className="lg:col-span-7 xl:col-span-8">
@@ -138,15 +137,13 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Right: Real Interactive Mixtape Cassette Reel Deck + Quick Event Tile */}
+        {/* Right: Quick Event Recap Link */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.28, ease: "easeOut" }}
-          className="space-y-3 lg:col-span-5 xl:col-span-4"
+          className="lg:col-span-5 lg:self-end xl:col-span-4"
         >
-          <InteractiveCassetteCard />
-
           <Link
             href="/experiences/diwali-jamming-night-2026"
             className="group flex items-center gap-3.5 rounded-[4px] border border-[#FFF7EE]/12 bg-[#141413]/90 p-3 backdrop-blur-md transition-colors hover:border-[#F15B36]/60"
