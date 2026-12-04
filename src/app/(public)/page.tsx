@@ -3,7 +3,6 @@ import { ArtistSpotlight } from "@/components/home/ArtistSpotlight";
 import { CommunityCTA } from "@/components/home/CommunityCTA";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { Hero } from "@/components/home/Hero";
-import { Marquee } from "@/components/home/Marquee";
 import { Pillars } from "@/components/home/Pillars";
 import { UpcomingEvents } from "@/components/home/UpcomingEvents";
 import {
@@ -11,14 +10,13 @@ import {
   getPublishedEvents,
   getPublishedGallery,
 } from "@/lib/firebase/firestore-public";
-
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export default async function HomePage() {
   const [events, artists, galleryItems] = await Promise.all([
     getPublishedEvents(),
     getPublishedArtists(),
-    getPublishedGallery(true),
+    getPublishedGallery(false),
   ]);
 
   const orgJsonLd = {
@@ -43,12 +41,11 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
       <Hero />
-      <Marquee />
-      <Pillars />
       <UpcomingEvents events={events} />
+      <Pillars />
+      <GalleryPreview items={galleryItems} />
       <About />
       <ArtistSpotlight artists={artists} />
-      <GalleryPreview items={galleryItems} />
       <CommunityCTA />
     </>
   );

@@ -1,93 +1,93 @@
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { MixtapeCassetteArtwork } from "@/components/ui/CassetteReel";
 import { Reveal } from "@/components/ui/Reveal";
 
-const pathways = [
-  { label: "Join as an artist", href: "/get-involved?tab=artist" },
-  { label: "Stay in the mix", href: "/get-involved?tab=updates" },
-  { label: "Partner with us", href: "/get-involved?tab=partner" },
-  { label: "Venue collabs", href: "/get-involved?tab=partner" },
-  { label: "Book for an event", href: "/get-involved?tab=contact" },
+const CASSETTE_PATHWAYS = [
+  {
+    audience: "Artists",
+    title: "Play with us",
+    copy: "Send your demo and get on a lineup.",
+    cta: "Apply ↗",
+    href: "/get-involved?tab=artist",
+  },
+  {
+    audience: "Fans",
+    title: "Stay in the mix",
+    copy: "First word on every new tape.",
+    cta: "Join the list ↗",
+    href: "/get-involved?tab=updates",
+  },
+  {
+    audience: "Brands & venues",
+    title: "Partner with us",
+    copy: "Sponsor a night or host one.",
+    cta: "Start a collab ↗",
+    href: "/get-involved?tab=partner",
+  },
+  {
+    audience: "Bookings",
+    title: "Book us",
+    copy: "Bring a Mixtape night to your event.",
+    cta: "Send a brief ↗",
+    href: "/get-involved?tab=contact",
+  },
 ];
 
 export function CommunityCTA() {
   return (
-    <section className="border-t border-[#2A2A27] bg-[#141413] py-16 md:py-28">
-      <div className="editorial-container">
-        <Reveal>
-          <div className="grid-hairline relative overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#0B0B0A] p-6 sm:p-12 md:p-16">
-            {/* Top cassette accent bar */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#9B89D9] via-[#F2B728] to-[#F15B36]"
-            />
-
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#9B89D9]">
-                  06 / THE COMMUNITY
-                </p>
-                <h2 className="mt-4 max-w-4xl font-display text-3xl uppercase leading-[0.93] tracking-[-0.025em] text-[#FFF7EE] sm:text-6xl md:text-7xl">
-                  THE CLUB IS ALWAYS OPEN.{" "}
-                  <span className="text-[#F15B36]">BRING YOUR SOUND.</span>
-                </h2>
-                <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[#9E998E] sm:text-lg">
-                  Whether you&apos;re an independent performer, an acoustic
-                  regular, a venue host, or a listener chasing real rooms—jam,
-                  sing, play, and connect.
-                </p>
-
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Button
-                    href="/get-involved"
-                    size="lg"
-                    className="w-full sm:w-auto"
-                  >
-                    BECOME PART OF THE CLUB
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                  <Button
-                    href="/experiences"
-                    variant="secondary"
-                    size="lg"
-                    className="w-full sm:w-auto"
-                  >
-                    BROWSE SESSIONS
-                  </Button>
-                </div>
-              </div>
-
-              <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
-                <div className="w-full max-w-[260px] rounded-[4px] border border-[#2A2A27] bg-[#141413]/85 p-4 text-center">
-                  <MixtapeCassetteArtwork spinning className="w-full h-auto" />
-                  <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F2B728]">
-                    SEE YOU THERE · @MIXTAPECLUB.LIVE
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[#2A2A27] pt-8 sm:grid-cols-2 lg:grid-cols-5">
-              {pathways.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group flex items-center justify-between rounded-[2px] border border-[#2A2A27] bg-[#141413] px-4 py-3.5 transition-all duration-200 hover:border-[#9B89D9] hover:bg-[#1C1C1A]"
-                >
-                  <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#FFF7EE] group-hover:text-[#F2B728]">
-                    {item.label}
-                  </span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 text-[#706C64] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F2B728]"
-                    aria-hidden="true"
-                  />
-                </Link>
-              ))}
-            </div>
-          </div>
+    <section
+      id="record"
+      className="bg-[#15191A] py-20 text-[#FFF7EE] md:py-28"
+    >
+      <div className="editorial-container flex flex-col gap-12">
+        <Reveal className="flex max-w-[760px] flex-col gap-3.5">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
+            Record with us
+          </p>
+          <h2 className="font-display text-[clamp(3rem,6vw,5.5rem)] font-black uppercase leading-[0.9] text-[#FFF7EE]">
+            The club is always open
+          </h2>
         </Reveal>
+
+        {/* 4 Tactile Cassette Shell Cards */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {CASSETTE_PATHWAYS.map((card, idx) => (
+            <Reveal key={card.title} delay={idx * 0.05}>
+              <Link
+                href={card.href}
+                className="group flex h-full flex-col gap-3.5 rounded-[10px] border border-[#343B3F] bg-[#272D30] p-3.5 text-[#FFF7EE] transition-all duration-200 hover:-translate-y-1 hover:border-[#F6C83B]"
+              >
+                {/* Cream Cassette Label Header */}
+                <div className="flex items-center justify-between rounded-[4px] bg-[#FFF7EE] px-3 py-2.5 font-mono text-xs uppercase tracking-[0.08em] text-[#15191A]">
+                  <span className="font-medium">{card.audience}</span>
+                  <span className="h-2 w-2 rounded-full bg-[#F15B36]" />
+                </div>
+
+                {/* Tactile Twin-Spool Tape Window */}
+                <div
+                  aria-hidden="true"
+                  className="flex h-12 items-center justify-between rounded-[30px] bg-[#15191A] px-5"
+                >
+                  <span className="h-[22px] w-[22px] rounded-full border-[3px] border-[#F6C83B] transition-transform duration-500 group-hover:rotate-90" />
+                  <span className="mx-2.5 h-[2px] flex-1 bg-[#343B3F]" />
+                  <span className="h-[22px] w-[22px] rounded-full border-[3px] border-[#9C99C4] transition-transform duration-500 group-hover:-rotate-90" />
+                </div>
+
+                {/* Body */}
+                <div className="flex flex-1 flex-col gap-2 px-1.5 pt-1 pb-2.5">
+                  <h3 className="font-display text-[32px] font-extrabold uppercase leading-none text-[#FFF7EE] sm:text-[34px]">
+                    {card.title}
+                  </h3>
+                  <p className="font-sans text-[15px] leading-relaxed text-[#A3A9AD]">
+                    {card.copy}
+                  </p>
+                  <span className="mt-auto pt-2 font-mono text-[13px] uppercase tracking-[0.06em] text-[#F6C83B] transition-transform group-hover:translate-x-0.5">
+                    {card.cta}
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
