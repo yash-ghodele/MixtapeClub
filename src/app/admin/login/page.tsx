@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
         <div className="flex items-center gap-3 border-b border-[#292929] pb-5">
           <Image
             src="/logos/logo-mark-dark.webp"
-            alt="MIXTAPE CLUB®"
+            alt="MIXTAPE CLUB"
             width={40}
             height={25}
             className="h-6 w-auto"
@@ -76,7 +76,7 @@ export default function AdminLoginPage() {
               PROTECTED WORKSPACE
             </p>
             <h1 className="font-heading text-xl font-bold uppercase text-[#F1EEE7]">
-              MIXTAPE CLUB® ADMIN
+              MIXTAPE CLUB ADMIN
             </h1>
           </div>
         </div>

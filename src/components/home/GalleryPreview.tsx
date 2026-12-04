@@ -56,7 +56,7 @@ export function GalleryPreview({ items }: { items: GalleryMediaDoc[] }) {
               >
                 <Image
                   src={item.url}
-                  alt={item.caption || "MIXTAPE CLUB® moment"}
+                  alt={item.caption || "MIXTAPE CLUB moment"}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className={`object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${

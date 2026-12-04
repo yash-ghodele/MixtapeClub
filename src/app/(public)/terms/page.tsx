@@ -3,7 +3,7 @@ export const metadata = { title: "Terms & Conditions" };
 const TERMS = [
   {
     title: "Community & Event Conduct",
-    body: "MIXTAPE CLUB® gatherings are inclusive spaces built around respect for artists, venues, and attendees. Harassment or disruptive behavior may result in entry denial or removal.",
+    body: "MIXTAPE CLUB gatherings are inclusive spaces built around respect for artists, venues, and attendees. Harassment or disruptive behavior may result in entry denial or removal.",
   },
   {
     title: "RSVPs & Capacity",

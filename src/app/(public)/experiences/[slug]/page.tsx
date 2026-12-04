@@ -32,7 +32,7 @@ export async function generateMetadata({
     title: event.title,
     description: event.tagline || event.description.slice(0, 155),
     openGraph: {
-      title: `${event.title} | MIXTAPE CLUB®`,
+      title: `${event.title} | MIXTAPE CLUB`,
       description: event.tagline || event.description.slice(0, 155),
       images: [{ url: event.posterUrl }],
     },
@@ -81,7 +81,7 @@ export default async function ExperienceDetailPage({
     },
     organizer: {
       "@type": "Organization",
-      name: "MIXTAPE CLUB®",
+      name: "MIXTAPE CLUB",
     },
   };
 

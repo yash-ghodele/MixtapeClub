@@ -1,9 +1,9 @@
-# MIXTAPE CLUB® — Consolidated Development Brief (Source of Truth)
+# MIXTAPE CLUB — Consolidated Development Brief (Source of Truth)
 
 **Version:** 1.0  
 **Location & Identity:** Chhatrapati Sambhajinagar, Maharashtra · `@mixtapeclub.live` · `mixtapeclub.events@gmail.com` · Founder: Yash Ghodele  
 **Hosting:** Cloudflare (Pages / Workers via `@opennextjs/cloudflare` with `nodejs_compat`) — custom domain & Resend DNS optional / deferred post-MVP  
-**Brand Mark:** `MIXTAPE CLUB®`  
+**Brand Mark:** `MIXTAPE CLUB`  
 
 ---
 

@@ -184,7 +184,7 @@ export function GetInvolvedTabs() {
       if (!res.ok) {
         if (res.status === 404 || res.status === 503 || json.code === "BACKEND_UNCONFIGURED") {
           const subject = encodeURIComponent(
-            `MIXTAPE CLUB® (${tab.toUpperCase()})`
+            `MIXTAPE CLUB (${tab.toUpperCase()})`
           );
           const summary = encodeURIComponent(
             Object.entries(body)
@@ -426,7 +426,7 @@ export function GetInvolvedTabs() {
         >
           <div>
             <h2 className="font-display text-2xl font-extrabold uppercase text-[#FFF7EE]">
-              PERFORM WITH MIXTAPE CLUB®
+              PERFORM WITH MIXTAPE CLUB
             </h2>
             <p className="mt-1 font-sans text-sm text-[#A3A9AD]">
               Singers, acoustic acts, bands, beatboxers, and producers—share your links.
@@ -563,7 +563,7 @@ export function GetInvolvedTabs() {
               className="mt-0.5 h-4 w-4 accent-[#F6C83B]"
             />
             <span>
-              I confirm I hold rights to the submitted links and grant MIXTAPE CLUB® permission to review them for lineup curation. *
+              I confirm I hold rights to the submitted links and grant MIXTAPE CLUB permission to review them for lineup curation. *
             </span>
           </label>
 
@@ -634,7 +634,7 @@ export function GetInvolvedTabs() {
                 <option value="sponsor">Brand Sponsorship</option>
                 <option value="production">Sound / Lighting / Production</option>
                 <option value="creative_collab">Creative Collaboration</option>
-                <option value="event_booking">Book MIXTAPE CLUB® for an Event</option>
+                <option value="event_booking">Book MIXTAPE CLUB for an Event</option>
                 <option value="general">General Enquiry</option>
               </select>
             </div>

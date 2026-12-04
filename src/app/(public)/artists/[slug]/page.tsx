@@ -28,7 +28,7 @@ export async function generateMetadata({
     title: artist.name,
     description: artist.shortBio,
     openGraph: {
-      title: `${artist.name} | MIXTAPE CLUB®`,
+      title: `${artist.name} | MIXTAPE CLUB`,
       description: artist.shortBio,
       images: [{ url: artist.portraitUrl }],
     },
@@ -142,7 +142,7 @@ export default async function ArtistDetailPage({
               STAGE HISTORY
             </p>
             <h2 className="mt-2 mb-8 font-display text-4xl font-black uppercase text-[#FFF7EE]">
-              MIXTAPE CLUB® SESSIONS
+              MIXTAPE CLUB SESSIONS
             </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {relatedEvents.map((ev) => (

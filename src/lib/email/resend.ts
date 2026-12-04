@@ -20,7 +20,7 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
   <div style="background:#f7f4ee;padding:32px 16px;font-family:Inter,Arial,sans-serif;color:#15191A;">
     <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e5e0d5;border-radius:4px;overflow:hidden;">
       <div style="padding:24px 28px;border-bottom:1px solid #ece7dc;text-align:left;">
-        <strong style="font-size:16px;letter-spacing:0.06em;color:#15191A;">MIXTAPE CLUB®</strong>
+        <strong style="font-size:16px;letter-spacing:0.06em;color:#15191A;">MIXTAPE CLUB</strong>
         <span style="display:block;font-size:11px;color:#777777;margin-top:4px;">PLAY IT. SING IT. FEEL IT.</span>
       </div>
       <div style="padding:28px;">
@@ -28,7 +28,7 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
         ${bodyHtml}
       </div>
       <div style="padding:18px 28px;background:#f7f4ee;border-top:1px solid #ece7dc;font-size:11px;color:#666666;">
-        MIXTAPE CLUB® · Chhatrapati Sambhajinagar · @mixtapeclub.live<br/>
+        MIXTAPE CLUB · Chhatrapati Sambhajinagar · @mixtapeclub.live<br/>
         <a href="${baseUrl}/unsubscribe" style="color:#F15B36;">Manage preferences / Unsubscribe</a>
       </div>
     </div>

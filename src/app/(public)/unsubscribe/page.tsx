@@ -14,7 +14,7 @@ export default function UnsubscribePage() {
             MANAGE UPDATES.
           </h1>
           <p className="mt-4 font-sans text-base text-[#A3A9AD]">
-            Opt out of MIXTAPE CLUB® email announcements or WhatsApp event alerts
+            Opt out of MIXTAPE CLUB email announcements or WhatsApp event alerts
             at any time.
           </p>
         </div>

@@ -110,13 +110,13 @@ export function Footer() {
           <span className="flex items-center gap-3">
             <Image
               src="/logos/logo-transparent.png"
-              alt="MIXTAPE CLUB® emblem"
+              alt="MIXTAPE CLUB emblem"
               width={48}
               height={32}
               className="h-7 w-auto"
             />
             <span>
-              MIXTAPE CLUB® · Chh. Sambhajinagar · © {new Date().getFullYear()}
+              MIXTAPE CLUB · Chh. Sambhajinagar · © {new Date().getFullYear()}
             </span>
           </span>
 

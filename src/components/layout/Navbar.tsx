@@ -58,7 +58,7 @@ export function Navbar() {
             >
               <Image
                 src="/logos/logo-transparent.png"
-                alt="MIXTAPE CLUB® cassette emblem"
+                alt="MIXTAPE CLUB cassette emblem"
                 width={52}
                 height={34}
                 priority
@@ -66,9 +66,6 @@ export function Navbar() {
               />
               <span className="font-stencil text-2xl font-black uppercase leading-none tracking-[0.02em] sm:text-[28px]">
                 MIXTAPE CLUB
-                <sup className="ml-0.5 font-mono text-[10px] font-normal sm:text-[11px]">
-                  ®
-                </sup>
               </span>
             </Link>
 

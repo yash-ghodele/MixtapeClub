@@ -4,7 +4,7 @@ import { getPublishedGallery } from "@/lib/firebase/firestore-public";
 export const metadata = {
   title: "Culture & Mixtape Archive",
   description:
-    "Live event photography, backstage frames, crowd moments, and portraits from MIXTAPE CLUB®.",
+    "Live event photography, backstage frames, crowd moments, and portraits from MIXTAPE CLUB.",
 };
 
 export default async function CulturePage() {

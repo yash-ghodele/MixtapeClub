@@ -5,7 +5,7 @@ import { getPublishedEvents } from "@/lib/firebase/firestore-public";
 export const metadata = {
   title: "Experiences",
   description:
-    "Upcoming live music nights, open mics, acoustic sets, jam sessions, and past event recaps from MIXTAPE CLUB®.",
+    "Upcoming live music nights, open mics, acoustic sets, jam sessions, and past event recaps from MIXTAPE CLUB.",
 };
 
 export default async function ExperiencesPage() {

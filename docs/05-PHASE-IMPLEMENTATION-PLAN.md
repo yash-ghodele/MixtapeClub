@@ -1,4 +1,4 @@
-# MIXTAPE CLUB® — Phase Implementation Plan & Sprint Roadmap
+# MIXTAPE CLUB — Phase Implementation Plan & Sprint Roadmap
 
 **Version:** 1.0  
 **Hosting & Contact:** Cloudflare (Pages / Workers via `@opennextjs/cloudflare`) · `@mixtapeclub.live` · `mixtapeclub.events@gmail.com`  
@@ -27,7 +27,7 @@ Rather than building ticketing, QR scanning, and full community accounts before 
 **Goal:** Establish design system, routing, typography, and above-the-fold impact.
 - [x] Initialize Next.js 16 (App Router) + TypeScript + Tailwind CSS + ESLint.
 - [x] Trim & optimize the 5 official brand logo files from `brand/logo/` into `public/logos/` (WebP/PNG) and generate `src/app/icon.png` + `apple-icon.png` from `Transparent.png`.
-- [x] Configure Google Fonts (`Anton`, `Space Grotesk`, `Inter`, `DM Mono`) via `next/font/google` and map MIXTAPE CLUB® color tokens (`#111111`, `#171717`, `#292929`, `#F15B36`, `#F1EEE7`, `#D6EF69`).
+- [x] Configure Google Fonts (`Anton`, `Space Grotesk`, `Inter`, `DM Mono`) via `next/font/google` and map MIXTAPE CLUB color tokens (`#111111`, `#171717`, `#292929`, `#F15B36`, `#F1EEE7`, `#D6EF69`).
 - [x] Build `AnnouncementStrip`, sticky `Navbar` (scroll compacting), `MobileMenu` fullscreen drawer, and minimal `Footer`.
 - [x] Build Homepage Sections 1–4:
   - `Hero` (full-bleed concert photography + dark gradient + staggered headline + dual CTAs + reduced-motion fallback).
@@ -114,6 +114,6 @@ Rather than building ticketing, QR scanning, and full community accounts before 
 
 Before starting Sprint 1, lock these three items:
 1. **Domain & Email (Optional / Deferred):** Custom domain purchase and Resend custom DNS setup are deferred for Phase 1; deploy directly on Cloudflare (`*.pages.dev` / `*.workers.dev`) with Resend default onboarding sender or optional verified domain later.
-2. **Legal & Brand Mark:** Use `MIXTAPE CLUB®` consistently across UI/copy; maintain Privacy Policy & Terms aligned with applicable Indian data protection requirements (DPDPA).
+2. **Legal & Brand Mark:** Use `MIXTAPE CLUB` consistently across UI/copy; maintain Privacy Policy & Terms aligned with applicable Indian data protection requirements (DPDPA).
 3. **Real Media Kit:** Real Diwali Jamming Night assets (`public/images/diwali-jam/`) are integrated; add future event photos anytime via `/admin/gallery`.
 4. **Accounts Provisioned:** Firebase project, Cloudflare account (Pages/Workers + Turnstile), Resend API key *(Razorpay + Firebase Blaze plan can wait until Phase 3)*.

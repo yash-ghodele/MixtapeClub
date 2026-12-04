@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
             PRIVACY POLICY.
           </h1>
           <p className="mt-4 font-sans text-base leading-relaxed text-[#A3A9AD]">
-            MIXTAPE CLUB® collects only the information you explicitly provide
+            MIXTAPE CLUB collects only the information you explicitly provide
             when RSVPing to an experience, joining the Stay in the Mix waitlist,
             submitting an artist application, or sending a partnership enquiry.
           </p>

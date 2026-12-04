@@ -4,7 +4,7 @@ import { GetInvolvedTabs } from "@/components/forms/GetInvolvedTabs";
 export const metadata = {
   title: "Get Involved",
   description:
-    "Join the Stay in the Mix waitlist, apply to perform with MIXTAPE CLUB®, or enquire about venue and brand partnerships.",
+    "Join the Stay in the Mix waitlist, apply to perform with MIXTAPE CLUB, or enquire about venue and brand partnerships.",
 };
 
 export default function GetInvolvedPage() {

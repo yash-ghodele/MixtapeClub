@@ -43,15 +43,15 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title: {
-    default: "MIXTAPE CLUB® — Independent Music & Culture Collective",
-    template: "%s | MIXTAPE CLUB®",
+    default: "MIXTAPE CLUB — Independent Music & Culture Collective",
+    template: "%s | MIXTAPE CLUB",
   },
   description: SITE_CONFIG.description,
   openGraph: {
-    title: "MIXTAPE CLUB® — Play It. Sing It. Feel It.",
+    title: "MIXTAPE CLUB — Play It. Sing It. Feel It.",
     description: SITE_CONFIG.description,
     type: "website",
-    siteName: "MIXTAPE CLUB®",
+    siteName: "MIXTAPE CLUB",
     images: [{ url: "/images/hero-concert.webp" }],
   },
 };

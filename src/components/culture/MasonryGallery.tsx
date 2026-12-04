@@ -21,7 +21,7 @@ export function MasonryGallery({ items }: { items: GalleryMediaDoc[] }) {
           >
             <Image
               src={item.url}
-              alt={item.caption || "MIXTAPE CLUB® archive photo"}
+              alt={item.caption || "MIXTAPE CLUB archive photo"}
               width={item.width}
               height={item.height}
               sizes="(max-width: 768px) 50vw, 33vw"

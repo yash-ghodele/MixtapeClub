@@ -69,7 +69,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   await sendResendEmail(env, {
     to: email,
-    subject: "Enquiry Received — MIXTAPE CLUB®",
+    subject: "Enquiry Received — MIXTAPE CLUB",
     heading: "Thanks for reaching out",
     bodyHtml: `<p>Hi ${contactName},</p>
       <p>We received your <strong>${type.replace("_", " ")}</strong> enquiry and will respond shortly.</p>

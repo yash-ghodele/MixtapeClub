@@ -1,9 +1,9 @@
-# MIXTAPE CLUB®
+# MIXTAPE CLUB
 
 > **Your soundtrack. Our playground.**  
 > *"A community built around music. Play it. Sing it. Feel it."*
 
-Digital home of **MIXTAPE CLUB®** — an independent live music collective, open-mic/jam community, and culture brand based in **Chhatrapati Sambhajinagar, Maharashtra** (launched October 2026 by **Yash Ghodele**).
+Digital home of **MIXTAPE CLUB** — an independent live music collective, open-mic/jam community, and culture brand based in **Chhatrapati Sambhajinagar, Maharashtra** (launched October 2026 by **Yash Ghodele**).
 
 * **Instagram:** [@mixtapeclub.live](https://instagram.com/mixtapeclub.live)
 * **Contact:** `mixtapeclub.events@gmail.com`

@@ -117,7 +117,7 @@ export function Hero() {
 
             <Image
               src="/logos/logo-transparent.png"
-              alt="MIXTAPE CLUB® cassette emblem with acoustic guitar strings"
+              alt="MIXTAPE CLUB cassette emblem with acoustic guitar strings"
               width={640}
               height={420}
               priority

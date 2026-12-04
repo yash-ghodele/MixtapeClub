@@ -71,7 +71,7 @@ export const artistApplicationSchema = z.object({
     .boolean()
     .refine(
       (v) => v === true,
-      "Please confirm permission for MIXTAPE CLUB® to review your submitted links"
+      "Please confirm permission for MIXTAPE CLUB to review your submitted links"
     ),
   privacyAccepted: z
     .boolean()

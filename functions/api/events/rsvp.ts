@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
   const emailHash = await sha256Hex(email, 24);
   const rsvpId = `${eventId}_${emailHash}`;
   const existingRsvp = await firestoreGetDoc(env, "rsvps", rsvpId);
-  const eventTitle = String(eventSnap.data.title || "MIXTAPE CLUB® Session");
+  const eventTitle = String(eventSnap.data.title || "MIXTAPE CLUB Session");
 
   if (existingRsvp.exists && existingRsvp.data?.rsvpCode) {
     return jsonResponse({
@@ -106,7 +106,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   await sendResendEmail(env, {
     to: email,
-    subject: `RSVP Confirmed: ${eventTitle} — MIXTAPE CLUB®`,
+    subject: `RSVP Confirmed: ${eventTitle} — MIXTAPE CLUB`,
     heading: `You're on the list for ${eventTitle}`,
     bodyHtml: `<p>Hi ${name},</p>
       <p>Your free RSVP (${guestCount} ${guestCount > 1 ? "spots" : "spot"}) is confirmed.</p>

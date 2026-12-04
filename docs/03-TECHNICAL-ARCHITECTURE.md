@@ -1,4 +1,4 @@
-# MIXTAPE CLUB® — Technical Requirements Document (TRD) & System Architecture
+# MIXTAPE CLUB — Technical Requirements Document (TRD) & System Architecture
 
 **Version:** 1.0  
 **Target Stack:** Next.js 16 (App Router) + TypeScript + Tailwind CSS + Firebase + Razorpay + Resend  

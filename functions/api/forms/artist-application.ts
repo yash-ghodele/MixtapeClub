@@ -94,10 +94,10 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   await sendResendEmail(env, {
     to: email,
-    subject: "Artist Submission Received — MIXTAPE CLUB®",
+    subject: "Artist Submission Received — MIXTAPE CLUB",
     heading: "We got your music",
     bodyHtml: `<p>Hey ${artistName},</p>
-      <p>Thanks for submitting to perform with <strong>MIXTAPE CLUB®</strong>. Our curatorial team reviews every demo and live link personally.</p>
+      <p>Thanks for submitting to perform with <strong>MIXTAPE CLUB</strong>. Our curatorial team reviews every demo and live link personally.</p>
       <p style="font-size:12px;color:#777;">Reference ID: ${applicationId}</p>`,
   }).catch(() => undefined);
 

@@ -5,7 +5,7 @@ import { getPublishedArtists } from "@/lib/firebase/firestore-public";
 export const metadata = {
   title: "Artists",
   description:
-    "Featured singers, acoustic musicians, bands, and emerging performers in the MIXTAPE CLUB® community.",
+    "Featured singers, acoustic musicians, bands, and emerging performers in the MIXTAPE CLUB community.",
 };
 
 export default async function ArtistsPage() {

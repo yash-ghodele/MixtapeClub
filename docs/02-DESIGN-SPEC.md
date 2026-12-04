@@ -1,14 +1,14 @@
-# MIXTAPE CLUB® — Design System & UI/UX Specification
+# MIXTAPE CLUB — Design System & UI/UX Specification
 
 **Version:** 1.0  
 **Creative Direction:** Underground Editorial × Dark Immersive Experience  
-**Wordmark:** `MIXTAPE CLUB®`  
+**Wordmark:** `MIXTAPE CLUB`  
 
 ---
 
 ## 1. Brand & Aesthetic Philosophy
 
-MIXTAPE CLUB® blends **underground gig-poster typography** with **contemporary dark editorial polish**. It must never look like a corporate event agency, a generic wedding planner, or a template band site.
+MIXTAPE CLUB blends **underground gig-poster typography** with **contemporary dark editorial polish**. It must never look like a corporate event agency, a generic wedding planner, or a template band site.
 
 ### Five Guiding Design Principles
 1. **Typography is Architecture:** Oversized condensed headlines carry structural weight—often bleeding near container edges or framing photography.
@@ -68,7 +68,7 @@ Source assets live in `brand/logo/` (all `2000x2000` 32-bit ARGB PNGs):
 ### Clearspace, Sizing & Web Optimization Rules
 - **Minimum Size:** Never render the emblem smaller than `32px` wide (UI icon) or the full lockup smaller than `110px` wide (to preserve the 5 guitar strings and stencil `"Mixtape Club"` legibility).
 - **Dark-Mode Legibility:** Always use `Dark BG.png` or `Dark BG (2).png` (which include the `#FFF7EE` outer keyline) on `#111111`–`#292929` surfaces so the `#15191A` cassette shell never blends into the dark canvas.
-- **Navbar Pairing:** On desktop sticky navigation, pair the trimmed `Dark BG.png` cassette mark (`36px–40px`) beside the crisp typographic `MIXTAPE CLUB®` wordmark (or use the trimmed `Dark BG (2).png` lockup), keeping `aspect-ratio` locked and zero distortion.
+- **Navbar Pairing:** On desktop sticky navigation, pair the trimmed `Dark BG.png` cassette mark (`36px–40px`) beside the crisp typographic `MIXTAPE CLUB` wordmark (or use the trimmed `Dark BG (2).png` lockup), keeping `aspect-ratio` locked and zero distortion.
 - **Web Export Requirement:** The raw `2000x2000` PNGs (`~1 MB` each) have wide padding and must be **trimmed & compressed** into `public/logos/` (`WebP`/`PNG` at `<= 30 KB` for UI marks, plus `32x32` / `180x180` / `512x512` icon sizes) before production deployment.
 
 ### 2.3 Contrast & Accessibility Rules
@@ -113,7 +113,7 @@ Loaded via `next/font/google` for zero layout shift (CLS = 0):
 - **Announcement Strip:** Full-width `36px` bar above nav (`#F15B36` bg with `#111111` bold `DM Mono` text, or `#171717` with `#F15B36` border/arrow). Only rendered when CMS `announcement.active === true`.
 - **Desktop Nav (`72px` height, compacts to `60px` on scroll):**
   - Background: transparent over hero → `rgba(17, 17, 17, 0.85)` with `backdrop-filter: blur(12px)` and `1px solid #292929` bottom border on scroll.
-  - Left: Trimmed `Dark BG.png` cassette-guitar mark (`36px–40px`) paired with `MIXTAPE CLUB®` typographic wordmark (or `Dark BG (2).png` lockup).
+  - Left: Trimmed `Dark BG.png` cassette-guitar mark (`36px–40px`) paired with `MIXTAPE CLUB` typographic wordmark (or `Dark BG (2).png` lockup).
   - Center: `Experiences`, `Collective`, `Artists`, `Culture` (`DM Mono` or `Space Grotesk` uppercase, orange dot/underline on active route).
   - Right: `JOIN THE CLUB` primary rectangular CTA (`2px–4px` radius).
 - **Mobile Nav:** Wordmark left, Menu toggle right; opens a full-screen `#111111` overlay with oversized stacked `Anton` route links (`01 HOME`, `02 EXPERIENCES`, etc.), social links, and `JOIN THE CLUB` CTA.

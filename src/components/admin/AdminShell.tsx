@@ -120,7 +120,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <Link href="/admin" className="flex items-center gap-2.5">
             <Image
               src="/logos/logo-mark-dark.webp"
-              alt="MIXTAPE CLUB®"
+              alt="MIXTAPE CLUB"
               width={36}
               height={22}
               className="h-5 w-auto"

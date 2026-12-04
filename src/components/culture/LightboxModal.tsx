@@ -125,7 +125,7 @@ export function LightboxModal({
         <div className="relative h-[46vh] w-full max-w-4xl sm:h-[58vh]">
           <Image
             src={item.url}
-            alt={item.caption || "MIXTAPE CLUB® moment"}
+            alt={item.caption || "MIXTAPE CLUB moment"}
             fill
             sizes="90vw"
             className="object-contain"

@@ -63,13 +63,13 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
             >
               <Image
                 src="/logos/logo-transparent.png"
-                alt="MIXTAPE CLUB® cassette emblem"
+                alt="MIXTAPE CLUB cassette emblem"
                 width={44}
                 height={28}
                 className="h-7 w-auto"
               />
               <span className="font-stencil text-2xl font-black uppercase tracking-[0.02em]">
-                MIXTAPE CLUB®
+                MIXTAPE CLUB
               </span>
             </Link>
 

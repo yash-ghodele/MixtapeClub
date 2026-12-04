@@ -13,7 +13,7 @@ export default function AdminGalleryPage() {
   const [category, setCategory] = useState<GalleryCategory>("live");
   const [caption, setCaption] = useState("");
   const [photographerCredit, setPhotographerCredit] = useState(
-    "MIXTAPE CLUB® Archive"
+    "MIXTAPE CLUB Archive"
   );
   const [licenseScope, setLicenseScope] = useState<LicenseScope>("owned");
   const [rightsCleared, setRightsCleared] = useState(true);

@@ -1,4 +1,4 @@
-# MIXTAPE CLUB® — Deployment, Environments & Operations Runbook
+# MIXTAPE CLUB — Deployment, Environments & Operations Runbook
 
 **Version:** 1.0  
 **Target Hosting:** Cloudflare Pages (`output: "export"` static site in `out/` + Cloudflare Pages Functions in `functions/api/`) + Firebase (Auth, Firestore, Storage)  

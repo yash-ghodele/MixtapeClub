@@ -213,7 +213,7 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
             onChange={(e) => setEmailMarketingConsent(e.target.checked)}
             className="mt-0.5 h-4 w-4 accent-[#F6C83B]"
           />
-          <span>Send me email updates on upcoming MIXTAPE CLUB® sessions.</span>
+          <span>Send me email updates on upcoming MIXTAPE CLUB sessions.</span>
         </label>
 
         <label className="flex items-start gap-2.5 cursor-pointer">

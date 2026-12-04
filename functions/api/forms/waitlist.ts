@@ -75,8 +75,8 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   await sendResendEmail(env, {
     to: email,
-    subject: "Welcome to MIXTAPE CLUB® — You're in the mix",
-    heading: "You're on the MIXTAPE CLUB® list",
+    subject: "Welcome to MIXTAPE CLUB — You're in the mix",
+    heading: "You're on the MIXTAPE CLUB list",
     bodyHtml: `<p>Hi ${name},</p>
       <p>Thanks for joining the <strong>Stay in the Mix</strong> list. You'll hear first when our next acoustic night, open mic, or jam session drops in ${city}.</p>
       <p>Follow along on Instagram <a href="https://instagram.com/mixtapeclub.live" style="color:#F15B36;">@mixtapeclub.live</a>.</p>`,

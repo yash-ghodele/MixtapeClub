@@ -1,9 +1,9 @@
-# MIXTAPE CLUB® — Product Requirements Document (PRD)
+# MIXTAPE CLUB — Product Requirements Document (PRD)
 
 **Version:** 1.0  
 **Date:** December 2, 2026  
 **Location & Brand:** Chhatrapati Sambhajinagar, Maharashtra · `@mixtapeclub.live` · `mixtapeclub.events@gmail.com` · Founder: Yash Ghodele  
-**Brand Mark:** `MIXTAPE CLUB®`  
+**Brand Mark:** `MIXTAPE CLUB`  
 **Status:** Phase 1 MVP Implemented & Verified
 
 ---
@@ -11,7 +11,7 @@
 ## 1. Executive Summary
 
 ### 1.1 Product Vision
-**MIXTAPE CLUB®** is an independent music, live experience, and culture collective based in **Chhatrapati Sambhajinagar, Maharashtra** (launched October 2026 by **Yash Ghodele**). Its web platform is designed not as a conventional band portfolio or corporate event-management site, but as **the digital home of a music movement**—combining the editorial edge of an underground music magazine, the visual energy of gig posters, and the operational utility of a community RSVP, artist-submission, and ticketing platform.
+**MIXTAPE CLUB** is an independent music, live experience, and culture collective based in **Chhatrapati Sambhajinagar, Maharashtra** (launched October 2026 by **Yash Ghodele**). Its web platform is designed not as a conventional band portfolio or corporate event-management site, but as **the digital home of a music movement**—combining the editorial edge of an underground music magazine, the visual energy of gig posters, and the operational utility of a community RSVP, artist-submission, and ticketing platform.
 
 > **Primary Positioning:** *"NOT JUST A SHOW. A WHOLE CULTURE."*  
 > **Primary Tagline:** *"Your soundtrack. Our playground."*  
@@ -20,7 +20,7 @@
 > **Footer Mantra:** *"MADE OF MUSIC. BUILT ON MEMORIES."*
 
 ### 1.2 Long-Term Strategic Identity (4-in-1 Collective)
-Per the finalized brand direction, MIXTAPE CLUB® integrates four interconnected pillars into one platform:
+Per the finalized brand direction, MIXTAPE CLUB integrates four interconnected pillars into one platform:
 1. **Live Experiences:** Gigs, concerts, acoustic evenings, themed nights, and festivals.
 2. **Artist Collective:** A creative home for musicians, singers, bands, and emerging performers to showcase work and collaborate.
 3. **Creative & Entertainment:** Event production, venue partnerships, brand sponsorships, and creative projects.

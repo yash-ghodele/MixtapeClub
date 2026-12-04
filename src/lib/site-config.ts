@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  brandName: "MIXTAPE CLUB®",
+  brandName: "MIXTAPE CLUB",
   shortName: "MIXTAPE CLUB",
   tagline: "Your soundtrack. Our playground.",
   communityMotto: "Play it. Sing it. Feel it.",

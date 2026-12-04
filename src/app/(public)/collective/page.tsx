@@ -5,14 +5,14 @@ import { PILLARS } from "@/lib/site-config";
 export const metadata = {
   title: "The Collective",
   description:
-    "Launched in October 2026 in Chhatrapati Sambhajinagar, MIXTAPE CLUB® is a community built around music. Play it. Sing it. Feel it.",
+    "Launched in October 2026 in Chhatrapati Sambhajinagar, MIXTAPE CLUB is a community built around music. Play it. Sing it. Feel it.",
 };
 
 const MILESTONES = [
   {
     date: "LATE OCT 2026",
     title: "TAPE ROLLS — LAUNCH",
-    body: "Introduced the MIXTAPE CLUB® identity on Instagram (@mixtapeclub.live) — Real Voice, Real Emotions, Unforgettable Lights.",
+    body: "Introduced the MIXTAPE CLUB identity on Instagram (@mixtapeclub.live) — Real Voice, Real Emotions, Unforgettable Lights.",
   },
   {
     date: "15 NOV 2026",
@@ -43,7 +43,7 @@ export default function CollectivePage() {
               </h1>
               <p className="mt-6 font-sans text-base leading-relaxed text-[#D9D3CA] sm:text-lg">
                 Launched in late October 2026 in Chhatrapati Sambhajinagar,
-                Maharashtra, MIXTAPE CLUB® started with one question: what if a
+                Maharashtra, MIXTAPE CLUB started with one question: what if a
                 gig felt less like a show and more like a room full of friends
                 finishing each other&apos;s songs?
               </p>
@@ -74,7 +74,7 @@ export default function CollectivePage() {
               <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] border border-[#343B3F] bg-[#272D30]">
                 <Image
                   src="/images/diwali-jam/rehearsal-bts.webp"
-                  alt="MIXTAPE CLUB® musicians rehearsing acoustic sets before Diwali Jam Night"
+                  alt="MIXTAPE CLUB musicians rehearsing acoustic sets before Diwali Jam Night"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
