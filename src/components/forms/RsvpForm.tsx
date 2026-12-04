@@ -84,22 +84,28 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
 
   if (confirmed) {
     return (
-      <div className="rounded-[4px] border border-[#22C55E]/40 bg-[#1C2124] p-6">
-        <div className="flex items-center gap-2.5 text-[#22C55E]">
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-          <p className="font-mono text-xs uppercase tracking-[0.08em]">
-            {confirmed.alreadyRegistered ? "ALREADY REGISTERED" : "RSVP CONFIRMED"}
-          </p>
+      <div className="overflow-hidden rounded-[8px] border-2 border-[#15191A] bg-[#F9E8D6] text-[#15191A]">
+        <div className="flex items-center justify-between bg-[#15191A] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F6C83B]">
+          <span className="inline-flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
+            {confirmed.alreadyRegistered ? "ALREADY ON THE TAPE" : "REC · RSVP CONFIRMED"}
+          </span>
+          <span>MIXTAPE PASS</span>
         </div>
-        <h3 className="mt-3 font-display text-2xl font-extrabold uppercase text-[#FFF7EE]">
-          SEE YOU AT {eventTitle}
-        </h3>
-        <p className="mt-2 font-sans text-sm text-[#A3A9AD]">
-          Save your confirmation code below. A copy has also been sent to{" "}
-          <span className="text-[#FFF7EE]">{email}</span>.
-        </p>
-        <div className="mt-4 rounded-[4px] border border-[#343B3F] bg-[#15191A] px-4 py-3 font-mono text-sm tracking-[0.1em] text-[#F6C83B]">
-          {confirmed.rsvpCode}
+        <div className="p-5 sm:p-6">
+          <h3 className="font-display text-3xl font-black uppercase leading-none text-[#15191A]">
+            YOU&apos;RE ON THE TAPE.
+          </h3>
+          <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-[#5E564E]">
+            {eventTitle}
+          </p>
+          <p className="mt-3 font-sans text-sm text-[#2E2A26]">
+            Save your confirmation code below. A copy has also been sent to{" "}
+            <span className="font-semibold text-[#15191A]">{email}</span>.
+          </p>
+          <div className="mt-4 rounded-[4px] border border-[#15191A] bg-[#FFF7EE] px-4 py-3 font-mono text-sm font-medium tracking-[0.12em] text-[#15191A]">
+            {confirmed.rsvpCode}
+          </div>
         </div>
       </div>
     );

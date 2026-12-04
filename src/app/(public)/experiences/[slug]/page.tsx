@@ -115,8 +115,23 @@ export default async function ExperienceDetailPage({
           <div className="space-y-8 lg:col-span-7">
             <div>
               <span className="inline-flex items-center gap-2 rounded-[2px] bg-[#F6C83B] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#15191A]">
+                {(event.bookingStatus === "rsvp_open" ||
+                  event.bookingStatus === "tickets_live") && (
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-[#15191A]"
+                  />
+                )}
                 {event.category.replace("_", " ")} ·{" "}
-                {event.bookingStatus.replace("_", " ")}
+                {event.bookingStatus === "rsvp_open"
+                  ? "REC · RSVP OPEN"
+                  : event.bookingStatus === "tickets_live"
+                    ? "REC · TICKETS LIVE"
+                    : event.bookingStatus === "coming_soon"
+                      ? "CUED UP"
+                      : event.bookingStatus === "sold_out"
+                        ? "FULL TAPE · SOLD OUT"
+                        : "REWIND · RECAP"}
               </span>
               <h1 className="mt-4 font-display text-4xl font-black uppercase leading-[0.88] text-[#FFF7EE] sm:text-6xl md:text-7xl">
                 {event.title}

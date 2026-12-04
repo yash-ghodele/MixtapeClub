@@ -5,27 +5,29 @@ import type { BookingStatus, EventDoc } from "@/types/event";
 
 const statusBadgeStyles: Record<
   BookingStatus,
-  { label: string; className: string }
+  { label: string; dot?: boolean; className: string }
 > = {
   rsvp_open: {
-    label: "Rec · RSVP open",
+    label: "REC · RSVP OPEN",
+    dot: true,
     className: "bg-[#F6C83B] text-[#15191A]",
   },
   tickets_live: {
-    label: "Tickets live",
+    label: "REC · TICKETS LIVE",
+    dot: true,
     className: "bg-[#F6C83B] text-[#15191A]",
   },
   coming_soon: {
-    label: "Coming soon",
-    className: "bg-[#9C99C4] text-[#15191A]",
+    label: "CUED UP",
+    className: "bg-[#272D30] text-[#FFF7EE] border border-[#343B3F]",
   },
   sold_out: {
-    label: "Sold out",
-    className: "bg-[#15191A] text-[#FFF7EE] border border-[#343B3F]",
+    label: "FULL TAPE · SOLD OUT",
+    className: "bg-[#15191A] text-[#FFF7EE] border border-[#FFF7EE]/60",
   },
   past: {
-    label: "Archive · Past tape",
-    className: "bg-[#15191A]/90 text-[#FFF7EE] border border-[#FFF7EE]/25",
+    label: "REWIND · RECAP",
+    className: "bg-[#9C99C4] text-[#15191A]",
   },
 };
 
@@ -61,8 +63,14 @@ export function EventCard({ event }: { event: EventDoc }) {
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15191A]/85 via-transparent to-[#15191A]/40"
         />
         <span
-          className={`absolute top-3.5 left-3.5 rounded-[2px] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] sm:text-[11px] ${badge.className}`}
+          className={`absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-[2px] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] sm:text-[11px] ${badge.className}`}
         >
+          {badge.dot && (
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#15191A]"
+            />
+          )}
           {badge.label}
         </span>
       </div>

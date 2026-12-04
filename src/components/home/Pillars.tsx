@@ -32,15 +32,17 @@ export function Pillars() {
               <Reveal delay={idx * 0.05}>
                 <Link
                   href={pillar.href}
-                  className="group flex flex-wrap items-baseline gap-x-4 gap-y-1.5 border-t border-[#343B3F] py-5 transition-colors hover:border-[#F6C83B] sm:gap-x-6 sm:py-7 last:border-b"
+                  className="group -mx-2 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 rounded-[4px] border-t border-[#343B3F] px-2 py-5 transition-colors hover:border-[#F6C83B] hover:bg-[#1C2124] sm:-mx-3 sm:gap-x-6 sm:px-3 sm:py-7 last:border-b"
                 >
                   <span className="w-full font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold uppercase leading-none text-[#FFF7EE] transition-colors group-hover:text-[#F6C83B] sm:w-auto">
                     {pillar.title}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden min-w-[40px] flex-1 -translate-y-2 border-b-2 border-dotted border-[#343B3F] sm:block"
-                  />
+                    className="relative hidden min-w-[40px] flex-1 -translate-y-2 border-b-2 border-dotted border-[#343B3F] sm:block"
+                  >
+                    <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#F6C83B] transition-transform duration-300 ease-out group-hover:scale-x-100 motion-reduce:transition-none" />
+                  </span>
                   <span className="max-w-[32ch] font-sans text-sm text-[#A3A9AD] sm:text-base">
                     {pillar.subtitle}
                   </span>

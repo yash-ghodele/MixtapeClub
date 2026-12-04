@@ -18,7 +18,7 @@ export function Hero() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[#15191A] text-[#FFF7EE]">
+    <section className="group/hero relative overflow-hidden bg-[#15191A] text-[#FFF7EE]">
       {/* Two-Column Press Play Hero */}
       <div className="editorial-container grid grid-cols-1 items-stretch gap-4 sm:gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left: Monumental Condensed Display Copy */}
@@ -103,12 +103,13 @@ export function Hero() {
         >
           <div className="relative flex w-full max-w-[340px] items-center self-stretch py-6 sm:max-w-[440px] lg:max-w-[480px]">
             {/* 6 luminous vertical guitar strings aligned to cassette bridge */}
-            {STRING_POSITIONS.map((leftPos) => (
+            {STRING_POSITIONS.map((leftPos, idx) => (
               <div
                 key={leftPos}
-                className="pointer-events-none absolute -top-8 -bottom-4 w-[2px] lg:-top-48 lg:-bottom-10"
+                className="pointer-events-none absolute -top-8 -bottom-4 w-[2px] motion-safe:animate-[string-pluck_0.4s_ease-out] motion-safe:group-hover/hero:animate-[string-pluck_0.35s_ease-in-out] lg:-top-48 lg:-bottom-10"
                 style={{
                   left: `calc(${leftPos} - 1px)`,
+                  animationDelay: `${idx * 40}ms`,
                   background:
                     "linear-gradient(to bottom, rgba(255,247,238,0), rgba(255,247,238,0.68) 35%, rgba(255,247,238,0.68) 70%, rgba(255,247,238,0))",
                 }}

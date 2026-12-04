@@ -60,7 +60,7 @@ export const PILLARS = [
   {
     index: "04",
     title: "THE COMMUNITY",
-    subtitle: "Play It. Sing It. Feel It.",
+    subtitle: "Fans, stories and the archive.",
     description:
       "Not a commercial club crowd—an inclusive circle of music lovers sharing stories, songs, and memories.",
     href: "/get-involved",
