@@ -11,19 +11,16 @@ export const metadata = {
 
 const MILESTONES = [
   {
-    step: "01",
     date: "LATE OCT 2026",
     title: "TAPE ROLLS — LAUNCH",
     body: "Introduced the MIXTAPE CLUB® identity on Instagram (@mixtapeclub.live) with a simple goal: build a real music-lovers circle in Chhatrapati Sambhajinagar.",
   },
   {
-    step: "02",
     date: "15 NOV 2026",
     title: "DIWALI JAMMING NIGHT",
     body: "Hosted our inaugural acoustic & open-mic jam at Tanwani's Kids Fun Zone — guitars, tabla, bansuri flute, rehearsed sets, and shared audience choruses.",
   },
   {
-    step: "03",
     date: "ONWARDS",
     title: "GROWING THE ROOM",
     body: "Curating recurring unplugged nights, open mics, creative sound & venue collaborations, and spotlights for independent regional musicians.",
@@ -96,11 +93,10 @@ export default function CollectivePage() {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {MILESTONES.map((item) => (
               <div
-                key={item.step}
+                key={item.date}
                 className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6"
               >
-                <div className="flex items-center justify-between border-b border-[#2A2A27] pb-3 font-mono text-[11px] uppercase tracking-[0.1em]">
-                  <span className="text-[#F15B36]">{item.step} /</span>
+                <div className="border-b border-[#2A2A27] pb-3 font-mono text-[11px] uppercase tracking-[0.1em]">
                   <span className="text-[#D6EF69]">{item.date}</span>
                 </div>
                 <h3 className="mt-4 font-heading text-xl font-bold uppercase text-[#F2EDE2]">
@@ -129,7 +125,7 @@ export default function CollectivePage() {
                 className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6 sm:p-8"
               >
                 <span className="font-mono text-xs text-[#F15B36]">
-                  TRACK {p.index} {"//"} {p.subtitle}
+                  {p.subtitle}
                 </span>
                 <h3 className="mt-3 font-heading text-2xl font-bold uppercase text-[#F2EDE2]">
                   {p.title}

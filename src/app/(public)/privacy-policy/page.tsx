@@ -4,7 +4,6 @@ export const metadata = { title: "Privacy Policy" };
 
 const SECTIONS = [
   {
-    idx: "01",
     title: "Marketing Consent",
     body: (
       <>
@@ -18,12 +17,10 @@ const SECTIONS = [
     ),
   },
   {
-    idx: "02",
     title: "Artist Submissions & Media",
     body: "Links and bios shared in artist applications are used solely for lineup curation and event coordination unless additional feature permissions are agreed with you.",
   },
   {
-    idx: "03",
     title: "Data Deletion Requests",
     body: "Contact mixtapeclub.events@gmail.com or DM @mixtapeclub.live to request export or deletion of your stored contact records.",
   },
@@ -50,11 +47,11 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-4">
           {SECTIONS.map((item) => (
             <div
-              key={item.idx}
+              key={item.title}
               className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6"
             >
               <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
-                {item.idx} {"//"} {item.title}
+                {item.title}
               </p>
               <p className="mt-2 font-sans text-sm leading-relaxed text-[#F2EDE2]/85">
                 {item.body}

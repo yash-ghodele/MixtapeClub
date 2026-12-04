@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
 const pathways = [
-  { idx: "01", label: "Join as an artist", href: "/get-involved?tab=artist" },
-  { idx: "02", label: "Stay in the mix", href: "/get-involved?tab=updates" },
-  { idx: "03", label: "Partner with us", href: "/get-involved?tab=partner" },
-  { idx: "04", label: "Venue collabs", href: "/get-involved?tab=partner" },
-  { idx: "05", label: "Book for an event", href: "/get-involved?tab=contact" },
+  { label: "Join as an artist", href: "/get-involved?tab=artist" },
+  { label: "Stay in the mix", href: "/get-involved?tab=updates" },
+  { label: "Partner with us", href: "/get-involved?tab=partner" },
+  { label: "Venue collabs", href: "/get-involved?tab=partner" },
+  { label: "Book for an event", href: "/get-involved?tab=contact" },
 ];
 
 export function CommunityCTA() {
@@ -58,14 +58,9 @@ export function CommunityCTA() {
                   href={item.href}
                   className="group flex items-center justify-between rounded-[2px] border border-[#2A2A27] bg-[#141413] px-4 py-3.5 transition-all duration-200 hover:border-[#F15B36] hover:bg-[#1C1C1A]"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-[10px] text-[#F15B36]">
-                      {item.idx}
-                    </span>
-                    <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#F2EDE2] group-hover:text-[#F15B36]">
-                      {item.label}
-                    </span>
-                  </div>
+                  <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#F2EDE2] group-hover:text-[#F15B36]">
+                    {item.label}
+                  </span>
                   <ArrowUpRight
                     className="h-3.5 w-3.5 text-[#706C64] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F15B36]"
                     aria-hidden="true"

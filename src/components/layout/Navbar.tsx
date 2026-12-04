@@ -60,13 +60,13 @@ export function Navbar() {
             aria-label="Primary"
             className="hidden items-center gap-1 rounded-[2px] border border-[#2A2A27] bg-[#141413]/85 p-1 md:flex"
           >
-            {SITE_CONFIG.navLinks.map((item, idx) => {
+            {SITE_CONFIG.navLinks.map((item) => {
               const isActive = pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative flex items-center gap-1.5 rounded-[2px] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors lg:px-4 ${
+                  className={`relative flex items-center rounded-[2px] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors lg:px-4 ${
                     isActive
                       ? "text-[#0B0B0A]"
                       : "text-[#9E998E] hover:text-[#F2EDE2]"
@@ -79,13 +79,6 @@ export function Navbar() {
                       className="absolute inset-0 rounded-[2px] bg-[#F15B36]"
                     />
                   )}
-                  <span
-                    className={`relative z-10 text-[10px] ${
-                      isActive ? "text-[#0B0B0A]/75" : "text-[#F15B36]"
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
                   <span className="relative z-10 font-medium">{item.label}</span>
                 </Link>
               );

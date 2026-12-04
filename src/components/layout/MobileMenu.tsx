@@ -15,11 +15,11 @@ interface MobileMenuProps {
 }
 
 const mobileLinks = [
-  { index: "00", label: "HOME", sub: "Main Stage", href: "/" },
-  { index: "01", label: "EXPERIENCES", sub: "Live Nights & Jams", href: "/experiences" },
-  { index: "02", label: "COLLECTIVE", sub: "Our Story & Pillars", href: "/collective" },
-  { index: "03", label: "ARTISTS", sub: "Community Voices", href: "/artists" },
-  { index: "04", label: "CULTURE", sub: "The Mixtape Archive", href: "/culture" },
+  { label: "HOME", sub: "Main Stage", href: "/" },
+  { label: "EXPERIENCES", sub: "Live Nights & Jams", href: "/experiences" },
+  { label: "COLLECTIVE", sub: "Our Story & Pillars", href: "/collective" },
+  { label: "ARTISTS", sub: "Community Voices", href: "/artists" },
+  { label: "CULTURE", sub: "The Mixtape Archive", href: "/culture" },
 ];
 
 export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
@@ -86,7 +86,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
 
           <nav aria-label="Mobile primary" className="my-auto py-6">
             <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#706C64]">
-              SIDE A // TRACKLIST NAVIGATION
+              NAVIGATION
             </p>
             <ul className="flex flex-col divide-y divide-[#2A2A27]/75 border-y border-[#2A2A27]/75">
               {mobileLinks.map((item, idx) => {
@@ -109,18 +109,13 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
                         isActive ? "text-[#F15B36]" : "text-[#F2EDE2]"
                       }`}
                     >
-                      <div className="flex items-baseline gap-3.5">
-                        <span className="font-mono text-xs text-[#F15B36]">
-                          {item.index}
+                      <div>
+                        <span className="block font-display text-3xl uppercase leading-none tracking-[-0.01em] group-hover:text-[#F15B36] sm:text-4xl">
+                          {item.label}
                         </span>
-                        <div>
-                          <span className="block font-display text-3xl uppercase leading-none tracking-[-0.01em] group-hover:text-[#F15B36] sm:text-4xl">
-                            {item.label}
-                          </span>
-                          <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.08em] text-[#706C64]">
-                            {item.sub}
-                          </span>
-                        </div>
+                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.08em] text-[#706C64]">
+                          {item.sub}
+                        </span>
                       </div>
                       <ArrowUpRight className="h-5 w-5 text-[#706C64] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F15B36]" />
                     </Link>

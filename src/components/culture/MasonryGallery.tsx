@@ -39,7 +39,7 @@ export function MasonryGallery({ items }: { items: GalleryMediaDoc[] }) {
             </span>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-2.5 transition-opacity duration-200 sm:p-3 md:opacity-0 md:group-hover:opacity-100">
               <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#F15B36]">
-                {String(idx + 1).padStart(2, "0")} · {item.category}
+                {item.category}
               </p>
               {item.caption && (
                 <p className="mt-0.5 hidden line-clamp-2 font-sans text-xs text-[#F2EDE2] sm:block">

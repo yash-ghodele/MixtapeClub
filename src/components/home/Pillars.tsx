@@ -54,8 +54,9 @@ export function Pillars() {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between border-b border-[#F2EDE2]/10 pb-3">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F15B36]">
-                      TRACK {pillar.index}
+                    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F15B36]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#F15B36]" />
+                      PILLAR
                     </span>
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#F2EDE2]/15 bg-[#0B0B0A]/70 text-[#F2EDE2] transition-all duration-200 group-hover:border-[#F15B36] group-hover:bg-[#F15B36] group-hover:text-[#0B0B0A]">
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
