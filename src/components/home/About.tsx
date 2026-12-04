@@ -1,12 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { WaveformSnippet } from "@/components/ui/CassetteReel";
 import { Reveal } from "@/components/ui/Reveal";
 
 const ETHOS_PILLS = [
-  "ARTIST-FIRST FLOOR",
-  "ZERO CLUB PRETENSE",
-  "OPEN AUDIENCE JAMS",
+  "REAL VOICE",
+  "REAL EMOTIONS",
+  "UNFORGETTABLE LIGHTS",
 ];
 
 export function About() {
@@ -15,31 +16,35 @@ export function About() {
       <div className="editorial-container">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
-              03 / THE COLLECTIVE
-            </p>
-            <h2 className="mt-3 font-display text-4xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F2EDE2] sm:text-5xl md:text-6xl">
-              WE&apos;RE HERE FOR THE MUSIC.{" "}
-              <span className="text-[#F15B36]">
-                WE STAY FOR THE PEOPLE.
+            <div className="flex items-center gap-3">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
+                03 / THE COLLECTIVE
+              </p>
+              <WaveformSnippet active={false} className="text-[#9B89D9]" />
+            </div>
+
+            <h2 className="mt-3 font-display text-4xl uppercase leading-[0.94] tracking-[-0.02em] text-[#FFF7EE] sm:text-5xl md:text-6xl">
+              THE MUSIC. THE PEOPLE.{" "}
+              <span className="text-[#9B89D9]">
+                THE FEELING.
               </span>
             </h2>
 
-            <p className="mt-6 font-sans text-lg font-medium leading-relaxed text-[#F2EDE2]">
-              Not a band. Not just a gig. A shared listening room.
+            <p className="mt-6 font-sans text-lg font-medium leading-relaxed text-[#FFF7EE]">
+              Not a band. Not just an event. A whole vibe.
             </p>
             <p className="mt-4 font-sans text-base leading-relaxed text-[#9E998E]">
-              Born in Chhatrapati Sambhajinagar in October 2026, MIXTAPE CLUB®
-              gathers local vocalists, guitarists, tabla players, and everyday
-              listeners onto one intimate, unpretentious floor—where setlists
-              blend into open crowd jam sessions.
+              Launched in late October 2026 in Chhatrapati Sambhajinagar,
+              MIXTAPE CLUB® brings together local musicians and music lovers on
+              one warm floor—acoustic guitars, tabla, bansuri, harmonies, and
+              crowd jam circles without commercial club pretense.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
               {ETHOS_PILLS.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-[2px] border border-[#2A2A27] bg-[#141413] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D6EF69]"
+                  className="rounded-[2px] border border-[#9B89D9]/35 bg-[#141413] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F2B728]"
                 >
                   {tag}
                 </span>
@@ -58,7 +63,7 @@ export function About() {
             </div>
           </Reveal>
 
-          {/* Editorial Collage Frame */}
+          {/* Editorial Collage Frame pairing Diwali Jam Circle + Oct Launch Post */}
           <Reveal delay={0.1} className="lg:col-span-6">
             <div className="relative">
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#141413]">
@@ -73,28 +78,28 @@ export function About() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/90 via-[#0B0B0A]/15 to-transparent"
                 />
-                <span className="absolute right-4 bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#F2EDE2]/90 sm:bottom-3.5 sm:text-[11px]">
-                  DIWALI JAM NIGHT // CHHATRAPATI SAMBHAJINAGAR
+                <span className="absolute right-4 bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFF7EE]/90 sm:bottom-3.5 sm:text-[11px]">
+                  DIWALI JAM NIGHT · CHHATRAPATI SAMBHAJINAGAR
                 </span>
               </div>
 
-              {/* Inset BTS card */}
-              <div className="mt-3 flex items-center gap-4 rounded-[4px] border border-[#2A2A27] bg-[#141413] p-3 sm:absolute sm:-bottom-6 sm:right-4 sm:mt-0 sm:max-w-[300px] sm:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
-                <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-[2px] border border-[#2A2A27]">
+              {/* Inset Oct Launch Teaser Post */}
+              <div className="mt-3 flex items-center gap-4 rounded-[4px] border border-[#2A2A27] bg-[#141413] p-3 sm:absolute sm:-bottom-6 sm:right-4 sm:mt-0 sm:max-w-[310px] sm:shadow-[0_18px_40px_rgba(0,0,0,0.7)]">
+                <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-[2px] border border-[#2A2A27]">
                   <Image
-                    src="/images/diwali-jam/rehearsal-bts.webp"
-                    alt="Behind the scenes acoustic guitar rehearsal"
+                    src="/images/first-post.webp"
+                    alt="MIXTAPE CLUB® October 2026 launch poster"
                     fill
-                    sizes="120px"
+                    sizes="96px"
                     className="object-cover"
                   />
                 </div>
                 <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F15B36]">
-                    BTS REHEARSAL
+                    OCT 2026 LAUNCH TEASER
                   </p>
-                  <p className="mt-0.5 font-sans text-xs leading-snug text-[#F2EDE2]/90">
-                    Three guitars dialed in before doors opened on Nov 15.
+                  <p className="mt-0.5 font-sans text-xs leading-snug text-[#FFF7EE]/90">
+                    &ldquo;Real Voice. Real Emotions. Unforgettable Lights.&rdquo;
                   </p>
                 </div>
               </div>

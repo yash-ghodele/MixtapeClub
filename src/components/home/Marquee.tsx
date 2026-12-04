@@ -1,11 +1,18 @@
+import { WaveformSnippet } from "@/components/ui/CassetteReel";
+
 const MARQUEE_ITEMS = [
-  { text: "PLAY IT. SING IT. FEEL IT.", accent: true },
-  { text: "LIVE MUSIC NIGHTS", accent: false },
-  { text: "OPEN MICS", accent: false },
-  { text: "ACOUSTIC CIRCLES", accent: false },
-  { text: "INTERACTIVE JAMS", accent: false },
-  { text: "CHHATRAPATI SAMBHAJINAGAR", accent: true },
+  { text: "JAM · SING · PLAY · CONNECT", accent: "orange" as const },
+  { text: "REAL VOICE · REAL EMOTIONS · UNFORGETTABLE LIGHTS", accent: "cream" as const },
+  { text: "THE MUSIC. THE PEOPLE. THE FEELING.", accent: "violet" as const },
+  { text: "PLAY IT. SING IT. FEEL IT.", accent: "gold" as const },
 ];
+
+const colorClasses = {
+  orange: "text-[#F15B36]",
+  cream: "text-[#FFF7EE]",
+  violet: "text-[#9B89D9]",
+  gold: "text-[#F2B728]",
+};
 
 function MarqueeSequence() {
   return (
@@ -13,18 +20,11 @@ function MarqueeSequence() {
       {MARQUEE_ITEMS.map((item) => (
         <span key={item.text} className="flex items-center">
           <span
-            className={`px-5 font-display text-2xl tracking-[0.04em] sm:px-7 sm:text-3xl md:text-4xl ${
-              item.accent ? "text-[#F15B36]" : "text-[#F2EDE2]"
-            }`}
+            className={`px-5 font-display text-2xl tracking-[0.04em] sm:px-7 sm:text-3xl md:text-4xl ${colorClasses[item.accent]}`}
           >
             {item.text}
           </span>
-          <span
-            aria-hidden="true"
-            className="font-mono text-xs text-[#D6EF69] sm:text-sm"
-          >
-            ✦
-          </span>
+          <WaveformSnippet active={false} className="text-[#9B89D9]" />
         </span>
       ))}
     </div>
@@ -38,8 +38,8 @@ export function Marquee() {
       className="marquee-wrapper relative overflow-hidden border-y border-[#2A2A27] bg-[#141413] py-4 sm:py-5"
     >
       <p className="sr-only">
-        Play it, sing it, feel it. Live music nights, open mics, acoustic circles,
-        and interactive jams in Chhatrapati Sambhajinagar.
+        Jam, sing, play, connect. Real voice, real emotions, unforgettable
+        lights. Play it, sing it, feel it.
       </p>
       <div aria-hidden="true" className="animate-marquee">
         <MarqueeSequence />

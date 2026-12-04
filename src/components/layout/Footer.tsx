@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { MixtapeCassetteArtwork, WaveformSnippet } from "@/components/ui/CassetteReel";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export function Footer() {
@@ -24,13 +25,14 @@ export function Footer() {
                 {SITE_CONFIG.brandName}
               </p>
               <p className="mt-1.5 max-w-sm font-sans text-sm leading-relaxed text-[#9E998E]">
+                Real Voice · Real Emotions · Unforgettable Lights.{" "}
                 {SITE_CONFIG.description}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em]">
                 <span className="rounded-[2px] border border-[#2A2A27] bg-[#141413] px-2.5 py-1 text-[#F2EDE2]">
                   {SITE_CONFIG.location}
                 </span>
-                <span className="rounded-[2px] border border-[#F15B36]/40 bg-[#F15B36]/10 px-2.5 py-1 text-[#F15B36]">
+                <span className="rounded-[2px] border border-[#9B89D9]/40 bg-[#9B89D9]/12 px-2.5 py-1 text-[#9B89D9]">
                   {SITE_CONFIG.communityMotto}
                 </span>
               </div>
@@ -41,7 +43,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div className="space-y-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F15B36]">
-                SIDE A // EXPLORE
+                EXPLORE
               </p>
               <ul className="space-y-2.5 font-mono text-xs uppercase tracking-[0.06em] text-[#F2EDE2]/85">
                 {SITE_CONFIG.navLinks.map((link) => (
@@ -59,7 +61,7 @@ export function Footer() {
 
             <div className="space-y-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F15B36]">
-                SIDE B // CONNECT
+                CONNECT
               </p>
               <ul className="space-y-2.5 font-mono text-xs uppercase tracking-[0.06em] text-[#F2EDE2]/85">
                 <li>
@@ -135,14 +137,24 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Monumental Typographic Sleeve Wordmark */}
-        <div className="select-none border-b border-[#2A2A27] py-6 sm:py-8">
-          <p className="text-center font-display text-[clamp(2.4rem,10.5vw,8.75rem)] uppercase leading-[0.86] tracking-[-0.025em] text-[#F2EDE2]/9">
-            MIXTAPE CLUB®
-          </p>
-          <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.22em] text-[#706C64] sm:text-xs">
-            {SITE_CONFIG.footerMantra}
-          </p>
+        {/* Cassette Back Cover Strip */}
+        <div className="flex flex-col items-center justify-between gap-6 border-b border-[#2A2A27] py-8 md:flex-row">
+          <div className="flex items-center gap-4">
+            <MixtapeCassetteArtwork spinning className="h-12 w-auto shrink-0" />
+            <div>
+              <p className="font-heading text-lg font-bold uppercase tracking-tight text-[#F2EDE2] sm:text-xl">
+                {SITE_CONFIG.footerMantra}
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9E998E]">
+                THE MUSIC · THE PEOPLE · THE FEELING
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F2B728]">
+            <WaveformSnippet active className="text-[#9B89D9]" />
+            <span>CHHATRAPATI SAMBHAJINAGAR</span>
+          </div>
         </div>
 
         {/* Legal Strip */}

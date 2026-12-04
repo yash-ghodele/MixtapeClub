@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { WaveformSnippet } from "@/components/ui/CassetteReel";
 import { PILLARS } from "@/lib/site-config";
 
 export const metadata = {
@@ -84,11 +85,14 @@ export default function CollectivePage() {
 
         {/* Collective Timeline */}
         <div className="border-t border-[#2A2A27] pt-14">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
-            TIMELINE
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
+              TIMELINE
+            </p>
+            <WaveformSnippet active={false} className="text-[#9B89D9]" />
+          </div>
           <h2 className="mt-2 mb-10 font-heading text-3xl font-bold uppercase text-[#F2EDE2] sm:text-4xl">
-            SIDE A // CHAPTERS SO FAR
+            CHAPTERS SO FAR
           </h2>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {MILESTONES.map((item) => (
@@ -97,7 +101,7 @@ export default function CollectivePage() {
                 className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6"
               >
                 <div className="border-b border-[#2A2A27] pb-3 font-mono text-[11px] uppercase tracking-[0.1em]">
-                  <span className="text-[#D6EF69]">{item.date}</span>
+                  <span className="text-[#F2B728]">{item.date}</span>
                 </div>
                 <h3 className="mt-4 font-heading text-xl font-bold uppercase text-[#F2EDE2]">
                   {item.title}

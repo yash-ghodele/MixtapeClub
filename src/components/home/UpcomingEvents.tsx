@@ -78,7 +78,7 @@ export function UpcomingEvents({ events }: { events: EventDoc[] }) {
                     <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
                       <span>{featuredUpcoming.category.replace("_", " ")}</span>
                       <span className="text-[#706C64]">·</span>
-                      <span className="text-[#D6EF69]">
+                      <span className="text-[#9B89D9]">
                         {featuredUpcoming.venue.city}
                       </span>
                     </div>
@@ -129,7 +129,7 @@ export function UpcomingEvents({ events }: { events: EventDoc[] }) {
                       <div className="mt-5">
                         <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#9E998E]">
                           <span className="inline-flex items-center gap-1.5">
-                            <Users className="h-3.5 w-3.5 text-[#D6EF69]" />
+                            <Users className="h-3.5 w-3.5 text-[#F2B728]" />
                             ROOM CAPACITY
                           </span>
                           <span className="text-[#F2EDE2]">
@@ -139,7 +139,7 @@ export function UpcomingEvents({ events }: { events: EventDoc[] }) {
                         </div>
                         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C1A]">
                           <div
-                            className="h-full bg-[#F15B36]"
+                            className="h-full bg-gradient-to-r from-[#9B89D9] via-[#F2B728] to-[#F15B36]"
                             style={{
                               width: `${Math.min(
                                 100,

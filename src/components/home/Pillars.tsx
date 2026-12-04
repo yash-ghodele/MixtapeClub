@@ -54,9 +54,9 @@ export function Pillars() {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between border-b border-[#F2EDE2]/10 pb-3">
-                    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F15B36]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#F15B36]" />
-                      PILLAR
+                    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#9B89D9]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#9B89D9]" />
+                      MIXTAPE
                     </span>
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#F2EDE2]/15 bg-[#0B0B0A]/70 text-[#F2EDE2] transition-all duration-200 group-hover:border-[#F15B36] group-hover:bg-[#F15B36] group-hover:text-[#0B0B0A]">
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -66,7 +66,7 @@ export function Pillars() {
                   <h3 className="mt-5 font-heading text-2xl font-bold uppercase tracking-[-0.02em] text-[#F2EDE2] transition-colors group-hover:text-[#F15B36]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#D6EF69]">
+                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#F2B728]">
                     {pillar.subtitle}
                   </p>
                 </div>
