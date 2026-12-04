@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${anton.variable} ${spaceGrotesk.variable} ${inter.variable} ${dmMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#111111] text-[#F1EEE7] selection:bg-[#F15B36] selection:text-[#111111]">
+      <body className="min-h-full flex flex-col bg-[#0B0B0A] text-[#F2EDE2] selection:bg-[#F15B36] selection:text-[#0B0B0A]">
         <MotionProvider>{children}</MotionProvider>
         <GoogleAnalytics />
       </body>
