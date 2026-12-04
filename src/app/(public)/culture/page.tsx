@@ -13,14 +13,14 @@ export default async function CulturePage() {
   return (
     <section className="py-12 md:py-24">
       <div className="editorial-container">
-        <div className="mb-12 border-b border-[#292929] pb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
-            05 / THE MOMENTS
+        <div className="mb-12 border-b border-[#2A2A27] pb-8">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F15B36]">
+            05 / THE MOMENTS · CONTACT SHEET
           </p>
-          <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] tracking-[-0.02em] text-[#F1EEE7] sm:text-6xl md:text-7xl">
+          <h1 className="mt-3 font-display text-4xl uppercase leading-[0.94] tracking-[-0.025em] text-[#F2EDE2] sm:text-6xl md:text-7xl">
             THE MIXTAPE ARCHIVE.
           </h1>
-          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-[#8C8982] sm:text-lg">
+          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-[#9E998E] sm:text-lg">
             Rights-cleared frames from live rooms, acoustic jam circles,
             backstage soundchecks, and the crowd that makes it happen.
           </p>

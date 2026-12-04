@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Calendar, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calendar, MapPin, Music, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -94,16 +94,16 @@ export default async function ExperienceDetailPage({
       <div className="editorial-container">
         <Link
           href="/experiences"
-          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#8C8982] hover:text-[#F15B36]"
+          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#9E998E] transition-colors hover:text-[#F15B36]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           ALL EXPERIENCES
         </Link>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Poster Column */}
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] border border-[#292929] bg-[#171717]">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Sticky Poster Column */}
+          <div className="lg:sticky lg:top-24 lg:col-span-5">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#141413]">
               <Image
                 src={event.posterUrl}
                 alt={event.title}
@@ -118,35 +118,37 @@ export default async function ExperienceDetailPage({
           {/* Info & Conversion Column */}
           <div className="space-y-8 lg:col-span-7">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
-                {event.category.replace("_", " ")} ·{" "}
-                {event.bookingStatus.replace("_", " ")}
-              </p>
-              <h1 className="mt-3 font-display text-3xl uppercase leading-[0.95] tracking-[-0.02em] text-[#F1EEE7] sm:text-5xl md:text-6xl">
+              <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#F15B36]/35 bg-[#F15B36]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
+                <span>{event.category.replace("_", " ")}</span>
+                <span>·</span>
+                <span>{event.bookingStatus.replace("_", " ")}</span>
+              </div>
+              <h1 className="mt-4 font-display text-3xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F2EDE2] sm:text-5xl md:text-6xl">
                 {event.title}
               </h1>
               {event.tagline && (
-                <p className="mt-4 font-sans text-lg text-[#F1EEE7]/85">
+                <p className="mt-4 font-sans text-lg text-[#F2EDE2]/85">
                   {event.tagline}
                 </p>
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-4 rounded-[4px] border border-[#292929] bg-[#171717] p-5 sm:grid-cols-2">
+            {/* Event Spec Sheet */}
+            <div className="grid grid-cols-1 gap-4 rounded-[4px] border border-[#2A2A27] bg-[#141413] p-5 sm:grid-cols-2">
               <div className="flex items-start gap-3">
                 <Calendar
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#F15B36]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
-                    DATE &amp; TIME
+                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
+                    DATE &amp; DOORS
                   </p>
-                  <p className="mt-1 font-sans text-sm text-[#F1EEE7]">
+                  <p className="mt-1 font-sans text-sm text-[#F2EDE2]">
                     {formattedDate}
                   </p>
                   {event.doorsOpenTime && (
-                    <p className="font-mono text-xs text-[#8C8982]">
+                    <p className="font-mono text-xs text-[#9E998E]">
                       Doors: {event.doorsOpenTime}
                     </p>
                   )}
@@ -159,20 +161,52 @@ export default async function ExperienceDetailPage({
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
                     VENUE
                   </p>
-                  <p className="mt-1 font-sans text-sm text-[#F1EEE7]">
+                  <p className="mt-1 font-sans text-sm text-[#F2EDE2]">
                     {event.venue.name}
                   </p>
-                  <p className="font-sans text-xs text-[#8C8982]">
+                  <p className="font-sans text-xs text-[#9E998E]">
                     {event.venue.address}, {event.venue.city}
                   </p>
                 </div>
               </div>
+
+              <div className="flex items-start gap-3">
+                <Music
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#F15B36]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
+                    FORMAT
+                  </p>
+                  <p className="mt-1 font-sans text-sm capitalize text-[#F2EDE2]">
+                    {event.category.replace("_", " ")} session
+                  </p>
+                </div>
+              </div>
+
+              {event.rsvpCapacity ? (
+                <div className="flex items-start gap-3">
+                  <Users
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#D6EF69]"
+                    aria-hidden="true"
+                  />
+                  <div className="w-full">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#706C64]">
+                      CAPACITY
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-[#F2EDE2]">
+                      {event.rsvpCount ?? 0} / {event.rsvpCapacity} claimed
+                    </p>
+                  </div>
+                </div>
+              ) : null}
             </div>
 
-            <div className="space-y-4 font-sans text-base leading-relaxed text-[#F1EEE7]/85">
+            <div className="space-y-4 font-sans text-base leading-relaxed text-[#F2EDE2]/85">
               <p>{event.description}</p>
             </div>
 
@@ -184,18 +218,23 @@ export default async function ExperienceDetailPage({
 
             {event.bookingStatus === "tickets_live" &&
               event.externalTicketUrl && (
-                <Button href={event.externalTicketUrl} external size="lg" className="w-full sm:w-auto">
+                <Button
+                  href={event.externalTicketUrl}
+                  external
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
                   GET TICKETS
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               )}
 
             {event.bookingStatus === "coming_soon" && (
-              <div className="rounded-[4px] border border-[#292929] bg-[#171717] p-6">
+              <div className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6">
                 <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#D6EF69]">
                   LINEUP &amp; RSVP DROPPING SOON
                 </p>
-                <p className="mt-2 font-sans text-sm text-[#8C8982]">
+                <p className="mt-2 font-sans text-sm text-[#9E998E]">
                   Join the Stay in the Mix list to get early access as soon as
                   spots open.
                 </p>
@@ -209,11 +248,11 @@ export default async function ExperienceDetailPage({
             )}
 
             {event.bookingStatus === "past" && event.recap?.summary && (
-              <div className="rounded-[4px] border border-[#292929] bg-[#171717] p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#F15B36]">
-                  EVENT RECAP
+              <div className="rounded-[4px] border border-[#F15B36]/35 bg-[#141413] p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#F15B36]">
+                  EVENT RECAP // ARCHIVE NOTE
                 </p>
-                <p className="mt-2 font-sans text-base text-[#F1EEE7]/85">
+                <p className="mt-2 font-sans text-base leading-relaxed text-[#F2EDE2]/90">
                   {event.recap.summary}
                 </p>
               </div>
@@ -223,11 +262,11 @@ export default async function ExperienceDetailPage({
 
         {/* Lineup Section */}
         {lineup.length > 0 && (
-          <div className="mt-20 border-t border-[#292929] pt-14">
+          <div className="mt-20 border-t border-[#2A2A27] pt-14">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
               PERFORMERS
             </p>
-            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F2EDE2]">
               IN THE LINEUP
             </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -240,11 +279,11 @@ export default async function ExperienceDetailPage({
 
         {/* Event Archive Photos */}
         {eventGallery.length > 0 && (
-          <div className="mt-20 border-t border-[#292929] pt-14">
+          <div className="mt-20 border-t border-[#2A2A27] pt-14">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
               THE MIXTAPE ARCHIVE
             </p>
-            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F2EDE2]">
               CAPTURED FROM THIS NIGHT
             </h2>
             <MasonryGallery items={eventGallery} />

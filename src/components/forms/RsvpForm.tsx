@@ -108,7 +108,7 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-[4px] border border-[#292929] bg-[#171717] p-6"
+      className="space-y-4 rounded-[4px] border border-[#2A2A27] bg-[#141413] p-5 sm:p-6"
     >
       <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F15B36]">
@@ -138,7 +138,7 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your name"
-          className="mt-1.5 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3.5 py-2.5 text-base text-[#F1EEE7] placeholder:text-[#777777] focus:border-[#F15B36] focus:outline-none"
+          className="mt-1.5 w-full rounded-[2px] border border-[#2A2A27] bg-[#1C1C1A] px-3.5 py-2.5 text-base text-[#F2EDE2] placeholder:text-[#706C64] transition-colors focus:border-[#F15B36] focus:bg-[#0B0B0A] focus:outline-none"
         />
       </div>
 
@@ -152,7 +152,7 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="mt-1.5 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3.5 py-2.5 text-base text-[#F1EEE7] placeholder:text-[#777777] focus:border-[#F15B36] focus:outline-none"
+          className="mt-1.5 w-full rounded-[2px] border border-[#2A2A27] bg-[#1C1C1A] px-3.5 py-2.5 text-base text-[#F2EDE2] placeholder:text-[#706C64] transition-colors focus:border-[#F15B36] focus:bg-[#0B0B0A] focus:outline-none"
         />
       </div>
 
@@ -166,7 +166,7 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98XXXXXXXX"
-            className="mt-1.5 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3.5 py-2.5 text-base text-[#F1EEE7] placeholder:text-[#777777] focus:border-[#F15B36] focus:outline-none"
+            className="mt-1.5 w-full rounded-[2px] border border-[#2A2A27] bg-[#1C1C1A] px-3.5 py-2.5 text-base text-[#F2EDE2] placeholder:text-[#706C64] transition-colors focus:border-[#F15B36] focus:bg-[#0B0B0A] focus:outline-none"
           />
         </div>
         <div>
@@ -176,7 +176,7 @@ export function RsvpForm({ eventId, eventTitle }: RsvpFormProps) {
           <select
             value={guestCount}
             onChange={(e) => setGuestCount(Number(e.target.value))}
-            className="mt-1.5 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3.5 py-2.5 text-base text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none"
+            className="mt-1.5 w-full rounded-[2px] border border-[#2A2A27] bg-[#1C1C1A] px-3.5 py-2.5 text-base text-[#F2EDE2] focus:border-[#F15B36] focus:bg-[#0B0B0A] focus:outline-none"
           >
             <option value={1}>1 Person</option>
             <option value={2}>2 People</option>

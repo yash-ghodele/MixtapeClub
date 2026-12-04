@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,15 +57,15 @@ export default async function ArtistDetailPage({
       <div className="editorial-container">
         <Link
           href="/artists"
-          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#8C8982] hover:text-[#F15B36]"
+          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#9E998E] transition-colors hover:text-[#F15B36]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           ALL ARTISTS
         </Link>
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] border border-[#292929] bg-[#171717]">
+          <div className="lg:sticky lg:top-24 lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#141413]">
               <Image
                 src={artist.portraitUrl}
                 alt={artist.name}
@@ -74,30 +74,43 @@ export default async function ArtistDetailPage({
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-            </div>
-          </div>
-
-          <div className="space-y-6 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#F15B36]">
-                {artist.genres.join(" · ")}
-              </span>
               {artist.isOfficialMember && (
-                <span className="rounded-[2px] bg-[#D6EF69] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#111111]">
+                <span className="absolute top-3.5 left-3.5 rounded-[2px] bg-[#D6EF69] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#0B0B0A]">
                   COLLECTIVE MEMBER
                 </span>
               )}
             </div>
+          </div>
 
-            <h1 className="font-display text-4xl uppercase leading-[0.95] text-[#F1EEE7] sm:text-6xl">
+          <div className="space-y-6 lg:col-span-7">
+            <div className="flex flex-wrap gap-2">
+              {artist.genres.map((genre) => (
+                <span
+                  key={genre}
+                  className="rounded-[2px] border border-[#2A2A27] bg-[#141413] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F15B36]"
+                >
+                  {genre}
+                </span>
+              ))}
+            </div>
+
+            <h1 className="font-display text-4xl uppercase leading-[0.94] tracking-[-0.02em] text-[#F2EDE2] sm:text-6xl">
               {artist.name}
             </h1>
-            <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#8C8982]">
+
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#9E998E]">
+              <MapPin className="h-3.5 w-3.5 text-[#F15B36]" aria-hidden="true" />
               BASED IN {artist.city}
             </p>
-            <p className="font-sans text-base leading-relaxed text-[#F1EEE7]/85 sm:text-lg">
-              {artist.bio}
-            </p>
+
+            <div className="rounded-[4px] border border-[#2A2A27] bg-[#141413] p-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F15B36]">
+                ARTIST LINER NOTES
+              </p>
+              <p className="mt-3 font-sans text-base leading-relaxed text-[#F2EDE2]/90 sm:text-lg">
+                {artist.bio}
+              </p>
+            </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
               {artist.socials.instagram && (
@@ -123,8 +136,11 @@ export default async function ArtistDetailPage({
         </div>
 
         {relatedEvents.length > 0 && (
-          <div className="mt-20 border-t border-[#292929] pt-14">
-            <h2 className="mb-8 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+          <div className="mt-20 border-t border-[#2A2A27] pt-14">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+              STAGE HISTORY
+            </p>
+            <h2 className="mt-2 mb-8 font-heading text-3xl font-bold uppercase text-[#F2EDE2]">
               MIXTAPE CLUB® SESSIONS
             </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

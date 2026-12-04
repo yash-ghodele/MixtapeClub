@@ -1,5 +1,6 @@
 "use client";
 
+import { Maximize2 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { LightboxModal } from "@/components/culture/LightboxModal";
@@ -16,7 +17,7 @@ export function MasonryGallery({ items }: { items: GalleryMediaDoc[] }) {
             key={item.id}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className="group relative block w-full break-inside-avoid overflow-hidden rounded-[4px] border border-[#292929] bg-[#171717] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F15B36] cursor-pointer"
+            className="group relative block w-full break-inside-avoid overflow-hidden rounded-[4px] border border-[#2A2A27] bg-[#141413] text-left transition-colors duration-200 hover:border-[#F15B36]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F15B36] cursor-pointer"
           >
             <Image
               src={item.url}
@@ -28,14 +29,20 @@ export function MasonryGallery({ items }: { items: GalleryMediaDoc[] }) {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111111]/90 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/90 via-transparent to-transparent opacity-65 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100"
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-2.5 right-2.5 hidden h-7 w-7 items-center justify-center rounded-[2px] bg-[#0B0B0A]/80 text-[#F2EDE2] opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:inline-flex"
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+            </span>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-2.5 transition-opacity duration-200 sm:p-3 md:opacity-0 md:group-hover:opacity-100">
               <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#F15B36]">
-                {item.category}
+                {String(idx + 1).padStart(2, "0")} · {item.category}
               </p>
               {item.caption && (
-                <p className="mt-0.5 line-clamp-2 font-sans text-xs text-[#F1EEE7]">
+                <p className="mt-0.5 hidden line-clamp-2 font-sans text-xs text-[#F2EDE2] sm:block">
                   {item.caption}
                 </p>
               )}

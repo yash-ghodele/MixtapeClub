@@ -216,7 +216,7 @@ export function GetInvolvedTabs() {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3.5 py-2.5 text-base text-[#F1EEE7] placeholder:text-[#777777] focus:border-[#F15B36] focus:outline-none";
+    "mt-1.5 w-full rounded-[2px] border border-[#2A2A27] bg-[#1C1C1A] px-3.5 py-2.5 text-base text-[#F2EDE2] placeholder:text-[#706C64] transition-colors focus:border-[#F15B36] focus:bg-[#0B0B0A] focus:outline-none";
 
   return (
     <div>
@@ -240,8 +240,8 @@ export function GetInvolvedTabs() {
             onClick={() => switchTab(item.id)}
             className={`rounded-[2px] border px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:px-4 sm:py-3 sm:text-xs sm:tracking-[0.08em] ${
               tab === item.id
-                ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#111111]"
-                : "border-[#292929] bg-[#171717] text-[#F1EEE7]/80 hover:border-[#3D3D3D]"
+                ? "border-[#F15B36] bg-[#F15B36] font-medium text-[#0B0B0A]"
+                : "border-[#2A2A27] bg-[#141413] text-[#F2EDE2]/85 hover:border-[#F15B36]/50"
             }`}
           >
             {item.label}
