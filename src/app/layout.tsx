@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
-import { Anton, DM_Mono, Inter, Space_Grotesk } from "next/font/google";
+import {
+  Big_Shoulders,
+  Big_Shoulders_Stencil,
+  DM_Mono,
+  Instrument_Sans,
+} from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
-const anton = Anton({
-  weight: "400",
+const bigShoulders = Big_Shoulders({
+  weight: ["600", "800", "900"],
   subsets: ["latin"],
-  variable: "--font-anton",
+  variable: "--font-big-shoulders",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  weight: ["500", "600", "700"],
+const bigShouldersStencil = Big_Shoulders_Stencil({
+  weight: ["700", "900"],
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-big-shoulders-stencil",
   display: "swap",
 });
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
   weight: ["400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-instrument-sans",
   display: "swap",
 });
 
@@ -43,7 +48,7 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   openGraph: {
-    title: "MIXTAPE CLUB® — We Don't Just Play Music. We Create Moments.",
+    title: "MIXTAPE CLUB® — Play It. Sing It. Feel It.",
     description: SITE_CONFIG.description,
     type: "website",
     siteName: "MIXTAPE CLUB®",
@@ -55,9 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${spaceGrotesk.variable} ${inter.variable} ${dmMono.variable} h-full antialiased`}
+      className={`${bigShoulders.variable} ${bigShouldersStencil.variable} ${instrumentSans.variable} ${dmMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0B0B0A] text-[#F2EDE2] selection:bg-[#F15B36] selection:text-[#0B0B0A]">
+      <body className="min-h-full flex flex-col bg-[#15191A] text-[#FFF7EE] selection:bg-[#F6C83B] selection:text-[#15191A]">
         <MotionProvider>{children}</MotionProvider>
         <GoogleAnalytics />
       </body>
