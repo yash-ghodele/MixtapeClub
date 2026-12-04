@@ -70,16 +70,36 @@ export default function CollectivePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="space-y-3 lg:col-span-6">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] border border-[#343B3F] bg-[#272D30]">
                 <Image
-                  src="/images/diwali-jam/rehearsal-bts.webp"
-                  alt="MIXTAPE CLUB musicians rehearsing acoustic sets before Diwali Jam Night"
+                  src="/images/diwali-jam/full-house-finale.webp"
+                  alt="MIXTAPE CLUB artists, crew, and crowd packed together at Diwali Jamming Night"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-[#343B3F] bg-[#272D30]">
+                  <Image
+                    src="/images/diwali-jam/rooftop-rehearsal-circle.webp"
+                    alt="Rooftop rehearsal circle with acoustic guitars, tabla, and cajon"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-[#343B3F] bg-[#272D30]">
+                  <Image
+                    src="/images/diwali-jam/stage-ensemble-wide.webp"
+                    alt="Bansuri, tabla, and acoustic guitarists performing live under fairy lights"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>

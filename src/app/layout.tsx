@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     type: "website",
     siteName: "MIXTAPE CLUB",
-    images: [{ url: "/images/hero-concert.webp" }],
+    images: [{ url: "/images/diwali-jam/full-house-finale.webp" }],
   },
 };
 

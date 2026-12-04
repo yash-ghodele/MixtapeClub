@@ -9,7 +9,7 @@ import type { GalleryMediaDoc } from "@/types/content";
 
 export function GalleryPreview({ items }: { items: GalleryMediaDoc[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const preview = items.slice(0, 6);
+  const preview = items.slice(0, 7);
 
   return (
     <section

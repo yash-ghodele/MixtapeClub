@@ -35,8 +35,8 @@ export const PILLARS = [
     description:
       "Intimate live music nights, unplugged sessions, and interactive jams built for people who actually listen.",
     href: "/experiences",
-    image: "/images/pillar-01.webp",
-    imageAlt: "Acoustic guitarist under warm amber stage spotlights",
+    image: "/images/diwali-jam/stage-ensemble-wide.webp",
+    imageAlt: "Bansuri, tabla, and acoustic guitarists performing live under fairy lights",
   },
   {
     index: "02",
@@ -45,8 +45,8 @@ export const PILLARS = [
     description:
       "A welcoming home where emerging singers, instrumentalists, and bands share the mic and build together.",
     href: "/artists",
-    image: "/images/pillar-02.webp",
-    imageAlt: "Independent musicians rehearsing and laughing together in a dimly lit studio",
+    image: "/images/diwali-jam/collective-group-banner.webp",
+    imageAlt: "Musicians, hosts, and collective crew gathered beneath the MIXTAPE CLUB stage banner",
   },
   {
     index: "03",
@@ -55,8 +55,8 @@ export const PILLARS = [
     description:
       "Thoughtful sound, warm atmospheric staging, and local brand or venue collaborations without corporate stiffness.",
     href: "/collective",
-    image: "/images/pillar-03.webp",
-    imageAlt: "Live sound engineer at mixing console overlooking an orange-lit stage",
+    image: "/images/diwali-jam/rooftop-rehearsal-circle.webp",
+    imageAlt: "Musicians seated in a rooftop circle with tabla, cajon, and acoustic guitars",
   },
   {
     index: "04",
@@ -65,7 +65,7 @@ export const PILLARS = [
     description:
       "Not a commercial club crowd—an inclusive circle of music lovers sharing stories, songs, and memories.",
     href: "/get-involved",
-    image: "/images/pillar-04.webp",
-    imageAlt: "Candid crowd of music lovers singing and smiling at an underground show",
+    image: "/images/diwali-jam/full-house-finale.webp",
+    imageAlt: "Full-room crowd and artists gathered together at Diwali Jamming Night",
   },
 ] as const;
