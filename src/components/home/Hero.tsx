@@ -20,9 +20,9 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#15191A] text-[#FFF7EE]">
       {/* Two-Column Press Play Hero */}
-      <div className="editorial-container flex flex-wrap items-stretch gap-10 lg:gap-12">
+      <div className="editorial-container grid grid-cols-1 items-stretch gap-4 sm:gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left: Monumental Condensed Display Copy */}
-        <div className="flex min-w-0 flex-[999_1_520px] flex-col justify-center gap-7 py-12 sm:py-16 lg:py-20">
+        <div className="flex min-w-0 flex-col justify-center gap-6 pt-10 pb-2 sm:gap-7 sm:py-16 lg:col-span-7 lg:py-20">
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -99,14 +99,14 @@ export function Hero() {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex min-w-0 flex-[1_1_320px] items-center justify-center py-4 lg:py-8"
+          className="flex min-w-0 items-center justify-center py-4 lg:col-span-5 lg:py-8"
         >
-          <div className="relative flex w-full max-w-[480px] items-center self-stretch py-6">
+          <div className="relative flex w-full max-w-[340px] items-center self-stretch py-6 sm:max-w-[440px] lg:max-w-[480px]">
             {/* 6 luminous vertical guitar strings aligned to cassette bridge */}
             {STRING_POSITIONS.map((leftPos) => (
               <div
                 key={leftPos}
-                className="pointer-events-none absolute -top-48 -bottom-10 w-[2px]"
+                className="pointer-events-none absolute -top-8 -bottom-4 w-[2px] lg:-top-48 lg:-bottom-10"
                 style={{
                   left: `calc(${leftPos} - 1px)`,
                   background:

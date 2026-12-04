@@ -94,12 +94,12 @@ body {
   color: var(--text-ink);
 }
 
-/* Liner Notes container: 1360px max width with 24px horizontal breathing room */
+/* Liner Notes container: 1360px max width with responsive horizontal breathing room */
 .editorial-container {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: clamp(1rem, 4vw, 1.5rem);
 }
 
 /* Marquee GPU-accelerated ticker */

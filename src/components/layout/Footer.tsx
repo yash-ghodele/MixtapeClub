@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="bg-[#FFF7EE] text-[#15191A]">
       <div className="editorial-container flex flex-col gap-14 pt-20 pb-10 sm:gap-16 sm:pt-24">
-        <p className="font-stencil text-[clamp(3.25rem,9vw,9.375rem)] font-black uppercase leading-[0.84]">
+        <p className="font-stencil text-[clamp(2.5rem,9vw,9.375rem)] font-black uppercase leading-[0.84]">
           Made of music.
           <br />
           Built on memories.

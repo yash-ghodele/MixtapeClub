@@ -32,7 +32,7 @@ export function About() {
       {/* Lavender Flip the Tape Billboard */}
       <section id="side-b" className="bg-[#9C99C4] text-[#15191A]">
         <div className="editorial-container flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pt-8 pb-16 sm:pb-24">
-          <h2 className="font-stencil text-[clamp(4.25rem,12vw,12.5rem)] font-black uppercase leading-[0.82]">
+          <h2 className="font-stencil text-[clamp(3.75rem,13vw,12.5rem)] font-black uppercase leading-[0.82]">
             Flip the
             <br />
             tape.
@@ -44,18 +44,18 @@ export function About() {
       </section>
 
       {/* Cream Paper Side B Liner Notes */}
-      <section className="bg-[#F9E8D6] pt-20 pb-16 text-[#15191A] md:pt-28 md:pb-20">
-        <div className="editorial-container flex flex-wrap gap-10 lg:gap-14">
-          <Reveal className="flex min-w-0 flex-[1_1_400px] flex-col gap-4">
+      <section className="bg-[#F9E8D6] pt-16 pb-14 text-[#15191A] md:pt-28 md:pb-20">
+        <div className="editorial-container grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+          <Reveal className="flex min-w-0 flex-col gap-4">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#5E564E]">
               Liner notes
             </p>
-            <h2 className="font-display text-[clamp(2.85rem,6vw,5.5rem)] font-black uppercase leading-[0.9] text-[#15191A]">
+            <h2 className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-black uppercase leading-[0.9] text-[#15191A]">
               We&apos;re here for the music. We stay for the people.
             </h2>
           </Reveal>
 
-          <Reveal delay={0.08} className="flex min-w-0 flex-[1_1_400px] flex-col gap-8">
+          <Reveal delay={0.08} className="flex min-w-0 flex-col gap-8">
             <p className="font-sans text-base leading-[1.65] text-[#2E2A26] sm:text-[19px]">
               Mixtape Club started with one question: what if a gig felt less
               like a show and more like a room full of friends finishing each

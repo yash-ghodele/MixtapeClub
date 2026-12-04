@@ -54,7 +54,7 @@ export function Navbar() {
             {/* Brand Emblem + Big Shoulders Stencil Wordmark */}
             <Link
               href="/"
-              className="group flex min-w-0 shrink-0 items-center gap-3 text-[#FFF7EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6C83B]"
+              className="group flex min-w-0 shrink-0 items-center gap-2.5 text-[#FFF7EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6C83B] sm:gap-3"
             >
               <Image
                 src="/logos/logo-transparent.png"
@@ -64,7 +64,7 @@ export function Navbar() {
                 priority
                 className="h-7 w-auto transition-transform duration-300 group-hover:-rotate-3 sm:h-9"
               />
-              <span className="font-stencil text-2xl font-black uppercase leading-none tracking-[0.02em] sm:text-[28px]">
+              <span className="font-stencil text-xl font-black uppercase leading-none tracking-[0.02em] sm:text-[28px]">
                 MIXTAPE CLUB
               </span>
             </Link>

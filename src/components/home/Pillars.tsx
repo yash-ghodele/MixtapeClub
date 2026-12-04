@@ -8,9 +8,9 @@ export function Pillars() {
       id="what-we-do"
       className="bg-[#15191A] py-20 text-[#FFF7EE] md:py-28"
     >
-      <div className="editorial-container flex flex-wrap gap-12">
+      <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Sticky Intro */}
-        <Reveal className="flex min-w-0 flex-[1_1_300px] flex-col gap-4">
+        <Reveal className="flex min-w-0 flex-col gap-4 lg:col-span-4">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
             What we do
           </p>
@@ -26,15 +26,15 @@ export function Pillars() {
         </Reveal>
 
         {/* Right Tracklist Rows */}
-        <ol className="m-0 min-w-0 flex-[999_1_600px] list-none p-0">
+        <ol className="m-0 min-w-0 list-none p-0 lg:col-span-8">
           {PILLARS.map((pillar, idx) => (
             <li key={pillar.title}>
               <Reveal delay={idx * 0.05}>
                 <Link
                   href={pillar.href}
-                  className="group flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-[#343B3F] py-6 transition-colors hover:border-[#F6C83B] sm:py-7 last:border-b"
+                  className="group flex flex-wrap items-baseline gap-x-4 gap-y-1.5 border-t border-[#343B3F] py-5 transition-colors hover:border-[#F6C83B] sm:gap-x-6 sm:py-7 last:border-b"
                 >
-                  <span className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold uppercase leading-none text-[#FFF7EE] transition-colors group-hover:text-[#F6C83B]">
+                  <span className="w-full font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold uppercase leading-none text-[#FFF7EE] transition-colors group-hover:text-[#F6C83B] sm:w-auto">
                     {pillar.title}
                   </span>
                   <span

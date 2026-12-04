@@ -59,8 +59,8 @@ export function UpcomingEvents({ events }: { events: EventDoc[] }) {
         <Reveal delay={0.08}>
           <article className="flex flex-col overflow-hidden rounded-[10px] border-2 border-[#15191A] bg-[#FFF7EE] md:flex-row">
             {/* Vertical J-Card Spine */}
-            <div className="flex shrink-0 items-center justify-center bg-[#15191A] px-5 py-3 text-[#F6C83B] md:w-[76px] md:px-0 md:py-6">
-              <span className="font-stencil text-2xl font-black uppercase tracking-[0.04em] whitespace-nowrap md:text-[30px] md:[writing-mode:vertical-rl] md:rotate-180">
+            <div className="flex shrink-0 items-center justify-center bg-[#15191A] px-4 py-3 text-[#F6C83B] md:w-[76px] md:px-0 md:py-6">
+              <span className="font-stencil text-xl font-black uppercase tracking-[0.04em] text-center sm:text-2xl md:whitespace-nowrap md:text-[30px] md:[writing-mode:vertical-rl] md:rotate-180">
                 {featured.title.length > 26
                   ? featured.category.replace("_", " ")
                   : featured.title}
@@ -68,7 +68,7 @@ export function UpcomingEvents({ events }: { events: EventDoc[] }) {
             </div>
 
             {/* Indigo Album Front Panel */}
-            <div className="flex min-w-0 flex-1 flex-col justify-between gap-6 bg-[#635E94] p-6 text-[#FFF7EE] sm:p-8 md:min-h-[480px]">
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-6 bg-[#635E94] p-5 text-[#FFF7EE] sm:p-8 md:min-h-[480px]">
               <div className="flex flex-wrap gap-2.5 font-mono text-[11px] uppercase tracking-[0.08em] sm:text-xs">
                 <span className="inline-flex items-center gap-2 rounded-[2px] bg-[#F6C83B] px-2.5 py-1.5 font-medium text-[#15191A]">
                   <span
@@ -102,7 +102,7 @@ export function UpcomingEvents({ events }: { events: EventDoc[] }) {
             </div>
 
             {/* Unfolded Flap: Liner Specs & Tracklist */}
-            <div className="flex min-w-0 flex-1 flex-col justify-between gap-6 p-6 sm:p-8">
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-6 p-5 sm:p-8">
               <dl className="grid grid-cols-1 gap-4 text-base sm:grid-cols-2">
                 <div className="flex flex-col gap-1">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E564E]">
