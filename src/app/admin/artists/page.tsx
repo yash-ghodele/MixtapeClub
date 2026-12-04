@@ -77,15 +77,15 @@ export default function AdminArtistsPage() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3 py-2 text-sm text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none";
+    "mt-1 w-full rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-3 py-2 text-sm text-[#FFF7EE] focus:border-[#F6C83B] focus:outline-none";
 
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F6C83B]">
           CMS / THE PEOPLE
         </p>
-        <h1 className="mt-1 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+        <h1 className="mt-1 font-display text-3xl font-bold uppercase text-[#FFF7EE]">
           ARTIST PROFILES
         </h1>
       </div>
@@ -98,14 +98,14 @@ export default function AdminArtistsPage() {
 
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded-[4px] border border-[#292929] bg-[#171717] p-6"
+        className="space-y-4 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-6"
       >
-        <h2 className="font-heading text-lg font-bold uppercase text-[#F1EEE7]">
+        <h2 className="font-display text-lg font-bold uppercase text-[#FFF7EE]">
           ADD ARTIST
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Artist Name *
             </label>
             <input
@@ -116,7 +116,7 @@ export default function AdminArtistsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Genres (comma separated) *
             </label>
             <input
@@ -127,7 +127,7 @@ export default function AdminArtistsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               City *
             </label>
             <input
@@ -141,7 +141,7 @@ export default function AdminArtistsPage() {
 
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex-1 min-w-[240px]">
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Portrait URL *
             </label>
             <input
@@ -159,7 +159,7 @@ export default function AdminArtistsPage() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Short Bio (card) *
             </label>
             <input
@@ -170,7 +170,7 @@ export default function AdminArtistsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Full Bio *
             </label>
             <input
@@ -189,13 +189,13 @@ export default function AdminArtistsPage() {
         {artists.map((a) => (
           <div
             key={a.id}
-            className="flex flex-col justify-between gap-4 rounded-[4px] border border-[#292929] bg-[#171717] p-5 md:flex-row md:items-center"
+            className="flex flex-col justify-between gap-4 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-5 md:flex-row md:items-center"
           >
             <div>
-              <p className="font-mono text-[11px] uppercase text-[#F15B36]">
+              <p className="font-mono text-[11px] uppercase text-[#F6C83B]">
                 {a.publicationStatus} · {a.genres.join(", ")}
               </p>
-              <h3 className="mt-1 font-heading text-xl font-bold text-[#F1EEE7]">
+              <h3 className="mt-1 font-display text-xl font-bold text-[#FFF7EE]">
                 {a.name}
               </h3>
             </div>
@@ -208,7 +208,7 @@ export default function AdminArtistsPage() {
                   onChange={(e) =>
                     patchArtist(a.id, { isOfficialMember: e.target.checked })
                   }
-                  className="accent-[#F15B36]"
+                  className="accent-[#F6C83B]"
                 />
                 <span>Official Member</span>
               </label>
@@ -220,7 +220,7 @@ export default function AdminArtistsPage() {
                   onChange={(e) =>
                     patchArtist(a.id, { isFeaturedSpotlight: e.target.checked })
                   }
-                  className="accent-[#F15B36]"
+                  className="accent-[#F6C83B]"
                 />
                 <span>Spotlight</span>
               </label>

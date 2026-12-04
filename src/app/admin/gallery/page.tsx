@@ -74,15 +74,15 @@ export default function AdminGalleryPage() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3 py-2 text-base text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none sm:text-sm";
+    "mt-1 w-full rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-3 py-2 text-base text-[#FFF7EE] focus:border-[#F6C83B] focus:outline-none sm:text-sm";
 
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F6C83B]">
           CMS / THE MIXTAPE ARCHIVE
         </p>
-        <h1 className="mt-1 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+        <h1 className="mt-1 font-display text-3xl font-bold uppercase text-[#FFF7EE]">
           GALLERY &amp; CONTENT RIGHTS
         </h1>
       </div>
@@ -95,14 +95,14 @@ export default function AdminGalleryPage() {
 
       <form
         onSubmit={handleAdd}
-        className="space-y-4 rounded-[4px] border border-[#292929] bg-[#171717] p-6"
+        className="space-y-4 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-6"
       >
-        <h2 className="font-heading text-lg font-bold uppercase text-[#F1EEE7]">
+        <h2 className="font-display text-lg font-bold uppercase text-[#FFF7EE]">
           ADD ARCHIVE MEDIA
         </h2>
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-0 flex-1 sm:min-w-[240px]">
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Image URL *
             </label>
             <input
@@ -117,7 +117,7 @@ export default function AdminGalleryPage() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Category
             </label>
             <select
@@ -132,7 +132,7 @@ export default function AdminGalleryPage() {
             </select>
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Photographer Credit
             </label>
             <input
@@ -142,7 +142,7 @@ export default function AdminGalleryPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Rights License
             </label>
             <select
@@ -158,7 +158,7 @@ export default function AdminGalleryPage() {
         </div>
 
         <div>
-          <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+          <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
             Caption
           </label>
           <input
@@ -168,12 +168,12 @@ export default function AdminGalleryPage() {
           />
         </div>
 
-        <label className="flex items-center gap-2 font-mono text-xs text-[#F1EEE7] cursor-pointer">
+        <label className="flex items-center gap-2 font-mono text-xs text-[#FFF7EE] cursor-pointer">
           <input
             type="checkbox"
             checked={rightsCleared}
             onChange={(e) => setRightsCleared(e.target.checked)}
-            className="accent-[#F15B36]"
+            className="accent-[#F6C83B]"
           />
           <span>Usage rights verified (`rightsCleared = true`)</span>
         </label>
@@ -185,9 +185,9 @@ export default function AdminGalleryPage() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="overflow-hidden rounded-[4px] border border-[#292929] bg-[#171717]"
+            className="overflow-hidden rounded-[4px] border border-[#343B3F] bg-[#1C2124]"
           >
-            <div className="relative aspect-[4/3] bg-[#111111]">
+            <div className="relative aspect-[4/3] bg-[#15191A]">
               <Image
                 src={item.url}
                 alt={item.caption || "Archive"}
@@ -197,10 +197,10 @@ export default function AdminGalleryPage() {
               />
             </div>
             <div className="space-y-3 p-4">
-              <p className="font-mono text-[11px] uppercase text-[#F15B36]">
+              <p className="font-mono text-[11px] uppercase text-[#F6C83B]">
                 {item.category} · {item.licenseScope}
               </p>
-              <p className="line-clamp-2 text-xs text-[#F1EEE7]">
+              <p className="line-clamp-2 text-xs text-[#FFF7EE]">
                 {item.caption || "No caption"}
               </p>
               <div className="flex flex-wrap gap-3 font-mono text-[11px]">
@@ -211,7 +211,7 @@ export default function AdminGalleryPage() {
                     onChange={(e) =>
                       patchMedia(item.id, { rightsCleared: e.target.checked })
                     }
-                    className="accent-[#F15B36]"
+                    className="accent-[#F6C83B]"
                   />
                   <span>Rights Cleared</span>
                 </label>
@@ -222,7 +222,7 @@ export default function AdminGalleryPage() {
                     onChange={(e) =>
                       patchMedia(item.id, { published: e.target.checked })
                     }
-                    className="accent-[#F15B36]"
+                    className="accent-[#F6C83B]"
                   />
                   <span>Published</span>
                 </label>

@@ -33,8 +33,8 @@ export function StorageUploadButton({
   }
 
   return (
-    <label className="inline-flex items-center gap-2 rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#F1EEE7] hover:border-[#F15B36] cursor-pointer">
-      <Upload className="h-3.5 w-3.5 text-[#F15B36]" />
+    <label className="inline-flex items-center gap-2 rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#FFF7EE] hover:border-[#F6C83B] cursor-pointer">
+      <Upload className="h-3.5 w-3.5 text-[#F6C83B]" />
       <span>{uploading ? "UPLOADING..." : "UPLOAD IMAGE"}</span>
       <input
         type="file"

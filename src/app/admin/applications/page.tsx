@@ -48,10 +48,10 @@ export default function AdminApplicationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F6C83B]">
           CMS / CURATION
         </p>
-        <h1 className="mt-1 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+        <h1 className="mt-1 font-display text-3xl font-bold uppercase text-[#FFF7EE]">
           ARTIST APPLICATIONS
         </h1>
       </div>
@@ -64,24 +64,24 @@ export default function AdminApplicationsPage() {
 
       <div className="space-y-4">
         {apps.length === 0 ? (
-          <p className="font-sans text-sm text-[#8C8982]">
+          <p className="font-sans text-sm text-[#A3A9AD]">
             No artist submissions yet.
           </p>
         ) : (
           apps.map((app) => (
             <div
               key={app.id}
-              className="space-y-3 rounded-[4px] border border-[#292929] bg-[#171717] p-6"
+              className="space-y-3 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <span className="font-mono text-[11px] uppercase text-[#F15B36]">
+                  <span className="font-mono text-[11px] uppercase text-[#F6C83B]">
                     {app.status} · {app.genres?.join(", ")} · {app.city}
                   </span>
-                  <h2 className="mt-1 font-heading text-2xl font-bold text-[#F1EEE7]">
+                  <h2 className="mt-1 font-display text-2xl font-bold text-[#FFF7EE]">
                     {app.artistName}
                   </h2>
-                  <p className="font-mono text-xs text-[#8C8982]">
+                  <p className="font-mono text-xs text-[#A3A9AD]">
                     {app.contactName} · {app.email} · {app.phone}
                   </p>
                 </div>
@@ -94,7 +94,7 @@ export default function AdminApplicationsPage() {
                         status: e.target.value as ArtistApplicationDoc["status"],
                       })
                     }
-                    className="rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3 py-1.5 font-mono text-xs text-[#F1EEE7]"
+                    className="rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-3 py-1.5 font-mono text-xs text-[#FFF7EE]"
                   >
                     <option value="pending">Pending</option>
                     <option value="shortlisted">Shortlisted</option>
@@ -116,14 +116,14 @@ export default function AdminApplicationsPage() {
                       PROMOTE TO DRAFT ARTIST
                     </Button>
                   ) : (
-                    <span className="rounded-[2px] bg-[#D6EF69]/15 px-2.5 py-1 font-mono text-[11px] text-[#D6EF69]">
+                    <span className="rounded-[2px] bg-[#F6C83B]/15 px-2.5 py-1 font-mono text-[11px] text-[#F6C83B]">
                       DRAFT ARTIST: {app.promotedArtistId}
                     </span>
                   )}
                 </div>
               </div>
 
-              <p className="font-sans text-sm text-[#F1EEE7]/85">{app.bio}</p>
+              <p className="font-sans text-sm text-[#FFF7EE]/85">{app.bio}</p>
 
               <div className="flex flex-wrap gap-3 font-mono text-xs">
                 {app.performanceLinks?.map((link) => (
@@ -132,7 +132,7 @@ export default function AdminApplicationsPage() {
                     href={link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#F15B36] underline"
+                    className="text-[#F6C83B] underline"
                   >
                     {link}
                   </a>

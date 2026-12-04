@@ -61,9 +61,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#111111] p-5">
-      <div className="w-full max-w-md rounded-[4px] border border-[#292929] bg-[#171717] p-6 sm:p-8">
-        <div className="flex items-center gap-3 border-b border-[#292929] pb-5">
+    <div className="flex min-h-screen items-center justify-center bg-[#15191A] p-5">
+      <div className="w-full max-w-md rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-6 sm:p-8">
+        <div className="flex items-center gap-3 border-b border-[#343B3F] pb-5">
           <Image
             src="/logos/logo-mark-dark.webp"
             alt="MIXTAPE CLUB"
@@ -72,17 +72,17 @@ export default function AdminLoginPage() {
             className="h-6 w-auto"
           />
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F15B36]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F6C83B]">
               PROTECTED WORKSPACE
             </p>
-            <h1 className="font-heading text-xl font-bold uppercase text-[#F1EEE7]">
+            <h1 className="font-display text-xl font-bold uppercase text-[#FFF7EE]">
               MIXTAPE CLUB ADMIN
             </h1>
           </div>
         </div>
 
         {!configured && (
-          <div className="mt-5 rounded-[2px] border border-[#F15B36]/40 bg-[#F15B36]/10 p-3.5 text-xs text-[#F1EEE7]">
+          <div className="mt-5 rounded-[2px] border border-[#F6C83B]/40 bg-[#F6C83B]/10 p-3.5 text-xs text-[#FFF7EE]">
             Configure <code>NEXT_PUBLIC_FIREBASE_*</code> in{" "}
             <code>.env.local</code> to enable staff sign-in.
           </div>
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleEmailSignIn} className="mt-6 space-y-4">
           <div>
-            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               Staff Email
             </label>
             <input
@@ -104,12 +104,12 @@ export default function AdminLoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1.5 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3.5 py-2.5 text-base text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none"
+              className="mt-1.5 w-full rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-3.5 py-2.5 text-base text-[#FFF7EE] focus:border-[#F6C83B] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               Password
             </label>
             <input
@@ -117,7 +117,7 @@ export default function AdminLoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3.5 py-2.5 text-base text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none"
+              className="mt-1.5 w-full rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-3.5 py-2.5 text-base text-[#FFF7EE] focus:border-[#F6C83B] focus:outline-none"
             />
           </div>
 
@@ -138,8 +138,8 @@ export default function AdminLoginPage() {
           </Button>
         </div>
 
-        <p className="mt-6 text-center font-mono text-[11px] text-[#8C8982]">
-          <Link href="/" className="hover:text-[#F15B36]">
+        <p className="mt-6 text-center font-mono text-[11px] text-[#A3A9AD]">
+          <Link href="/" className="hover:text-[#F6C83B]">
             ← RETURN TO PUBLIC SITE
           </Link>
         </p>

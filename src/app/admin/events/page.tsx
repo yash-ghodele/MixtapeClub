@@ -99,15 +99,15 @@ export default function AdminEventsPage() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-3 py-2 text-base text-[#F1EEE7] focus:border-[#F15B36] focus:outline-none sm:text-sm";
+    "mt-1 w-full rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-3 py-2 text-base text-[#FFF7EE] focus:border-[#F6C83B] focus:outline-none sm:text-sm";
 
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F6C83B]">
           CMS / EXPERIENCES
         </p>
-        <h1 className="mt-1 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+        <h1 className="mt-1 font-display text-3xl font-bold uppercase text-[#FFF7EE]">
           EVENTS &amp; RSVPS
         </h1>
       </div>
@@ -120,14 +120,14 @@ export default function AdminEventsPage() {
 
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded-[4px] border border-[#292929] bg-[#171717] p-6"
+        className="space-y-4 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-6"
       >
-        <h2 className="font-heading text-lg font-bold uppercase text-[#F1EEE7]">
+        <h2 className="font-display text-lg font-bold uppercase text-[#FFF7EE]">
           PUBLISH NEW EXPERIENCE
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Title *
             </label>
             <input
@@ -138,7 +138,7 @@ export default function AdminEventsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Slug (optional)
             </label>
             <input
@@ -149,7 +149,7 @@ export default function AdminEventsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Date &amp; Time *
             </label>
             <input
@@ -161,7 +161,7 @@ export default function AdminEventsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Venue Name *
             </label>
             <input
@@ -172,7 +172,7 @@ export default function AdminEventsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Venue Address *
             </label>
             <input
@@ -183,7 +183,7 @@ export default function AdminEventsPage() {
             />
           </div>
           <div>
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               City * / RSVP Cap
             </label>
             <div className="flex gap-2">
@@ -205,7 +205,7 @@ export default function AdminEventsPage() {
 
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-0 flex-1 sm:min-w-[240px]">
-            <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+            <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
               Poster URL *
             </label>
             <input
@@ -222,7 +222,7 @@ export default function AdminEventsPage() {
         </div>
 
         <div>
-          <label className="font-mono text-[11px] uppercase text-[#8C8982]">
+          <label className="font-mono text-[11px] uppercase text-[#A3A9AD]">
             Description *
           </label>
           <textarea
@@ -241,17 +241,17 @@ export default function AdminEventsPage() {
         {events.map((ev) => (
           <div
             key={ev.id}
-            className="flex flex-col justify-between gap-4 rounded-[4px] border border-[#292929] bg-[#171717] p-5 md:flex-row md:items-center"
+            className="flex flex-col justify-between gap-4 rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-5 md:flex-row md:items-center"
           >
             <div>
-              <p className="font-mono text-[11px] uppercase text-[#F15B36]">
+              <p className="font-mono text-[11px] uppercase text-[#F6C83B]">
                 {ev.publicationStatus} · {ev.bookingStatus} · RSVPs: {ev.rsvpCount ?? 0}
                 {ev.rsvpCapacity ? `/${ev.rsvpCapacity}` : ""}
               </p>
-              <h3 className="mt-1 font-heading text-xl font-bold text-[#F1EEE7]">
+              <h3 className="mt-1 font-display text-xl font-bold text-[#FFF7EE]">
                 {ev.title}
               </h3>
-              <p className="font-sans text-xs text-[#8C8982]">
+              <p className="font-sans text-xs text-[#A3A9AD]">
                 {ev.venue?.name}, {ev.venue?.city}
               </p>
             </div>
@@ -264,7 +264,7 @@ export default function AdminEventsPage() {
                     publicationStatus: e.target.value as EventDoc["publicationStatus"],
                   })
                 }
-                className="rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-2.5 py-1.5 font-mono text-xs text-[#F1EEE7]"
+                className="rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-2.5 py-1.5 font-mono text-xs text-[#FFF7EE]"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -278,7 +278,7 @@ export default function AdminEventsPage() {
                     bookingStatus: e.target.value as EventDoc["bookingStatus"],
                   })
                 }
-                className="rounded-[2px] border border-[#3A3A3A] bg-[#292929] px-2.5 py-1.5 font-mono text-xs text-[#F1EEE7]"
+                className="rounded-[2px] border border-[#343B3F] bg-[#343B3F] px-2.5 py-1.5 font-mono text-xs text-[#FFF7EE]"
               >
                 <option value="coming_soon">Coming Soon</option>
                 <option value="rsvp_open">RSVP Open</option>

@@ -34,10 +34,10 @@ export default function AdminOverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F15B36]">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F6C83B]">
           DASHBOARD / OVERVIEW
         </p>
-        <h1 className="mt-1 font-heading text-3xl font-bold uppercase text-[#F1EEE7]">
+        <h1 className="mt-1 font-display text-3xl font-bold uppercase text-[#FFF7EE]">
           COLLECTIVE PULSE
         </h1>
       </div>
@@ -58,25 +58,25 @@ export default function AdminOverviewPage() {
         ].map((card) => (
           <div
             key={card.label}
-            className="rounded-[4px] border border-[#292929] bg-[#171717] p-5"
+            className="rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-5"
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3A9AD]">
               {card.label}
             </p>
-            <p className="mt-3 font-display text-4xl text-[#F1EEE7]">
+            <p className="mt-3 font-display text-4xl text-[#FFF7EE]">
               {card.val}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-[4px] border border-[#292929] bg-[#171717] p-6">
-        <h2 className="font-heading text-lg font-bold uppercase text-[#F1EEE7]">
+      <div className="rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-6">
+        <h2 className="font-display text-lg font-bold uppercase text-[#FFF7EE]">
           RECENT AUDIT ACTIVITY
         </h2>
-        <div className="mt-4 divide-y divide-[#292929]">
+        <div className="mt-4 divide-y divide-[#343B3F]">
           {!data?.recentLogs.length ? (
-            <p className="py-4 font-sans text-sm text-[#8C8982]">
+            <p className="py-4 font-sans text-sm text-[#A3A9AD]">
               No admin activity logged yet.
             </p>
           ) : (
@@ -86,12 +86,12 @@ export default function AdminOverviewPage() {
                 className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center"
               >
                 <div>
-                  <span className="font-mono text-xs text-[#F15B36]">
+                  <span className="font-mono text-xs text-[#F6C83B]">
                     {log.action}
                   </span>
-                  <p className="font-sans text-sm text-[#F1EEE7]">{log.summary}</p>
+                  <p className="font-sans text-sm text-[#FFF7EE]">{log.summary}</p>
                 </div>
-                <span className="font-mono text-[11px] text-[#8C8982]">
+                <span className="font-mono text-[11px] text-[#A3A9AD]">
                   {log.actorEmail}
                 </span>
               </div>

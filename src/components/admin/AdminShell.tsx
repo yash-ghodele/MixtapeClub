@@ -76,7 +76,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (checking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#111111] font-mono text-xs uppercase tracking-[0.12em] text-[#8C8982]">
+      <div className="flex min-h-screen items-center justify-center bg-[#15191A] font-mono text-xs uppercase tracking-[0.12em] text-[#A3A9AD]">
         VERIFYING ADMIN SESSION...
       </div>
     );
@@ -84,15 +84,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (!configured) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#111111] p-6">
-        <div className="max-w-lg rounded-[4px] border border-[#292929] bg-[#171717] p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#F15B36]">
+      <div className="flex min-h-screen items-center justify-center bg-[#15191A] p-6">
+        <div className="max-w-lg rounded-[4px] border border-[#343B3F] bg-[#1C2124] p-8">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#F6C83B]">
             ADMIN SETUP REQUIRED
           </p>
-          <h1 className="mt-2 font-heading text-2xl font-bold text-[#F1EEE7]">
+          <h1 className="mt-2 font-display text-2xl font-bold text-[#FFF7EE]">
             FIREBASE CLIENT NOT CONFIGURED
           </h1>
-          <p className="mt-3 font-sans text-sm leading-relaxed text-[#8C8982]">
+          <p className="mt-3 font-sans text-sm leading-relaxed text-[#A3A9AD]">
             Add your <code>NEXT_PUBLIC_FIREBASE_*</code> and{" "}
             <code>FIREBASE_ADMIN_*</code> variables to <code>.env.local</code>{" "}
             (see <code>.env.example</code>) and assign an admin role via{" "}
@@ -101,7 +101,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <div className="mt-6 flex gap-3">
             <Link
               href="/"
-              className="rounded-[2px] bg-[#F15B36] px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-[#111111]"
+              className="rounded-[2px] bg-[#F6C83B] px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-[#15191A]"
             >
               BACK TO SITE
             </Link>
@@ -114,9 +114,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (!user) return null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#111111] text-[#F1EEE7] md:flex-row">
-      <aside className="w-full shrink-0 border-b border-[#292929] bg-[#171717] p-4 sm:p-5 md:flex md:w-64 md:flex-col md:border-r md:border-b-0">
-        <div className="flex items-center justify-between border-b border-[#292929] pb-4">
+    <div className="flex min-h-screen flex-col bg-[#15191A] text-[#FFF7EE] md:flex-row">
+      <aside className="w-full shrink-0 border-b border-[#343B3F] bg-[#1C2124] p-4 sm:p-5 md:flex md:w-64 md:flex-col md:border-r md:border-b-0">
+        <div className="flex items-center justify-between border-b border-[#343B3F] pb-4">
           <Link href="/admin" className="flex items-center gap-2.5">
             <Image
               src="/logos/logo-mark-dark.webp"
@@ -125,11 +125,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
               height={22}
               className="h-5 w-auto"
             />
-            <span className="font-heading text-sm font-bold uppercase tracking-tight">
+            <span className="font-display text-sm font-bold uppercase tracking-tight">
               MIXTAPE ADMIN
             </span>
           </Link>
-          <span className="rounded-[2px] bg-[#F15B36]/15 px-2 py-0.5 font-mono text-[10px] uppercase text-[#F15B36]">
+          <span className="rounded-[2px] bg-[#F6C83B]/15 px-2 py-0.5 font-mono text-[10px] uppercase text-[#F6C83B]">
             {role}
           </span>
         </div>
@@ -151,8 +151,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 href={item.href}
                 className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] px-3 py-2 font-mono text-xs uppercase tracking-[0.06em] transition-colors ${
                   active
-                    ? "bg-[#F15B36] font-medium text-[#111111]"
-                    : "text-[#F1EEE7]/80 hover:bg-[#292929] hover:text-[#F1EEE7]"
+                    ? "bg-[#F6C83B] font-medium text-[#15191A]"
+                    : "text-[#FFF7EE]/80 hover:bg-[#343B3F] hover:text-[#FFF7EE]"
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -162,15 +162,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <div className="mt-4 space-y-2 border-t border-[#292929] pt-3 md:mt-auto md:pt-4">
-          <p className="truncate font-mono text-[11px] text-[#8C8982]">
+        <div className="mt-4 space-y-2 border-t border-[#343B3F] pt-3 md:mt-auto md:pt-4">
+          <p className="truncate font-mono text-[11px] text-[#A3A9AD]">
             {user.email}
           </p>
           <div className="flex items-center justify-between gap-2">
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase text-[#F1EEE7]/80 hover:text-[#F15B36]"
+              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase text-[#FFF7EE]/80 hover:text-[#F6C83B]"
             >
               <span>SITE</span>
               <ArrowUpRight className="h-3 w-3" />
@@ -182,7 +182,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 if (auth) await signOut(auth);
                 router.replace("/admin/login");
               }}
-              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase text-[#8C8982] hover:text-[#EF4444] cursor-pointer"
+              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase text-[#A3A9AD] hover:text-[#EF4444] cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>SIGN OUT</span>
