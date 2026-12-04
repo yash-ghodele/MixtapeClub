@@ -15,11 +15,11 @@ interface MobileMenuProps {
 }
 
 const mobileLinks = [
-  { index: "01", label: "HOME", href: "/" },
-  { index: "02", label: "EXPERIENCES", href: "/experiences" },
-  { index: "03", label: "COLLECTIVE", href: "/collective" },
-  { index: "04", label: "ARTISTS", href: "/artists" },
-  { index: "05", label: "CULTURE", href: "/culture" },
+  { index: "00", label: "HOME", sub: "Main Stage", href: "/" },
+  { index: "01", label: "EXPERIENCES", sub: "Live Nights & Jams", href: "/experiences" },
+  { index: "02", label: "COLLECTIVE", sub: "Our Story & Pillars", href: "/collective" },
+  { index: "03", label: "ARTISTS", sub: "Community Voices", href: "/artists" },
+  { index: "04", label: "CULTURE", sub: "The Mixtape Archive", href: "/culture" },
 ];
 
 export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
@@ -52,10 +52,10 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#111111] px-5 py-5 text-[#F1EEE7] sm:py-6 md:hidden"
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#0B0B0A] px-5 py-5 text-[#F2EDE2] sm:py-6 md:hidden"
         >
-          <div className="flex items-center justify-between border-b border-[#292929] pb-4">
+          <div className="flex items-center justify-between border-b border-[#2A2A27] pb-4">
             <Link
               href="/"
               onClick={onClose}
@@ -68,7 +68,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
                 height={26}
                 className="h-6 w-auto"
               />
-              <span className="font-heading text-base font-bold tracking-tight text-[#F1EEE7]">
+              <span className="font-heading text-base font-bold tracking-tight text-[#F2EDE2]">
                 {SITE_CONFIG.brandName}
               </span>
             </Link>
@@ -78,14 +78,17 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#292929] text-[#F1EEE7] transition-colors hover:border-[#F15B36] hover:text-[#F15B36]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2A2A27] bg-[#141413] text-[#F2EDE2] transition-colors hover:border-[#F15B36] hover:text-[#F15B36]"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <nav aria-label="Mobile primary" className="my-auto py-8">
-            <ul className="flex flex-col gap-3">
+          <nav aria-label="Mobile primary" className="my-auto py-6">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#706C64]">
+              SIDE A // TRACKLIST NAVIGATION
+            </p>
+            <ul className="flex flex-col divide-y divide-[#2A2A27]/75 border-y border-[#2A2A27]/75">
               {mobileLinks.map((item, idx) => {
                 const isActive =
                   item.href === "/"
@@ -95,26 +98,31 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
                 return (
                   <motion.li
                     key={item.href}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.04 * idx, duration: 0.25 }}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.035 * idx, duration: 0.24 }}
                   >
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className={`group flex items-baseline justify-between border-b border-[#292929]/70 py-2.5 transition-colors ${
-                        isActive ? "text-[#F15B36]" : "text-[#F1EEE7]"
+                      className={`group flex items-center justify-between py-3.5 transition-colors ${
+                        isActive ? "text-[#F15B36]" : "text-[#F2EDE2]"
                       }`}
                     >
-                      <span className="flex items-baseline gap-3">
+                      <div className="flex items-baseline gap-3.5">
                         <span className="font-mono text-xs text-[#F15B36]">
                           {item.index}
                         </span>
-                        <span className="font-display text-3xl uppercase tracking-[-0.01em] group-hover:text-[#F15B36] sm:text-4xl">
-                          {item.label}
-                        </span>
-                      </span>
-                      <ArrowUpRight className="h-5 w-5 text-[#777777] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F15B36]" />
+                        <div>
+                          <span className="block font-display text-3xl uppercase leading-none tracking-[-0.01em] group-hover:text-[#F15B36] sm:text-4xl">
+                            {item.label}
+                          </span>
+                          <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.08em] text-[#706C64]">
+                            {item.sub}
+                          </span>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 text-[#706C64] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F15B36]" />
                     </Link>
                   </motion.li>
                 );
@@ -122,7 +130,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
             </ul>
           </nav>
 
-          <div className="space-y-4 border-t border-[#292929] pt-5">
+          <div className="space-y-4 border-t border-[#2A2A27] pt-5">
             <Button
               href="/get-involved"
               onClick={onClose}
@@ -133,21 +141,21 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#8C8982]">
+            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#9E998E]">
               <a
                 href={SITE_CONFIG.socials.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#F15B36]"
               >
-                INSTAGRAM ({SITE_CONFIG.socials.instagramHandle}) ↗
+                IG {SITE_CONFIG.socials.instagramHandle} ↗
               </a>
               <Link
                 href="/get-involved?tab=contact"
                 onClick={onClose}
                 className="hover:text-[#F15B36]"
               >
-                CONTACT ↗
+                BOOKINGS &amp; CONTACT ↗
               </Link>
             </div>
           </div>
