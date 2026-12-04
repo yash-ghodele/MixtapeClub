@@ -18,7 +18,6 @@ const mobileLinks = [
   { label: "HOME", sub: "Main Stage", href: "/" },
   { label: "EXPERIENCES", sub: "The Next Tape & Archive", href: "/experiences" },
   { label: "COLLECTIVE", sub: "Side B — Liner Notes", href: "/collective" },
-  { label: "ARTISTS", sub: "On This Tape", href: "/artists" },
   { label: "CULTURE", sub: "Rewind Archive", href: "/culture" },
 ];
 

@@ -11,7 +11,7 @@ export default function AdminArtistsPage() {
   const [name, setName] = useState("");
   const [genres, setGenres] = useState("Indie, Acoustic");
   const [city, setCity] = useState("Chhatrapati Sambhajinagar");
-  const [portraitUrl, setPortraitUrl] = useState("/images/artist-01.webp");
+  const [portraitUrl, setPortraitUrl] = useState("/images/diwali-jam/guitar-live.webp");
   const [shortBio, setShortBio] = useState("");
   const [bio, setBio] = useState("");
   const [error, setError] = useState<string | null>(null);

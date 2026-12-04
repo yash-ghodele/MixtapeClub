@@ -38,7 +38,7 @@ export function About() {
             tape.
           </h2>
           <p className="max-w-[34ch] font-mono text-xs uppercase leading-[1.7] tracking-[0.1em] sm:text-[13px]">
-            Side B — The people. Liner notes · Credits · Record with us
+            Side B — The people. Liner notes · Record with us
           </p>
         </div>
       </section>

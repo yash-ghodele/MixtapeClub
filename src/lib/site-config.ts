@@ -22,7 +22,6 @@ export const SITE_CONFIG = {
   navLinks: [
     { label: "Experiences", href: "/experiences" },
     { label: "Collective", href: "/collective" },
-    { label: "Artists", href: "/artists" },
     { label: "Culture", href: "/culture" },
   ],
 } as const;
@@ -44,7 +43,7 @@ export const PILLARS = [
     subtitle: "Local Musicians. Collaborations. Stage Time.",
     description:
       "A welcoming home where emerging singers, instrumentalists, and bands share the mic and build together.",
-    href: "/artists",
+    href: "/get-involved?tab=artist",
     image: "/images/diwali-jam/collective-group-banner.webp",
     imageAlt: "Musicians, hosts, and collective crew gathered beneath the MIXTAPE CLUB stage banner",
   },

@@ -1,21 +1,18 @@
 import { About } from "@/components/home/About";
-import { ArtistSpotlight } from "@/components/home/ArtistSpotlight";
 import { CommunityCTA } from "@/components/home/CommunityCTA";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { Hero } from "@/components/home/Hero";
 import { Pillars } from "@/components/home/Pillars";
 import { UpcomingEvents } from "@/components/home/UpcomingEvents";
 import {
-  getPublishedArtists,
   getPublishedEvents,
   getPublishedGallery,
 } from "@/lib/firebase/firestore-public";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export default async function HomePage() {
-  const [events, artists, galleryItems] = await Promise.all([
+  const [events, galleryItems] = await Promise.all([
     getPublishedEvents(),
-    getPublishedArtists(),
     getPublishedGallery(false),
   ]);
 
@@ -45,7 +42,6 @@ export default async function HomePage() {
       <Pillars />
       <GalleryPreview items={galleryItems} />
       <About />
-      <ArtistSpotlight artists={artists} />
       <CommunityCTA />
     </>
   );

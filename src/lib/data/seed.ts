@@ -38,7 +38,7 @@ export const SEED_EVENTS: EventDoc[] = [
     },
     description:
       "An intimate evening stripped down to raw vocals, acoustic guitars, keys, and shared choruses. Bring an original track, step up for the open mic, or sit back in the circle and sing along.",
-    lineupArtistIds: ["ananya-deshmukh", "kabir-sharma", "rohan-kulkarni"],
+    lineupArtistIds: [],
     ticketingMode: "rsvp",
     rsvpCapacity: 80,
     rsvpCount: 24,
@@ -65,7 +65,7 @@ export const SEED_EVENTS: EventDoc[] = [
     },
     description:
       "MIXTAPE CLUB's inaugural live jam gathering in Chhatrapati Sambhajinagar. Local musicians performed a blend of Bollywood, indie covers, and original compositions before opening the floor to audience jam collaborations and musical games.",
-    lineupArtistIds: ["ananya-deshmukh", "kabir-sharma"],
+    lineupArtistIds: [],
     ticketingMode: "none",
     rsvpCapacity: 100,
     rsvpCount: 92,
@@ -78,68 +78,7 @@ export const SEED_EVENTS: EventDoc[] = [
   },
 ];
 
-export const SEED_ARTISTS: ArtistDoc[] = [
-  {
-    id: "ananya-deshmukh",
-    slug: "ananya-deshmukh",
-    name: "ANANYA DESHMUKH",
-    genres: ["Indie Folk", "Acoustic"],
-    city: "Chhatrapati Sambhajinagar",
-    portraitUrl: "/images/artist-01.webp",
-    shortBio:
-      "Warm storytelling vocals and fingerstyle guitar blending Hindi and indie-folk melodies.",
-    bio: "Ananya writes stripped-back acoustic songs rooted in late-night diary notes and city rain. Featured performer during MIXTAPE CLUB's inaugural season.",
-    isOfficialMember: false,
-    isFeaturedSpotlight: true,
-    socials: {
-      instagram: "https://instagram.com/mixtapeclub.live",
-    },
-    eventIds: ["diwali-jamming-night-2026", "winter-unplugged-vol-02"],
-    publicationStatus: "published",
-    createdAt: "2026-11-10T10:00:00Z",
-    updatedAt: "2026-11-25T10:00:00Z",
-  },
-  {
-    id: "kabir-sharma",
-    slug: "kabir-sharma",
-    name: "KABIR SHARMA",
-    genres: ["Alternative", "Unplugged"],
-    city: "Chhatrapati Sambhajinagar",
-    portraitUrl: "/images/artist-02.webp",
-    shortBio:
-      "Acoustic storyteller leading interactive crowd sing-alongs and open-mic jam circles.",
-    bio: "Known for turning quiet courtyard circles into full-room sing-alongs, Kabir anchors acoustic sessions with raw energy and effortless improvisation.",
-    isOfficialMember: false,
-    isFeaturedSpotlight: true,
-    socials: {
-      instagram: "https://instagram.com/mixtapeclub.live",
-    },
-    eventIds: ["diwali-jamming-night-2026", "winter-unplugged-vol-02"],
-    publicationStatus: "published",
-    createdAt: "2026-11-10T10:00:00Z",
-    updatedAt: "2026-11-25T10:00:00Z",
-  },
-  {
-    id: "rohan-kulkarni",
-    slug: "rohan-kulkarni",
-    name: "ROHAN KULKARNI",
-    genres: ["Synth Indie", "Keys"],
-    city: "Chhatrapati Sambhajinagar",
-    portraitUrl: "/images/artist-03.webp",
-    shortBio:
-      "Analog keys and atmospheric backing textures elevating live acoustic arrangements.",
-    bio: "A keyboardist and bedroom producer layering warm analog synths beneath live vocals and acoustic percussion.",
-    isOfficialMember: false,
-    isFeaturedSpotlight: true,
-    socials: {
-      instagram: "https://instagram.com/mixtapeclub.live",
-    },
-    eventIds: ["winter-unplugged-vol-02"],
-    publicationStatus: "published",
-    createdAt: "2026-11-15T10:00:00Z",
-    updatedAt: "2026-11-28T10:00:00Z",
-  },
-];
+export const SEED_ARTISTS: ArtistDoc[] = [];
 
 export const SEED_GALLERY: GalleryMediaDoc[] = [
   {

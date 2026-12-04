@@ -42,12 +42,6 @@ export function Footer() {
               Collective
             </Link>
             <Link
-              href="/artists"
-              className="text-[#15191A] transition-colors hover:text-[#635E94]"
-            >
-              Artists
-            </Link>
-            <Link
               href="/get-involved"
               className="text-[#15191A] transition-colors hover:text-[#635E94]"
             >

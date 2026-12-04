@@ -3,13 +3,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArtistCard } from "@/components/artists/ArtistCard";
 import { MasonryGallery } from "@/components/culture/MasonryGallery";
 import { RsvpForm } from "@/components/forms/RsvpForm";
 import { Button } from "@/components/ui/Button";
 import {
   getEventBySlug,
-  getPublishedArtists,
   getPublishedEvents,
   getPublishedGallery,
 } from "@/lib/firebase/firestore-public";
@@ -45,15 +43,13 @@ export default async function ExperienceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [event, allArtists, allGallery] = await Promise.all([
+  const [event, allGallery] = await Promise.all([
     getEventBySlug(slug),
-    getPublishedArtists(),
     getPublishedGallery(false),
   ]);
 
   if (!event) notFound();
 
-  const lineup = allArtists.filter((a) => event.lineupArtistIds.includes(a.id));
   const eventGallery = allGallery.filter((g) => g.eventId === event.id);
 
   const formattedDate = new Date(event.startDate).toLocaleDateString("en-IN", {
@@ -258,23 +254,6 @@ export default async function ExperienceDetailPage({
             )}
           </div>
         </div>
-
-        {/* Lineup Section */}
-        {lineup.length > 0 && (
-          <div className="mt-20 border-t border-[#343B3F] pt-14">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9C99C4]">
-              PERFORMERS
-            </p>
-            <h2 className="mt-2 mb-8 font-display text-4xl font-black uppercase text-[#FFF7EE]">
-              IN THE LINEUP
-            </h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {lineup.map((artist) => (
-                <ArtistCard key={artist.id} artist={artist} />
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Event Archive Photos */}
         {eventGallery.length > 0 && (
